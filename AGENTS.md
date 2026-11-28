@@ -158,3 +158,12 @@ Before relying on a package's API, confirm its installed version:
 - IMPORTANT: Activate `inertia-react-development` when working with Inertia React client-side patterns.
 
 </laravel-boost-guidelines>
+
+=== git & deployment rules ===
+
+# Git-Synced Deployment (nymak.hitee.ai)
+
+- Git is the single source of truth: never leave work uncommitted. Commit and push every change.
+- Deploy flow: commit locally → `git push origin 27th-Oct` → run `ssh root@135.181.66.178 nymak-deploy` (pulls, installs, builds, migrates, caches, restarts the queue worker).
+- Never edit source files on the server and never deploy via rsync/scp — the server working tree must always equal `origin/27th-Oct`. Server-only files are gitignored: `.env`, `vendor/`, `node_modules/`, `storage/`, `bootstrap/cache`, `public/build`.
+- `php artisan route:cache` must not be run (duplicate route names are intentional - see routes/web.php).
