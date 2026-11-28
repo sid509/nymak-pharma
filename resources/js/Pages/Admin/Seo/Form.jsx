@@ -49,7 +49,7 @@ export default function SeoForm({ page }) {
 
                     {page.og_image && (
                         <div className="flex items-center gap-3">
-                            <img src={`/${page.og_image}`} alt="" className="h-14 w-24 rounded-lg border border-ink-100 object-cover" />
+                            <img src={`/${page.og_image}`} alt={`${page.title || 'Page'} social share image`} className="h-14 w-24 rounded-lg border border-ink-100 object-cover" />
                             <p className="text-xs text-ink-400">Current social image. Upload to replace.</p>
                         </div>
                     )}
@@ -65,7 +65,7 @@ export default function SeoForm({ page }) {
 
                 <div className="flex items-center gap-3">
                     <button type="submit" disabled={form.processing}
-                            className="inline-flex items-center gap-2 rounded-lg bg-brand-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-800 disabled:opacity-60">
+                            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-brand-500 via-brand-600 to-brand-700 px-5 py-2.5 text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_8px_18px_-8px_rgba(28,138,42,.5)] hover:from-brand-400 hover:via-brand-500 hover:to-brand-600 disabled:opacity-60">
                         {form.processing ? <FontAwesomeIcon style={{ fontSize: 15 }} icon={faSpinner} className="animate-spin" aria-hidden /> : <FontAwesomeIcon style={{ fontSize: 15 }} icon={faFloppyDisk} aria-hidden />}
                         {form.processing ? 'Saving…' : 'Save SEO settings'}
                     </button>

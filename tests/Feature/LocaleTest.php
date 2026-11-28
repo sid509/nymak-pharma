@@ -119,7 +119,7 @@ class LocaleTest extends TestCase
             'form_started_at' => now()->subMinutes(2)->timestamp,
         ]);
 
-        $response->assertRedirect('/fr/contact');
+        $response->assertRedirect('/fr/thank-you');
         $this->assertDatabaseHas('enquiries', ['email' => 'jean@example.com']);
     }
 
@@ -146,7 +146,7 @@ class LocaleTest extends TestCase
     #[Test]
     public function route_generation_uses_url_defaults_for_the_current_locale(): void
     {
-        // The redirect Location header proves route('contact') picked up locale=fr.
+        // The redirect Location header proves route('contact.thanks') picked up locale=es.
         $response = $this->post('/es/contact', [
             'name' => 'Maria García',
             'company' => 'Distribuidora SA',
@@ -158,6 +158,6 @@ class LocaleTest extends TestCase
             'privacy' => true,
             'form_started_at' => now()->subMinutes(2)->timestamp,
         ]);
-        $response->assertRedirect('/es/contact');
+        $response->assertRedirect('/es/thank-you');
     }
 }

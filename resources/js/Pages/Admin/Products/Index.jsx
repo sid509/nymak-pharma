@@ -35,7 +35,7 @@ export default function ProductsIndex({ products, categories, filters }) {
                     <tr key={p.id} className="hover:bg-ink-50/50">
                         <td className="px-4 py-2">
                             {p.image
-                                ? <img src={`/${p.image}`} alt="" className="h-10 w-10 rounded-lg border border-ink-100 bg-white object-contain" />
+                                ? <img src={`/${p.image}`} alt={`${p.name} image`} className="h-10 w-10 rounded-lg border border-ink-100 bg-white object-contain" />
                                 : <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-ink-50 text-[9px] font-bold uppercase text-ink-300">none</span>}
                         </td>
                         <td className="px-4 py-3">

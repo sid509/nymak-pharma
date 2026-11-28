@@ -28,39 +28,27 @@ export function Container({ children, className = '', wide = false }) {
     return <div className={`mx-auto px-4 sm:px-6 ${wide ? 'max-w-[90rem] lg:px-10' : 'max-w-7xl'} ${className}`}>{children}</div>;
 }
 
-export function Eyebrow({ children, center = false, dark = false }) {
-    const rule = <span className="h-px w-6 bg-gold-400" aria-hidden />;
-    return (
-        <p className={`t-eyebrow mb-3 flex items-center gap-2.5 ${dark ? 'text-brand-300' : 'text-gold-700'} ${center ? 'justify-center' : ''}`}>
-            {rule}{children}{center && rule}
-        </p>
-    );
-}
-
-export function SectionHeading({ eyebrow, title, lead, align = 'center', className = '', titleClass = 'text-ink-950' }) {
+export function SectionHeading({ eyebrow, title, lead, align = 'center', className = '', titleClass = 'text-ink-950', dark = false }) {
+    const outline = `section-outline ${align !== 'center' ? 'section-outline--left' : ''} ${dark ? 'section-outline--dark' : ''}`;
     return (
         <div className={`${align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-2xl'} ${className}`}>
-            {eyebrow && <Eyebrow center={align === 'center'}>{eyebrow}</Eyebrow>}
-            <h2 className={`t-h2 text-balance ${titleClass}`}>{title}</h2>
+            {eyebrow && <p className="sr-only">{eyebrow}</p>}
+            <h2 className={`t-h2 relative isolate text-balance ${titleClass}`}>
+                {eyebrow && <span aria-hidden className={outline}>{eyebrow}</span>}
+                {title}
+            </h2>
             {lead && <p className="t-lead mt-4 text-pretty text-ink-600">{lead}</p>}
         </div>
-    );
-}
-
-/** H2 with the same title repeated, oversized and blurred, behind it. */
-export function GhostTitle({ title, className = '' }) {
-    return (
-        <h2 data-text={title} className={`ghost-title t-h2 text-balance text-ink-950 ${className}`}>{title}</h2>
     );
 }
 
 export function ButtonLink({ href, children, variant = 'primary', className = '', external = false, ...rest }) {
     const base = 't-button inline-flex items-center justify-center gap-2 rounded-xl px-6 py-2.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2';
     const styles = {
-        primary: 'btn-cta bg-brand-600 text-white hover:bg-brand-700',
-        outline: 'btn-cta border border-ink-200 bg-white text-ink-800 hover:border-brand-500 hover:bg-brand-50/60 hover:text-brand-800',
-        outlineLight: 'btn-cta border border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10',
-        light: 'btn-cta bg-white text-ink-900 hover:bg-brand-50',
+        primary: 'btn-cta bg-gradient-to-b from-brand-500 via-brand-600 to-brand-700 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_1px_2px_rgba(9,46,16,.18),0_10px_22px_-8px_rgba(28,138,42,.5)] hover:from-brand-400 hover:via-brand-500 hover:to-brand-600',
+        outline: 'btn-cta border border-ink-200 bg-gradient-to-b from-white to-ink-50/70 text-ink-800 shadow-[inset_0_1px_0_#fff,0_1px_2px_rgba(10,28,41,.05)] hover:border-brand-400 hover:text-ink-950',
+        outlineLight: 'btn-cta border border-white/40 bg-white/[.06] text-white backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,.14)] hover:border-white/70 hover:bg-white/15',
+        light: 'btn-cta bg-gradient-to-b from-white to-ink-50/80 text-ink-900 shadow-[0_1px_2px_rgba(9,46,16,.12),0_8px_20px_-8px_rgba(9,46,16,.28)] hover:to-white',
         ghost: 'text-brand-700 hover:bg-brand-50',
     };
     const cls = `${base} ${styles[variant]} ${className}`;
@@ -133,8 +121,11 @@ export function PageHero({ eyebrow, title, lead, breadcrumbs, tone = 'light', al
                 <div className="enter">
                     {breadcrumbs && <Breadcrumbs items={breadcrumbs} dark={dark} />}
                     <div className={center ? 'mx-auto max-w-3xl text-center' : ''}>
-                    {eyebrow && <Eyebrow dark={dark} center={center}>{eyebrow}</Eyebrow>}
-                    <h1 className={`t-page max-w-3xl text-balance ${center ? 'mx-auto' : ''} ${dark ? 'text-white' : 'text-ink-950'}`}>{title}</h1>
+                    {eyebrow && <p className="sr-only">{eyebrow}</p>}
+                    <h1 className={`t-page max-w-3xl text-balance relative isolate ${center ? 'mx-auto' : ''} ${dark ? 'text-white' : 'text-ink-950'}`}>
+                        {eyebrow && <span aria-hidden className={`section-outline ${center ? '' : 'section-outline--left'} ${dark ? 'section-outline--dark' : ''}`}>{eyebrow}</span>}
+                        {title}
+                    </h1>
                     {lead && <p className={`t-lead mt-5 max-w-2xl text-pretty ${center ? 'mx-auto' : ''} ${dark ? 'text-white/70' : 'text-ink-600'}`}>{lead}</p>}
                     {children}
                     </div>

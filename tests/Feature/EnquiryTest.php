@@ -37,8 +37,8 @@ class EnquiryTest extends TestCase
         Notification::fake();
 
         $this->post('/contact', $this->payload())
-            ->assertRedirect('/contact')
-            ->assertSessionHas('success');
+            ->assertRedirect('/thank-you')
+            ->assertSessionHas('enquiry_submitted');
 
         $this->assertDatabaseHas('enquiries', [
             'email' => 'amina@freetownmeds.example',
@@ -94,7 +94,7 @@ class EnquiryTest extends TestCase
 
         $this->post('/contact', $this->payload([
             'form_started_at' => now()->addMinutes(5)->timestamp,
-        ]))->assertSessionHas('success');
+        ]))->assertSessionHas('enquiry_submitted');
 
         $this->assertDatabaseCount('enquiries', 1);
     }
@@ -120,9 +120,50 @@ class EnquiryTest extends TestCase
         $product = Product::firstOrFail();
 
         $this->post('/contact', $this->payload(['product_id' => $product->id]))
-            ->assertSessionHas('success');
+            ->assertSessionHas('enquiry_submitted');
 
         $this->assertEquals($product->id, Enquiry::first()->product_id);
+    }
+
+    #[Test]
+    public function thank_you_page_renders_after_a_real_submission(): void
+    {
+        Notification::fake();
+
+        $this->post('/contact', $this->payload(['name' => 'Amina Sesay']))
+            ->assertRedirect('/thank-you');
+
+        $this->get('/thank-you')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('ThankYou')
+                ->where('name', 'Amina Sesay')
+                ->where('seo.robots', 'noindex, nofollow'));
+    }
+
+    #[Test]
+    public function thank_you_page_redirects_direct_visits_to_contact(): void
+    {
+        $this->get('/thank-you')->assertRedirect('/contact');
+        $this->get('/fr/thank-you')->assertRedirect('/fr/contact');
+    }
+
+    #[Test]
+    public function thank_you_page_is_not_reusable_after_first_visit(): void
+    {
+        Notification::fake();
+        $this->post('/contact', $this->payload());
+        $this->get('/thank-you')->assertOk();
+        $this->get('/thank-you')->assertRedirect('/contact');
+    }
+
+    #[Test]
+    public function french_submission_redirects_to_the_french_thank_you_page(): void
+    {
+        Notification::fake();
+
+        $this->post('/fr/contact', $this->payload())
+            ->assertRedirect('/fr/thank-you');
     }
 
     #[Test]

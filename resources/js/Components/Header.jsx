@@ -65,7 +65,7 @@ export default function Header() {
     const companyActive = companyLinks.some((l) => isActive(l.href));
 
     const pill = (active) =>
-        `rounded-lg px-3.5 py-2 transition-colors ${active ? 'bg-brand-50 text-brand-800' : 'text-ink-600 hover:bg-ink-50 hover:text-ink-950'}`;
+        `rounded-lg px-3.5 py-2 transition-colors ${active ? 'bg-brand-50 text-ink-900' : 'text-ink-600 hover:bg-ink-50 hover:text-ink-950'}`;
 
     return (
         <header className="site-header sticky top-0 z-50" data-scrolled={scrolled}>
@@ -102,7 +102,7 @@ export default function Header() {
                             link.dropdown ? (
                                 <div key={link.name} className="group relative" ref={productsRef}>
                                     <div className={`inline-flex items-center rounded-lg transition-colors ${
-                                        isActive(link.href) ? 'bg-brand-50 text-brand-800' : 'text-ink-600 hover:bg-ink-50 hover:text-ink-950'
+                                        isActive(link.href) ? 'bg-brand-50 text-ink-900' : 'text-ink-600 hover:bg-ink-50 hover:text-ink-950'
                                     }`}>
                                         {/* "Products" navigates; the chevron toggles the menu */}
                                         <Link href={link.href}
@@ -181,7 +181,7 @@ export default function Header() {
                                 {companyLinks.map((c) => (
                                     <Link key={c.href} href={c.href}
                                           className={`block rounded-xl px-3.5 py-2.5 t-nav transition-colors ${
-                                              isActive(c.href) ? 'bg-brand-50 text-brand-800' : 'text-ink-700 hover:bg-ink-50 hover:text-ink-950'
+                                              isActive(c.href) ? 'bg-brand-50 text-ink-900' : 'text-ink-700 hover:bg-ink-50 hover:text-ink-950'
                                           }`}>
                                         {t(c.name)}
                                     </Link>
@@ -192,7 +192,7 @@ export default function Header() {
                         <LanguageSwitcher dark={false} className="ml-3" />
 
                         <Link href="/contact"
-                              className="t-button btn-cta ml-3 rounded-xl bg-brand-600 px-5 py-2.5 text-white transition-colors hover:bg-brand-700">
+                              className="t-button btn-cta ml-3 rounded-xl bg-gradient-to-b from-brand-500 via-brand-600 to-brand-700 px-5 py-2.5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_10px_22px_-8px_rgba(28,138,42,.5)] transition-colors hover:from-brand-400 hover:via-brand-500 hover:to-brand-600">
                             {t('Contact Us')}
                         </Link>
                     </nav>
@@ -213,7 +213,7 @@ export default function Header() {
                                 link.dropdown ? (
                                     <div key={link.name}>
                                         <Link href={link.href}
-                                              className={`t-nav block rounded-lg px-3 py-2.5 font-semibold ${isActive(link.href) ? 'bg-brand-50 text-brand-800' : 'text-ink-800'}`}>
+                                              className={`t-nav block rounded-lg px-3 py-2.5 font-semibold ${isActive(link.href) ? 'bg-brand-50 text-ink-900' : 'text-ink-800'}`}>
                                             {t(link.name)}
                                         </Link>
                                         <div className="ml-3 border-l-2 border-ink-100 pl-2">
@@ -229,7 +229,7 @@ export default function Header() {
                                     </div>
                                 ) : (
                                     <Link key={link.name} href={link.href}
-                                          className={`t-nav block rounded-lg px-3 py-2.5 ${isActive(link.href) ? 'bg-brand-50 text-brand-800' : 'text-ink-800'}`}>
+                                          className={`t-nav block rounded-lg px-3 py-2.5 ${isActive(link.href) ? 'bg-brand-50 text-ink-900' : 'text-ink-800'}`}>
                                         {t(link.name)}
                                     </Link>
                                 )
@@ -240,7 +240,7 @@ export default function Header() {
                                 <div className="ml-3 border-l-2 border-ink-100 pl-2">
                                     {companyLinks.map((c) => (
                                         <Link key={c.href} href={c.href}
-                                              className={`t-nav block rounded-lg px-3 py-2.5 ${isActive(c.href) ? 'bg-brand-50 text-brand-800' : 'text-ink-600 hover:bg-ink-50'}`}>
+                                              className={`t-nav block rounded-lg px-3 py-2.5 ${isActive(c.href) ? 'bg-brand-50 text-ink-900' : 'text-ink-600 hover:bg-ink-50'}`}>
                                             {t(c.name)}
                                         </Link>
                                     ))}
@@ -248,7 +248,7 @@ export default function Header() {
                             </div>
 
                             <Link href="/contact"
-                                  className="t-button mt-2 block rounded-xl bg-brand-600 px-3 py-2.5 text-center text-white">
+                                  className="t-button mt-2 block rounded-xl bg-gradient-to-b from-brand-500 via-brand-600 to-brand-700 px-3 py-2.5 text-center text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28)]">
                                 {t('Contact Us')}
                             </Link>
 

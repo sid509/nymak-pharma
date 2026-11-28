@@ -14,8 +14,8 @@ export const fill = (text, vars) => String(text ?? '').replace(/\{(\w+)\}/g, (_,
 export function CategoryNav({ siblings, current, title, allLabel }) {
     const itemCls = (active) => `group/navitem flex items-center gap-3 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-all duration-200 ${
         active
-            ? 'border-brand-200 bg-brand-50 text-brand-800 shadow-sm'
-            : 'border-transparent text-ink-700 hover:border-brand-200 hover:bg-brand-50/70 hover:text-brand-800 hover:shadow-sm'}`;
+            ? 'border-brand-200 bg-brand-50 text-ink-900 shadow-sm'
+            : 'border-transparent text-ink-700 hover:border-brand-200 hover:bg-brand-50/70 hover:text-ink-900 hover:shadow-sm'}`;
     const tileCls = (active) => `inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors duration-200 ${
         active
             ? 'border-brand-300 bg-white text-brand-700'
@@ -101,7 +101,7 @@ export default function ProductsCategory({ seo, category, groups, siblings, cont
                                                     <Link href={`${category.catalogue_url}#group-${g.name.replace(/\W+/g, '-').toLowerCase()}`}
                                                           className="card-hover group flex items-center justify-between gap-3 rounded-xl border border-ink-100 bg-white px-4 py-3 text-sm font-semibold text-ink-800">
                                                         <span className="flex items-center gap-2"><FontAwesomeIcon style={{ fontSize: 15 }} icon={faListCheck} className="shrink-0 text-brand-600" aria-hidden />{g.name}</span>
-                                                        <span className="shrink-0 rounded-lg bg-ink-50 px-2 py-0.5 text-xs font-semibold text-ink-500 group-hover:bg-brand-50 group-hover:text-brand-700">{g.count}</span>
+                                                        <span className="shrink-0 rounded-lg bg-ink-50 px-2 py-0.5 text-xs font-semibold text-ink-500 group-hover:bg-brand-50 group-hover:text-ink-800">{g.count}</span>
                                                     </Link>
                                                 </li>
                                             ))}
@@ -117,7 +117,7 @@ export default function ProductsCategory({ seo, category, groups, siblings, cont
                                 <Reveal>
                                     <div className="card-hover mt-10 rounded-2xl bg-gradient-to-br from-brand-700 to-brand-900 p-8 text-white">
                                         <h2 className="t-h3">{fill(c.cta_title, vars)}</h2>
-                                        <p className="mt-2 max-w-xl text-[0.9375rem] leading-relaxed text-brand-100">{c.cta_body}</p>
+                                        <p className="mt-2 max-w-xl text-[0.9375rem] leading-relaxed text-white/80">{c.cta_body}</p>
                                         <ButtonLink href="/contact" variant="light" className="mt-5">{c.cta_button} <FontAwesomeIcon style={{ fontSize: 15 }} icon={faArrowRight} className="btn-arrow" aria-hidden /></ButtonLink>
                                     </div>
                                 </Reveal>

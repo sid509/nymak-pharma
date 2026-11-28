@@ -46,7 +46,7 @@ export default function PostForm({ post = null }) {
 
                     {post?.cover_image && (
                         <div className="flex items-center gap-3">
-                            <img src={`/${post.cover_image}`} alt="" className="h-14 w-24 rounded-lg border border-ink-100 object-cover" />
+                            <img src={`/${post.cover_image}`} alt={`${post.title || 'Post'} cover image`} className="h-14 w-24 rounded-lg border border-ink-100 object-cover" />
                             <p className="text-xs text-ink-400">Current cover. Upload to replace.</p>
                         </div>
                     )}
@@ -54,7 +54,7 @@ export default function PostForm({ post = null }) {
                         <label htmlFor="f-cover" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-600">Cover image</label>
                         <input id="f-cover" type="file" accept="image/jpeg,image/png,image/webp"
                                onChange={(e) => set('cover_image', e.target.files[0] || null)}
-                               className={`${inputCls} file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-brand-800`} />
+                               className={`${inputCls} file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-ink-800`} />
                         <p className="mt-1.5 text-xs text-ink-400">Used for cards, OG share image and Article schema. JPEG/PNG/WebP ≤2 MB.</p>
                         {form.errors.cover_image && <p className="mt-1.5 text-xs font-semibold text-red-600" role="alert">{form.errors.cover_image}</p>}
                     </div>
@@ -77,7 +77,7 @@ export default function PostForm({ post = null }) {
 
                 <div className="flex items-center gap-3">
                     <button type="submit" disabled={form.processing}
-                            className="inline-flex items-center gap-2 rounded-lg bg-brand-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-800 disabled:opacity-60">
+                            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-brand-500 via-brand-600 to-brand-700 px-5 py-2.5 text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_8px_18px_-8px_rgba(28,138,42,.5)] hover:from-brand-400 hover:via-brand-500 hover:to-brand-600 disabled:opacity-60">
                         {form.processing ? <FontAwesomeIcon style={{ fontSize: 15 }} icon={faSpinner} className="animate-spin" aria-hidden /> : <FontAwesomeIcon style={{ fontSize: 15 }} icon={faFloppyDisk} aria-hidden />}
                         {form.processing ? 'Saving…' : isEdit ? 'Save changes' : 'Create article'}
                     </button>

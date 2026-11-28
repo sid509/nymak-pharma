@@ -19,8 +19,8 @@ function MarketPanel({ m, content, onClose }) {
                 <div>
                     <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.04em] text-brand-700">
                         <FontAwesomeIcon style={{ fontSize: 13 }} icon={faLocationDot} aria-hidden /> {m.region}
-                        {m.featured && <span className="inline-flex items-center gap-1 rounded-lg bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-800"><FontAwesomeIcon style={{ fontSize: 10 }} icon={faStar} aria-hidden /> {t('Key market')}</span>}
-                        {m.office && <span className="rounded-lg bg-gold-100 px-2 py-0.5 text-xs font-semibold text-gold-800">{t('Local office')}</span>}
+                        {m.featured && <span className="inline-flex items-center gap-1 rounded-lg bg-brand-50 px-2 py-0.5 text-xs font-semibold text-ink-900"><FontAwesomeIcon style={{ fontSize: 10 }} icon={faStar} aria-hidden /> {t('Key market')}</span>}
+                        {m.office && <span className="rounded-lg bg-gold-100 px-2 py-0.5 text-xs font-semibold text-ink-900">{t('Local office')}</span>}
                     </p>
                     <h3 className="mt-2 flex items-center gap-2.5 t-h3 text-ink-950"><CountryFlag iso={m.iso_code} className="h-6 w-8" />{m.name}</h3>
                 </div>
@@ -122,7 +122,7 @@ function EmptyPanel({ content, markets, onPick }) {
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     {picks.map((m) => (
                         <button key={m.slug} type="button" onClick={() => onPick(m.slug)}
-                                className="map-list-btn flex items-center gap-2.5 rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-left text-sm font-semibold text-ink-800 hover:border-brand-400 hover:bg-brand-50/60 hover:text-brand-800">
+                                className="map-list-btn flex items-center gap-2.5 rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-left text-sm font-semibold text-ink-800 hover:border-brand-400 hover:bg-brand-50/60 hover:text-ink-900">
                             <CountryFlag iso={m.iso_code} className="h-4 w-6 rounded-[2px]" iconClass="h-4 w-4 text-brand-600" />
                             <span className="min-w-0 flex-1 truncate">{m.name}</span>
                             {m.products.length > 0 && <span className="shrink-0 rounded-lg bg-ink-50 px-2 py-0.5 text-[11px] font-bold text-ink-500">{m.products.length}</span>}
@@ -176,7 +176,7 @@ export default function MarketsIndex({ seo, markets, offices, content }) {
                         [faGlobe, `${markets.length}+`, t('Countries served')],
                         [faRoute, regions.length, t('Regions')],
                         [faStar, markets.filter((m) => m.featured).length || markets.length, t('Key markets')],
-                        [faBuilding, offices.length, t('International offices')],
+                        [faBuilding, offices.length, t('Group companies')],
                     ].map(([Icon, value, label]) => (
                         <div key={label} className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-sm">
                             <p className="flex items-center gap-2 text-lg font-semibold text-white">

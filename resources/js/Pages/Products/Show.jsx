@@ -3,7 +3,7 @@ import { faArrowRight, faGlobe, faLocationDot } from '@fortawesome/free-solid-sv
 import Link from '../../i18n/LocaleLink';
 
 import { ProductCard } from '../../Components/Cards';
-import { Breadcrumbs, ButtonLink, Container, Eyebrow } from '../../Components/Ui';
+import { Breadcrumbs, ButtonLink, Container } from '../../Components/Ui';
 import SiteLayout from '../../Layouts/SiteLayout';
 import { useT } from '../../i18n/useT';
 import { fill } from './Category';
@@ -38,9 +38,9 @@ export default function ProductsShow({ seo, product, category, related = [], con
                         </div>
 
                         <div>
-                            <Eyebrow>
-                                <Link href={category.url} className="underline-offset-2 hover:underline">{category.name}</Link>
-                            </Eyebrow>
+                            <p className="t-eyebrow">
+                                <Link href={category.url} className="text-brand-700 underline-offset-2 transition-colors hover:text-brand-800 hover:underline">{category.name}</Link>
+                            </p>
                             <h1 className="mt-2 t-page text-balance text-ink-950">{product.name}</h1>
                             {product.description && <p className="mt-4 t-lead text-ink-600">{product.description}</p>}
 

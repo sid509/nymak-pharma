@@ -108,7 +108,7 @@ export default function Inside({ seo, content, stats, timeline, portfolio, categ
                                      className="explorer-panel rounded-2xl border border-ink-100 bg-white p-7 shadow-card sm:p-9">
                                     <div className="flex flex-wrap items-center gap-3">
                                         <h3 className="t-h3 text-ink-950">{market.name}</h3>
-                                        <span className="rounded-lg bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.04em] text-brand-700">{market.region}</span>
+                                        <span className="rounded-lg bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.04em] text-ink-800">{market.region}</span>
                                     </div>
                                     {market.description && (
                                         <div className="prose-nymak mt-4 max-w-2xl text-ink-600">
@@ -154,7 +154,7 @@ export default function Inside({ seo, content, stats, timeline, portfolio, categ
                                 <Link href={`/product/${c.slug}`}
                                       className="group flex items-baseline justify-between gap-6 py-6 transition-colors hover:bg-brand-50/40 sm:px-4">
                                     <span className="flex items-baseline gap-5">
-                                        <span className="grid h-10 w-10 shrink-0 translate-y-2 place-items-center rounded-xl bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-700 group-hover:text-white">
+                                        <span className="grid h-10 w-10 shrink-0 translate-y-2 place-items-center rounded-xl bg-brand-50 text-ink-800 transition-colors group-hover:bg-brand-700 group-hover:text-white">
                                             <FontAwesomeIcon style={{ fontSize: 17 }} icon={faPills} aria-hidden />
                                         </span>
                                         <span>

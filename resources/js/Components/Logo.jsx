@@ -9,14 +9,14 @@ export default function Logo({ className = '', light = false, size = 'md' }) {
     // reads as a pasted overlay.
     if (light) {
         return (
-            <span className={`inline-flex items-center gap-2.5 ${className}`}>
+            <span className={`inline-flex items-center gap-3 ${className}`}>
                 <img src="/images/brand/nymak-symbol.png" alt={site?.name || 'Nymak Pharma'}
-                     className={`${sm ? 'h-7' : 'h-9'} w-auto shrink-0`} />
+                     className={`${sm ? 'h-8' : 'h-11'} w-auto shrink-0`} />
                 <span className="leading-none">
-                    <span className={`block ${sm ? 'text-base' : 'text-lg'} font-bold tracking-tight text-white`}>
+                    <span className={`block ${sm ? 'text-base' : 'text-xl'} font-bold tracking-tight text-white`}>
                         Nymak
                     </span>
-                    <span className="block whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-200">
+                    <span className={`block whitespace-nowrap ${sm ? 'text-[10px]' : 'text-[11px]'} font-semibold uppercase tracking-[0.18em] text-brand-200`}>
                         Pharma Pvt. Ltd.
                     </span>
                 </span>
@@ -26,7 +26,7 @@ export default function Logo({ className = '', light = false, size = 'md' }) {
 
     // Admin-uploaded logo (Site settings) replaces the built-in SVG wordmark.
     if (site?.logo_uploaded) {
-        const img = <img src={`/${site.logo}`} alt={site.name || 'Nymak Pharma'} className={`${sm ? 'h-8' : 'h-10'} w-auto`} />;
+        const img = <img src={`/${site.logo}`} alt={site.name || 'Nymak Pharma'} className={`${sm ? 'h-10' : 'h-14'} w-auto`} />;
         return <span className={className}>{img}</span>;
     }
 

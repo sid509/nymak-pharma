@@ -175,4 +175,14 @@ class Seo
             '@graph' => [self::organizationSchema(), self::websiteSchema()],
         ]);
     }
+
+    /**
+     * JSON for one per-page schema node. Lives here rather than inline in the
+     * Blade shell because Blade compiles the literal '@context' token inside
+     * {!! !!} as the @context() directive - corrupting every emitted node.
+     */
+    public static function schemaNodeJson(array $node): string
+    {
+        return json_encode(array_merge(['@context' => 'https://schema.org'], $node));
+    }
 }

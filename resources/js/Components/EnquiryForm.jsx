@@ -43,7 +43,7 @@ export default function EnquiryForm({ products = [], formStartedAt, honeypot = '
         <form onSubmit={submit} noValidate={false} className="space-y-4">
             {/* Honeypot - hidden from humans, bots fill it */}
             <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-                <label htmlFor={honeypot}>Website</label>
+                <label htmlFor={honeypot}>Leave this field empty</label>
                 <input id={honeypot} name={honeypot} type="text" tabIndex={-1} autoComplete="off"
                        data-1p-ignore data-lpignore="true" data-form-type="other"
                        value={form.data[honeypot]} onChange={(e) => form.setData(honeypot, e.target.value)} />
@@ -113,7 +113,7 @@ export default function EnquiryForm({ products = [], formStartedAt, honeypot = '
             </div>
 
             <button type="submit" disabled={form.processing}
-                    className="btn-cta inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-2.5 t-button text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
+                    className="btn-cta inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-brand-500 via-brand-600 to-brand-700 px-6 py-2.5 t-button text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_10px_22px_-8px_rgba(28,138,42,.5)] transition-colors hover:from-brand-400 hover:via-brand-500 hover:to-brand-600 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
                 {form.processing ? <FontAwesomeIcon style={{ fontSize: 16 }} icon={faSpinner} className="animate-spin" aria-hidden /> : <FontAwesomeIcon style={{ fontSize: 16 }} icon={faPaperPlane} aria-hidden />}
                 {form.processing ? t('Sending…') : t('Send Enquiry')}
             </button>

@@ -3,8 +3,11 @@
 use App\Http\Controllers;
 use App\Http\Middleware\SetLocale;
 use App\Models\Market;
+use App\Models\Post;
+use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\SiteSetting;
+use App\Models\TeamMember;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -67,6 +70,8 @@ $public = function () {
     Route::post('/contact', [Controllers\ContactController::class, 'store'])
         ->middleware('throttle:5,1')
         ->name('contact.store');
+    // Dedicated post-submit landing page so GA4 can key-event the page_view.
+    Route::get('/thank-you', Controllers\ThankYouController::class)->name('contact.thanks');
 
     Route::get('/privacy-policy', [Controllers\PageController::class, 'privacy'])->name('privacy');
     Route::get('/terms', [Controllers\PageController::class, 'terms'])->name('terms');
@@ -87,6 +92,18 @@ Route::get('/llms.txt', function () {
         'c' => SiteSetting::merged(),
         'categories' => ProductCategory::orderBy('sort_order')->get(['name', 'slug', 'intro']),
         'markets' => Market::orderBy('sort_order')->pluck('name'),
+    ]))->header('Content-Type', 'text/plain; charset=utf-8');
+});
+
+// llms-full.txt - every indexable URL for AI consumers that want the deep index.
+Route::get('/llms-full.txt', function () {
+    return response(view('llms-full', [
+        'c' => SiteSetting::merged(),
+        'categories' => ProductCategory::orderBy('sort_order')->get(['name', 'slug']),
+        'products' => Product::where('has_detail_page', true)
+            ->with('category:id,slug')->orderBy('name')->get(['name', 'slug', 'product_category_id']),
+        'members' => TeamMember::whereNotNull('bio')->orderBy('sort_order')->get(['name', 'role', 'slug']),
+        'posts' => Post::published()->orderBy('title')->get(['title', 'slug']),
     ]))->header('Content-Type', 'text/plain; charset=utf-8');
 });
 

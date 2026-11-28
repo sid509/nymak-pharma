@@ -42,24 +42,24 @@ export default function Manufacturing({ seo, content }) {
                         <div className="relative mt-5 overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 via-brand-900 to-ink-950 p-6 text-white shadow-card sm:p-7">
                             <div className="absolute -right-14 -top-14 h-44 w-44 rounded-full border border-white/10" aria-hidden />
                             <div className="absolute -bottom-16 -left-10 h-36 w-36 rounded-full border border-white/10" aria-hidden />
-                            <p className="relative flex items-center gap-2 t-eyebrow text-brand-300">
+                            <p className="relative flex items-center gap-2 t-eyebrow text-white">
                                 <FontAwesomeIcon style={{ fontSize: 14 }} icon={faLocationDot} aria-hidden /> {t('Mundra · Gujarat · India')}
                             </p>
                             <div className="relative mt-5 grid grid-cols-2 gap-x-6 gap-y-5">
                                 <div>
-                                    <p className="flex items-center gap-2 text-lg font-bold"><FontAwesomeIcon style={{ fontSize: 18 }} icon={faCircleCheck} className="text-brand-300" aria-hidden />WHO-GMP</p>
+                                    <p className="flex items-center gap-2 text-lg font-bold"><FontAwesomeIcon style={{ fontSize: 18 }} icon={faCircleCheck} className="text-white" aria-hidden />WHO-GMP</p>
                                     <p className="mt-1 text-[13px] font-medium text-ink-200">{t('Certified facility')}</p>
                                 </div>
                                 <div>
-                                    <p className="flex items-center gap-2 text-lg font-bold"><FontAwesomeIcon style={{ fontSize: 18 }} icon={faCircleCheck} className="text-brand-300" aria-hidden />ISO 13485</p>
+                                    <p className="flex items-center gap-2 text-lg font-bold"><FontAwesomeIcon style={{ fontSize: 18 }} icon={faCircleCheck} className="text-white" aria-hidden />ISO 13485</p>
                                     <p className="mt-1 text-[13px] font-medium text-ink-200">{t('Quality management')}</p>
                                 </div>
                                 <div>
-                                    <p className="flex items-center gap-2 text-lg font-bold"><FontAwesomeIcon style={{ fontSize: 18 }} icon={faShip} className="text-brand-300" aria-hidden />200+</p>
+                                    <p className="flex items-center gap-2 text-lg font-bold"><FontAwesomeIcon style={{ fontSize: 18 }} icon={faShip} className="text-white" aria-hidden />200+</p>
                                     <p className="mt-1 text-[13px] font-medium text-ink-200">{t('Containers shipped FY 2023-24')}</p>
                                 </div>
                                 <div>
-                                    <p className="flex items-center gap-2 text-lg font-bold"><FontAwesomeIcon style={{ fontSize: 18 }} icon={faLocationDot} className="text-brand-300" aria-hidden />{t('2 ports')}</p>
+                                    <p className="flex items-center gap-2 text-lg font-bold"><FontAwesomeIcon style={{ fontSize: 18 }} icon={faLocationDot} className="text-white" aria-hidden />{t('2 ports')}</p>
                                     <p className="mt-1 text-[13px] font-medium text-ink-200">{t('Mundra & Kandla, minutes away')}</p>
                                 </div>
                             </div>
@@ -80,11 +80,12 @@ export default function Manufacturing({ seo, content }) {
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(12,165,235,0.12),transparent_55%)]" aria-hidden />
                 <Container className="relative">
                     <div className="mx-auto max-w-3xl text-center">
-                        <p className="mb-3 flex items-center justify-center gap-2.5 t-eyebrow text-gold-400">
-                            <span className="h-px w-6 bg-gold-400" aria-hidden />{content.capabilities_eyebrow}<span className="h-px w-6 bg-gold-400" aria-hidden />
-                        </p>
-                        <h2 className="t-h2 text-balance">{content.capabilities_title}</h2>
-                        <p className="mt-4 t-lead text-pretty text-ink-200">{content.capabilities_lead}</p>
+                        <p className="sr-only">{content.capabilities_eyebrow}</p>
+                        <h2 className="t-h2 relative isolate text-balance">
+                            <span aria-hidden className="section-outline section-outline--dark">{content.capabilities_eyebrow}</span>
+                            {content.capabilities_title}
+                        </h2>
+                        <p className="t-lead mt-4 text-pretty text-ink-200">{content.capabilities_lead}</p>
                     </div>
                     <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                         {(content.capabilities || []).map((cap, i) => (
@@ -119,7 +120,7 @@ export default function Manufacturing({ seo, content }) {
                             <ol className="divide-y divide-ink-100">
                                 {(content.dosage_forms || []).map((d, i) => (
                                     <li key={d.title} className="card-hover flex gap-5 px-6 py-6 sm:px-8">
-                                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-100 bg-brand-50 text-brand-700 t-caption font-bold">
+                                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-100 bg-brand-50 text-ink-800 t-caption font-bold">
                                             {String(i + 1).padStart(2, '0')}
                                         </span>
                                         <div>

@@ -160,28 +160,39 @@ body {
     box-shadow: var(--shadow-card-hover);
 }
 
-/* Ghost heading — the section title set once more, oversized and
-   blurred, behind the real H2. Used where a section needs more
-   presence than plain type gives it (Quality page H2s). */
-.ghost-title { position: relative; }
-.ghost-title::before {
-    content: attr(data-text);
+/* Section label rendered as oversized hollow-outline backdrop text
+   behind the title ("TOP RATED" reference style). The element itself
+   is the label — real text, positioned absolute so it overlaps the
+   heading block like the reference. */
+.section-outline {
     position: absolute;
     left: 50%;
-    top: 58%;
+    top: 0;
     z-index: -1;
-    transform: translate(-50%, -50%) scale(1.6);
+    transform: translate(-50%, -25%);
+    margin: 0;
     width: max-content;
-    max-width: 92vw;
-    font: inherit;
-    letter-spacing: inherit;
-    color: var(--color-brand-600);
-    opacity: .16;
-    filter: blur(5px);
-    white-space: nowrap;
+    max-width: 96vw;
     overflow: hidden;
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: .01em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: rgb(34 165 46 / .05);
+    -webkit-text-stroke: 1.5px var(--color-brand-600);
+    opacity: .55;
+    white-space: nowrap;
     pointer-events: none;
     user-select: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 92%);
+    mask-image: linear-gradient(to bottom, #000 35%, transparent 92%);
+}
+.section-outline--left { left: 0; transform: translate(0, -25%); }
+.section-outline--dark {
+    color: rgb(255 255 255 / .05);
+    -webkit-text-stroke-color: #fff;
+    opacity: .4;
 }
 
 /* Product / spec tables */
@@ -225,6 +236,14 @@ body {
 /* Gradient display text — deep azure through azure to the logo green */
 .text-gradient {
     background: linear-gradient(100deg, var(--color-gold-800) 0%, var(--color-gold-500) 48%, var(--color-brand-400) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+/* Same brand gradient shifted bright for dark surfaces — azure only,
+   never green on the dark/green-tinted sections */
+.text-gradient-bright {
+    background: linear-gradient(100deg, var(--color-gold-400) 0%, var(--color-gold-500) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

@@ -134,8 +134,10 @@ return [
     'enquiry' => [
         // Where enquiry notifications are sent. Falls back to the public email.
         'notify_to' => env('NYMAK_ENQUIRY_NOTIFY_TO', 'info@nymakpharma.com'),
-        // Honeypot field name (must stay non-obvious).
-        'honeypot' => 'website_url',
+        // Honeypot field name (must stay non-obvious). Deliberately inert -
+        // semantic names like website_url get auto-filled by browsers and
+        // password managers, which silently discards real enquiries.
+        'honeypot' => 'nymak_hp',
         // Minimum seconds a human needs to plausibly fill the form.
         'min_seconds' => 3,
     ],

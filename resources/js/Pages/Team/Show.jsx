@@ -4,7 +4,7 @@ import Link from '../../i18n/LocaleLink';
 
 import { Reveal } from '../../Components/Motion';
 import MemberPortrait, { portraitTone } from '../../Components/MemberPortrait';
-import { ButtonLink, Container, Eyebrow } from '../../Components/Ui';
+import { ButtonLink, Container } from '../../Components/Ui';
 import SiteLayout from '../../Layouts/SiteLayout';
 import { useT } from '../../i18n/useT';
 
@@ -24,8 +24,11 @@ export default function TeamShow({ seo, member, others }) {
                             </div>
                         </Reveal>
                         <Reveal delay={80}>
-                            <Eyebrow>{member.role}</Eyebrow>
-                            <h1 className="mt-3 t-page text-ink-950">{member.name}</h1>
+                            <p className="sr-only">{member.role}</p>
+                            <h1 className="mt-3 t-page relative isolate text-ink-950">
+                                <span aria-hidden className="section-outline section-outline--left">{member.role}</span>
+                                {member.name}
+                            </h1>
                             <div className="prose-nymak mt-6 max-w-2xl">
                                 {member.bio.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}
                             </div>
@@ -48,7 +51,7 @@ export default function TeamShow({ seo, member, others }) {
                                     <Link href={`/team/${m.slug}`}
                                           className="group flex h-full items-center gap-3 rounded-xl border border-ink-100 bg-white p-4 transition-shadow hover:shadow-md">
                                         {m.photo ? (
-                                            <img src={`/${m.photo}`} alt="" loading="lazy"
+                                            <img src={`/${m.photo}`} alt={m.name} loading="lazy"
                                                  className="h-12 w-12 shrink-0 rounded-full object-cover object-top" />
                                         ) : (
                                             <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-sm font-semibold text-white ${portraitTone(m) === 'blue' ? 'from-gold-700 to-gold-500' : 'from-brand-700 to-brand-500'}`}>

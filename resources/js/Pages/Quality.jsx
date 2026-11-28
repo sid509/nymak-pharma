@@ -3,7 +3,7 @@ import { faFileLines, faShieldHalved } from '@fortawesome/free-solid-svg-icons';
 
 import Accordion from '../Components/Accordion';
 import { useT } from '../i18n/useT';
-import { Container, GhostTitle, PageHero, SectionHeading } from '../Components/Ui';
+import { Container, PageHero, SectionHeading } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
 
 export default function Quality({ seo, certifications, faqs, content }) {
@@ -23,11 +23,12 @@ export default function Quality({ seo, certifications, faqs, content }) {
             <section className="py-16 sm:py-20">
                 <Container>
                     <div className="mx-auto max-w-3xl text-center">
-                        <p className="mb-3 flex items-center justify-center gap-2.5 t-eyebrow text-gold-700">
-                            <span className="h-px w-6 bg-gold-400" aria-hidden />{content.cred_eyebrow}<span className="h-px w-6 bg-gold-400" aria-hidden />
-                        </p>
-                        <GhostTitle title={content.cred_title} />
-                        <p className="mt-4 t-lead text-pretty text-ink-600">{content.cred_lead}</p>
+                        <p className="sr-only">{content.cred_eyebrow}</p>
+                        <h2 className="t-h2 relative isolate text-balance text-ink-950">
+                            <span aria-hidden className="section-outline">{content.cred_eyebrow}</span>
+                            {content.cred_title}
+                        </h2>
+                        <p className="t-lead mt-4 text-pretty text-ink-600">{content.cred_lead}</p>
                     </div>
                     <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                         {certifications.map((c) => (
@@ -69,7 +70,10 @@ export default function Quality({ seo, certifications, faqs, content }) {
             <section className="bg-ink-50 py-16 sm:py-20">
                 <Container>
                     <div className="mx-auto mb-12 max-w-2xl text-center">
-                        <GhostTitle title={content.system_title} />
+                        <h2 className="t-h2 relative isolate text-balance text-ink-950">
+                            <span aria-hidden className="section-outline">{content.system_eyebrow || content.system_title}</span>
+                            {content.system_title}
+                        </h2>
                     </div>
                     <div className="grid gap-10 lg:grid-cols-2">
                     <div>

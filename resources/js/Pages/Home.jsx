@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { Reveal, useScrollProgress } from '../Components/Motion';
 import Accordion from '../Components/Accordion';
 import { CategoryCard, CategoryIcon, PostCard, ProductCard } from '../Components/Cards';
-import { ButtonLink, Container, CountryFlag, Eyebrow, SectionHeading, Stat, WhatsAppIcon } from '../Components/Ui';
+import { ButtonLink, Container, CountryFlag, SectionHeading, Stat, WhatsAppIcon } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
 import { useT } from '../i18n/useT';
 
@@ -43,7 +43,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                 <Container className="relative flex min-h-[30rem] items-center py-24 sm:min-h-[34rem] sm:py-28 lg:min-h-[38rem] lg:py-32">
                     <div className="enter max-w-2xl">
                         <p className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-1.5 t-eyebrow text-white backdrop-blur-sm">
-                            <FontAwesomeIcon style={{ fontSize: 14 }} icon={faCircleCheck} className="text-brand-300" aria-hidden /> {c.hero_badge}
+                            <FontAwesomeIcon style={{ fontSize: 14 }} icon={faCircleCheck} className="text-white" aria-hidden /> {c.hero_badge}
                         </p>
                         <h1 className="mt-6 t-hero text-balance text-white">
                             {c.hero_title}
@@ -84,8 +84,11 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                 <section className="py-16 sm:py-24">
                     <Container>
                         <div className="mx-auto mb-10 max-w-4xl text-center lg:mb-14">
-                            <Eyebrow center>{c.about_eyebrow}</Eyebrow>
-                            <h2 className="t-h2 text-balance text-ink-950">{c.about_title}</h2>
+                            <p className="sr-only">{c.about_eyebrow}</p>
+                            <h2 className="t-h2 relative isolate text-balance text-ink-950">
+                                <span aria-hidden className="section-outline">{c.about_eyebrow}</span>
+                                {c.about_title}
+                            </h2>
                         </div>
                         <div className="grid items-center gap-10 lg:grid-cols-2">
                         <div className="lg:order-2">
@@ -98,7 +101,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                                 {c.about_cta_label && <ButtonLink href="/about" variant="outline">{c.about_cta_label} <FontAwesomeIcon style={{ fontSize: 15 }} icon={faArrowRight} className="btn-arrow" aria-hidden /></ButtonLink>}
                                 {c.about_cta2_label && (
                                     <ButtonLink href="/manufacturing" variant="ghost"
-                                                className="rounded-xl border border-ink-200 px-6 py-2.5 transition-[border-color,color,background-color] duration-200 hover:border-brand-500 hover:bg-brand-50/60 hover:text-brand-800">
+                                                className="rounded-xl border border-ink-200 px-6 py-2.5 transition-[border-color,color,background-color] duration-200 hover:border-brand-500 hover:bg-brand-50/60 hover:text-ink-900">
                                         <FontAwesomeIcon style={{ fontSize: 15 }} icon={faIndustry} className="text-brand-600" aria-hidden /> {c.about_cta2_label}
                                     </ButtonLink>
                                 )}
@@ -114,7 +117,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                                     </Reveal>
                                     <div className="absolute -bottom-5 -left-4 rounded-2xl bg-brand-700 px-5 py-4 text-white shadow-card sm:-left-6">
                                         <p className="text-2xl font-bold">Since {site.founded || '1998'}</p>
-                                        <p className="t-caption uppercase tracking-[0.04em] text-brand-200">{c.about_badge_caption}</p>
+                                        <p className="t-caption uppercase tracking-[0.04em] text-white">{c.about_badge_caption}</p>
                                     </div>
                                 </>
                             ) : (
@@ -123,32 +126,32 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                                     <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 via-brand-900 to-ink-950 p-8 text-white shadow-card sm:p-10">
                                         <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full border border-white/10" aria-hidden />
                                         <div className="absolute -bottom-20 -left-10 h-44 w-44 rounded-full border border-white/10" aria-hidden />
-                                        <p className="t-eyebrow text-brand-300">{c.about_badge_caption}</p>
+                                        <p className="t-eyebrow text-white">{c.about_badge_caption}</p>
                                         <p className="mt-3 text-3xl font-bold tracking-tight">Since {site.founded || '1998'}</p>
                                         <ul className="mt-8 space-y-5 border-t border-white/15 pt-8">
                                             <li className="flex items-start gap-3">
-                                                <FontAwesomeIcon style={{ fontSize: 18 }} icon={faIndustry} className="mt-0.5 shrink-0 text-brand-300" aria-hidden />
+                                                <FontAwesomeIcon style={{ fontSize: 18 }} icon={faIndustry} className="mt-0.5 shrink-0 text-white" aria-hidden />
                                                 <div>
                                                     <p className="font-semibold">{site.address.city}, {site.address.country}</p>
-                                                    <p className="mt-0.5 text-sm text-ink-200">{t('Head office & manufacturing facility')}</p>
+                                                    <p className="mt-0.5 text-sm text-ink-200">{t('Head Office & Works')}</p>
                                                 </div>
                                             </li>
                                             <li className="flex items-start gap-3">
-                                                <FontAwesomeIcon style={{ fontSize: 18 }} icon={faCircleCheck} className="mt-0.5 shrink-0 text-brand-300" aria-hidden />
+                                                <FontAwesomeIcon style={{ fontSize: 18 }} icon={faCircleCheck} className="mt-0.5 shrink-0 text-white" aria-hidden />
                                                 <div>
                                                     <p className="font-semibold">{t('WHO-GMP certified')}</p>
                                                     <p className="mt-0.5 text-sm text-ink-200">{t('ISO 13485 · in-house QC/QA & regulatory teams')}</p>
                                                 </div>
                                             </li>
                                             <li className="flex items-start gap-3">
-                                                <FontAwesomeIcon style={{ fontSize: 18 }} icon={faGlobe} className="mt-0.5 shrink-0 text-brand-300" aria-hidden />
+                                                <FontAwesomeIcon style={{ fontSize: 18 }} icon={faGlobe} className="mt-0.5 shrink-0 text-white" aria-hidden />
                                                 <div>
                                                     <p className="font-semibold">{t('{n} export markets', { n: stats.countries })}</p>
                                                     <p className="mt-0.5 text-sm text-ink-200">{t('{n} products across four segments', { n: stats.products })}</p>
                                                 </div>
                                             </li>
                                             <li className="flex items-start gap-3">
-                                                <FontAwesomeIcon style={{ fontSize: 18 }} icon={faAward} className="mt-0.5 shrink-0 text-brand-300" aria-hidden />
+                                                <FontAwesomeIcon style={{ fontSize: 18 }} icon={faAward} className="mt-0.5 shrink-0 text-white" aria-hidden />
                                                 <div>
                                                     <p className="font-semibold">{t('Star Export House')}</p>
                                                     <p className="mt-0.5 text-sm text-ink-200">{t('Government of India certified exporter')}</p>
@@ -184,11 +187,11 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                                               segment === i ? 'bg-white' : 'hover:bg-white'
                                           }`}>
                                         <span aria-hidden className={`absolute bottom-3 left-0 top-3 w-1 rounded-full bg-brand-600 transition-opacity duration-200 ${segment === i ? 'opacity-100' : 'opacity-0 group-hover:opacity-70 group-focus-visible:opacity-70'}`} />
-                                        <span className={`t-caption font-bold tabular-nums transition-colors ${segment === i ? 'text-brand-600' : 'text-ink-300 group-hover:text-brand-500'}`}>
+                                        <span className={`t-caption font-bold tabular-nums transition-colors ${segment === i ? 'text-ink-800' : 'text-ink-300 group-hover:text-ink-800'}`}>
                                             {String(i + 1).padStart(2, '0')}
                                         </span>
                                         <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors duration-200 ${
-                                            segment === i ? 'border-brand-200 bg-brand-50 text-brand-700' : 'border-ink-200/60 bg-white text-ink-500 group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-700'
+                                            segment === i ? 'border-brand-200 bg-brand-50 text-ink-800' : 'border-ink-200/60 bg-white text-ink-500 group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-ink-800'
                                         }`}>
                                             <CategoryIcon name={cat.icon} size={20} />
                                         </span>
@@ -198,7 +201,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                                         </div>
                                         <FontAwesomeIcon style={{ fontSize: 18 }} icon={faArrowRight} aria-hidden
                                             className={`shrink-0 transition-[opacity,transform] duration-200 ${
-                                                segment === i ? 'translate-x-0 text-brand-600 opacity-100' : '-translate-x-1 text-ink-300 opacity-0 group-hover:translate-x-0 group-hover:text-brand-500 group-hover:opacity-100'
+                                                segment === i ? 'translate-x-0 text-ink-800 opacity-100' : '-translate-x-1 text-ink-300 opacity-0 group-hover:translate-x-0 group-hover:text-ink-800 group-hover:opacity-100'
                                             }`} />
                                     </Link>
                                 ))}
@@ -208,11 +211,11 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                                      className="explorer-panel relative flex h-full flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 via-brand-900 to-ink-950 p-8 text-white shadow-card sm:p-10">
                                     <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full border border-white/10" aria-hidden />
                                     <div className="absolute -bottom-20 -left-10 h-44 w-44 rounded-full border border-white/10" aria-hidden />
-                                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-brand-200">
+                                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-white">
                                         <CategoryIcon name={activeCat.icon} size={26} />
                                     </span>
                                     <h3 className="mt-5 t-h3">{activeCat.name}</h3>
-                                    <p className="mt-1 t-caption tabular-nums text-brand-300">{activeCat.products_count} products</p>
+                                    <p className="mt-1 t-caption tabular-nums text-white">{activeCat.products_count} products</p>
                                     {activeCat.intro && <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-ink-200">{activeCat.intro}</p>}
                                     {activeCat.samples?.length > 0 && (
                                         <div className="mt-6 flex items-center gap-2.5">
@@ -313,10 +316,11 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(12,165,235,0.14),transparent_55%)]" aria-hidden />
                     <Container className="relative">
                         <div className="mx-auto max-w-2xl text-center">
-                            <p className="mb-3 flex items-center justify-center gap-2.5 t-eyebrow text-gold-400">
-                                <span className="h-px w-6 bg-gold-400" aria-hidden />{c.global_eyebrow}<span className="h-px w-6 bg-gold-400" aria-hidden />
-                            </p>
-                            <h2 className="t-h2">{c.global_title}</h2>
+                            <p className="sr-only">{c.global_eyebrow}</p>
+                            <h2 className="t-h2 relative isolate">
+                                <span aria-hidden className="section-outline section-outline--dark">{c.global_eyebrow}</span>
+                                {c.global_title}
+                            </h2>
                             <p className="mt-4 t-lead text-pretty text-ink-200">{c.global_body}</p>
                             {c.global_cta_label && (
                                 <div className="mt-7">
@@ -332,7 +336,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                             <div className="rounded-2xl border border-white/15 bg-white/[0.05] p-4 shadow-card backdrop-blur-sm sm:p-6">
                                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-2 sm:mb-5">
                                     <p className="flex items-center gap-2.5 text-sm font-semibold text-white">
-                                        <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-gold-400">
+                                        <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white">
                                             <FontAwesomeIcon style={{ fontSize: 15 }} icon={faLocationDot} aria-hidden />
                                         </span>
                                         {t('Markets we serve')}
@@ -345,20 +349,20 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                                     {markets.map((m) => (
                                         <Link key={m.name} href={`/global-presence#${m.slug}`}
                                               className="group flex h-full items-center gap-3 rounded-xl border border-white/10 bg-ink-950/40 px-4 py-3.5 transition-[transform,border-color,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-gold-400/50 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
-                                            <CountryFlag iso={m.iso_code} className="h-5 w-7 ring-white/20" iconClass="h-5 w-5 text-gold-400" />
+                                            <CountryFlag iso={m.iso_code} className="h-5 w-7 ring-white/20" iconClass="h-5 w-5 text-white" />
                                             <span className="min-w-0 flex-1">
                                                 <span className="block truncate text-sm font-semibold">{m.name}</span>
                                                 {m.region && <span className="block truncate text-[11px] font-medium uppercase tracking-[0.06em] text-ink-400">{m.region}</span>}
                                             </span>
-                                            <FontAwesomeIcon style={{ fontSize: 14 }} icon={faArrowTrendUp} className="shrink-0 text-gold-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100" aria-hidden />
+                                            <FontAwesomeIcon style={{ fontSize: 14 }} icon={faArrowTrendUp} className="shrink-0 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100" aria-hidden />
                                         </Link>
                                     ))}
                                     {c.global_more_label && (
                                         <Link href="/global-presence"
-                                              className="group flex h-full items-center gap-3 rounded-xl border border-brand-400/40 bg-brand-500/10 px-4 py-3.5 transition-[transform,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300">
-                                            <FontAwesomeIcon style={{ fontSize: 18 }} icon={faGlobe} className="shrink-0 text-brand-300" aria-hidden />
-                                            <span className="flex-1 text-sm font-semibold text-brand-200">{c.global_more_label}</span>
-                                            <FontAwesomeIcon style={{ fontSize: 14 }} icon={faArrowTrendUp} className="shrink-0 text-brand-300 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                                              className="group flex h-full items-center gap-3 rounded-xl border border-white/20 bg-white/10 px-4 py-3.5 transition-[transform,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+                                            <FontAwesomeIcon style={{ fontSize: 18 }} icon={faGlobe} className="shrink-0 text-white" aria-hidden />
+                                            <span className="flex-1 text-sm font-semibold text-white">{c.global_more_label}</span>
+                                            <FontAwesomeIcon style={{ fontSize: 14 }} icon={faArrowTrendUp} className="shrink-0 text-white transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                                         </Link>
                                     )}
                                 </div>
@@ -456,7 +460,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                         <h2 className="t-h2 mx-auto max-w-2xl text-balance text-white">
                             {c.cta_title}
                         </h2>
-                        <p className="mx-auto mt-4 max-w-xl t-lead text-brand-100">
+                        <p className="mx-auto mt-4 max-w-xl t-lead text-white/80">
                             {c.cta_body}
                         </p>
                         <div className="mt-8 flex flex-wrap justify-center gap-3">

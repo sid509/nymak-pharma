@@ -58,7 +58,7 @@ export default function Field({ field, value, error, onChange }) {
                 </label>
                 {current && (
                     <div className="mb-2 flex items-center gap-3">
-                        <img src={`/${current}`} alt="" className="h-14 w-14 rounded-lg border border-ink-100 bg-white object-contain" />
+                        <img src={`/${current}`} alt={`Current ${String(label).toLowerCase()}`} className="h-14 w-14 rounded-lg border border-ink-100 bg-white object-contain" />
                         <p className="text-xs text-ink-400">Current image. Choose a file to replace.</p>
                     </div>
                 )}

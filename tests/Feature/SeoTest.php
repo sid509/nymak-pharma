@@ -81,10 +81,74 @@ class SeoTest extends TestCase
         $this->assertStringContainsString('Sitemap:', $robots);
         $this->assertStringContainsString('Disallow: /admin', $robots);
 
+        // AI crawlers are explicitly welcomed (GEO/AIO requirement) - and every
+        // named group must keep /admin disallowed since it replaces the * group.
+        foreach (['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Meta-ExternalAgent', 'Applebot-Extended', 'CCBot'] as $bot) {
+            $this->assertMatchesRegularExpression('/User-agent: '.preg_quote($bot, '/').'\s+Disallow: \/admin/', $robots, "robots.txt must explicitly allow {$bot} while keeping /admin blocked");
+        }
+
         // llms.txt is generated from site settings + catalogue (dynamic route)
         $llms = $this->get('/llms.txt')->assertOk()->getContent();
         $this->assertStringContainsString('Nymak Pharma', $llms);
         $this->assertStringContainsString('/products', $llms);
+        $this->assertStringContainsString('llms-full.txt', $llms);
+    }
+
+    #[Test]
+    public function llms_full_txt_lists_every_indexable_url(): void
+    {
+        $llms = $this->get('/llms-full.txt')->assertOk()->getContent();
+
+        $this->assertStringContainsString('/product/iv-fluids', $llms);
+        $this->assertStringContainsString('/global-presence', $llms);
+        $this->assertStringContainsString('/blog/', $llms);
+        // Product detail and member pages are part of the deep index.
+        $this->assertMatchesRegularExpression('/\/product\/[a-z0-9-]+\/[a-z0-9-]+/', $llms);
+        $this->assertStringContainsString('/team/', $llms);
+    }
+
+    #[Test]
+    public function per_page_json_ld_has_a_real_context_key(): void
+    {
+        // Blade must not turn the '@context' token into the @context() directive -
+        // every emitted node needs the literal key or parsers ignore it.
+        foreach (['/', '/faqs', '/about', '/global-presence'] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            preg_match_all('#<script type="application/ld\+json"[^>]*>(.*?)</script>#s', $html, $m);
+
+            foreach ($m[1] as $json) {
+                $this->assertStringNotContainsString('<?php', $json, "Raw PHP leaked into JSON-LD on {$url}");
+                $node = json_decode($json, true);
+                $this->assertSame('https://schema.org', $node['@context'] ?? null, "Missing @context in JSON-LD on {$url}");
+            }
+        }
+
+        // A product page must emit a Product node with a real @context.
+        $html = $this->get('/product/finished-formulations/alumak-20-120-tablets-liberia')->assertOk()->getContent();
+        preg_match_all('#<script type="application/ld\+json"[^>]*>(.*?)</script>#s', $html, $m);
+        $types = collect($m[1])->flatMap(fn ($j) => collect(data_get(json_decode($j, true), '@type', []))->flatten()->merge(data_get(json_decode($j, true), '@graph.*.@type', [])));
+        $this->assertContains('Product', $types);
+    }
+
+    #[Test]
+    public function robots_meta_allows_full_snippets_for_ai_overviews(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('max-snippet:-1', $html);
+    }
+
+    #[Test]
+    public function every_rendered_image_carries_an_alt_attribute(): void
+    {
+        foreach (['/', '/about', '/manufacturing', '/quality-certifications', '/products',
+            '/product/iv-fluids', '/global-presence', '/team', '/team/chintan-patel',
+            '/blog', '/faqs', '/contact', '/inside-nymak', '/ahmedabad'] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            preg_match_all('#<img\b[^>]*>#', $html, $m);
+            foreach ($m[0] as $tag) {
+                $this->assertMatchesRegularExpression('/\salt=["\']/', $tag, "Image without alt on {$url}: {$tag}");
+            }
+        }
     }
 
     #[Test]

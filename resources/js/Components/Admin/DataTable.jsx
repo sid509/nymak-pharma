@@ -23,7 +23,7 @@ export default function DataTable({
         let v = row[col.key];
         if (col.type === 'image') {
             return v
-                ? <img src={`/${v}`} alt="" className="h-10 w-10 rounded-lg border border-ink-100 bg-white object-contain" />
+                ? <img src={`/${v}`} alt={`${row.name || row.title || col.label} thumbnail`} className="h-10 w-10 rounded-lg border border-ink-100 bg-white object-contain" />
                 : <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-ink-50 text-[9px] font-bold uppercase text-ink-300">none</span>;
         }
         if (col.truncate && typeof v === 'string' && v.length > col.truncate) v = `${v.slice(0, col.truncate)}…`;

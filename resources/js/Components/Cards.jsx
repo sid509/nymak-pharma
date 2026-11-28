@@ -25,7 +25,7 @@ export function CategoryCard({ category, href, label = 'Explore category', index
             {/* Accent hairline draws across the top on hover */}
             <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-brand-600 to-brand-400 transition-transform duration-300 ease-out group-hover:scale-x-100" aria-hidden />
             <span className="flex items-start justify-between gap-3">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brand-100 bg-brand-50 text-brand-700 transition-colors duration-200 group-hover:border-brand-700 group-hover:bg-brand-700 group-hover:text-white">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brand-100 bg-brand-50 text-ink-800 transition-colors duration-200 group-hover:border-brand-700 group-hover:bg-brand-700 group-hover:text-white">
                     <CategoryIcon name={category.icon} size={20} />
                 </span>
                 {index != null && (

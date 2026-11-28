@@ -49,7 +49,7 @@ const syncHead = (page) => {
 
     document.title = fullTitle;
     upsertMeta('name', 'description', seo.description);
-    upsertMeta('name', 'robots', seo.robots || 'index, follow, max-image-preview:large');
+    upsertMeta('name', 'robots', seo.robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
     upsertLink('canonical', null, seo.canonical);
 
     document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());

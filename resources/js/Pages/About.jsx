@@ -146,7 +146,7 @@ export default function About({ seo, leadership, team, certifications, content, 
                     <div className="mt-12 grid gap-5 md:grid-cols-3">
                         {(content.values || []).map((v) => (
                             <div key={v.title} className="card-hover rounded-2xl border border-ink-100 bg-white p-7 text-center shadow-card">
-                                <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                                <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-ink-800">
                                     <Icon name={v.icon} />
                                 </span>
                                 <h3 className="mt-4 t-h4 text-ink-900">{v.title}</h3>

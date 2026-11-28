@@ -72,7 +72,7 @@ export default function ProductForm({ product = null, categories, markets }) {
                     <h2 className="text-sm font-bold uppercase tracking-wider text-ink-500">Image & visibility</h2>
                     {product?.image && (
                         <div className="flex items-center gap-3">
-                            <img src={`/${product.image}`} alt="" className="h-16 w-16 rounded-lg border border-ink-100 bg-white object-contain" />
+                            <img src={`/${product.image}`} alt={`${product.name || 'Product'} image`} className="h-16 w-16 rounded-lg border border-ink-100 bg-white object-contain" />
                             <p className="text-xs text-ink-400">Current image. Upload a new one to replace it.</p>
                         </div>
                     )}
@@ -80,7 +80,7 @@ export default function ProductForm({ product = null, categories, markets }) {
                         <label htmlFor="f-image" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-600">Product image</label>
                         <input id="f-image" type="file" accept="image/jpeg,image/png,image/webp"
                                onChange={(e) => set('image', e.target.files[0] || null)}
-                               className={`${inputCls} file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-brand-800`} />
+                               className={`${inputCls} file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-ink-800`} />
                         <p className="mt-1.5 text-xs text-ink-400">JPEG, PNG or WebP up to 2 MB, converted to WebP automatically.</p>
                         {form.errors.image && <p className="mt-1.5 text-xs font-semibold text-red-600" role="alert">{form.errors.image}</p>}
                     </div>
@@ -107,7 +107,7 @@ export default function ProductForm({ product = null, categories, markets }) {
 
                 <div className="flex items-center gap-3">
                     <button type="submit" disabled={form.processing}
-                            className="inline-flex items-center gap-2 rounded-lg bg-brand-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-800 disabled:opacity-60">
+                            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-brand-500 via-brand-600 to-brand-700 px-5 py-2.5 text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_8px_18px_-8px_rgba(28,138,42,.5)] hover:from-brand-400 hover:via-brand-500 hover:to-brand-600 disabled:opacity-60">
                         {form.processing ? <FontAwesomeIcon style={{ fontSize: 15 }} icon={faSpinner} className="animate-spin" aria-hidden /> : <FontAwesomeIcon style={{ fontSize: 15 }} icon={faFloppyDisk} aria-hidden />}
                         {form.processing ? 'Saving…' : isEdit ? 'Save changes' : 'Create product'}
                     </button>

@@ -38,7 +38,7 @@ export default function AdminLogin() {
                             {form.errors.password && <p className="mt-1 text-xs font-semibold text-red-600" role="alert">{form.errors.password}</p>}
                         </div>
                         <button type="submit" disabled={form.processing}
-                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-800 disabled:opacity-60">
+                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-brand-500 via-brand-600 to-brand-700 px-4 py-2.5 text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_8px_18px_-8px_rgba(28,138,42,.5)] hover:from-brand-400 hover:via-brand-500 hover:to-brand-600 disabled:opacity-60">
                             {form.processing ? <FontAwesomeIcon style={{ fontSize: 16 }} icon={faSpinner} className="animate-spin" /> : <FontAwesomeIcon style={{ fontSize: 16 }} icon={faRightToBracket} />}
                             Sign in
                         </button>

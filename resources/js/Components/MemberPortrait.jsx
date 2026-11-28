@@ -28,7 +28,7 @@ export default function MemberPortrait({ member, tone, className = '', initialCl
             <div className="absolute inset-0 bg-gradient-to-b from-white/[0.16] via-transparent to-black/[0.14]" aria-hidden />
             {member.photo ? (
                 <img src={`/${member.photo}`} alt={member.name} loading="lazy"
-                     className={`relative rounded-full object-cover object-top shadow-xl ring-4 ring-white/85 transition-opacity duration-300 group-hover:opacity-30 ${photoClass}`} />
+                     className={`relative rounded-full object-cover object-center shadow-xl ring-4 ring-white/85 transition-opacity duration-300 group-hover:opacity-30 ${photoClass}`} />
             ) : (
                 <span className={`relative font-semibold tracking-[0.05em] text-white/95 transition-opacity duration-300 group-hover:opacity-30 ${initialClass}`} aria-hidden>{member.initials}</span>
             )}

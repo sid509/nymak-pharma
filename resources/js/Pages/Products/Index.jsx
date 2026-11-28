@@ -26,7 +26,7 @@ export default function ProductsIndex({ seo, categories, branded = [], content: 
                             <Reveal delay={Math.min(categories.length * 60, 300)} className="h-full">
                                 <div className="card-hover flex h-full flex-col justify-center rounded-2xl bg-gradient-to-br from-brand-700 to-brand-900 p-6 text-white shadow-card">
                                     <h3 className="t-h4">{c.cta_card_title}</h3>
-                                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-brand-100">{c.cta_card_body}</p>
+                                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/80">{c.cta_card_body}</p>
                                     <ButtonLink href="/contact" variant="light" className="mt-4 self-start">{c.cta_card_button} <FontAwesomeIcon style={{ fontSize: 15 }} icon={faArrowRight} className="btn-arrow" aria-hidden /></ButtonLink>
                                 </div>
                             </Reveal>

@@ -103,7 +103,7 @@ export default function ProductsCatalogue({ seo, category, groups, siblings, con
                             {c.show_cta && (
                                 <div className="mt-14 rounded-2xl bg-gradient-to-br from-brand-700 to-brand-900 p-8 text-white">
                                     <h2 className="t-h3">{fill(c.cta_title, vars)}</h2>
-                                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-100">{c.cta_body}</p>
+                                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/80">{c.cta_body}</p>
                                     <ButtonLink href="/contact" variant="light" className="mt-5">{c.cta_button} <FontAwesomeIcon style={{ fontSize: 15 }} icon={faArrowRight} className="btn-arrow" aria-hidden /></ButtonLink>
                                 </div>
                             )}

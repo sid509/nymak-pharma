@@ -1,3 +1,88 @@
+# Nymak Pharma — robots.txt
+# All public content is open to search engines and AI crawlers; only the
+# admin panel and enquiry endpoints are excluded. Named AI crawlers get their
+# own groups so the intent is unambiguous (a named group replaces the * group,
+# so /admin is repeated in each).
+
+# OpenAI — model training (GPTBot), ChatGPT search (OAI-SearchBot),
+# user-triggered fetches (ChatGPT-User)
+User-agent: GPTBot
+Disallow: /admin
+
+User-agent: OAI-SearchBot
+Disallow: /admin
+
+User-agent: ChatGPT-User
+Disallow: /admin
+
+# Anthropic — Claude training, search and user-triggered fetches
+User-agent: ClaudeBot
+Disallow: /admin
+
+User-agent: Claude-User
+Disallow: /admin
+
+User-agent: Claude-SearchBot
+Disallow: /admin
+
+# Perplexity — index and user-triggered fetches
+User-agent: PerplexityBot
+Disallow: /admin
+
+User-agent: Perplexity-User
+Disallow: /admin
+
+# Google — Search indexing (Googlebot) and AI Overviews/Gemini training
+# (Google-Extended) stated explicitly.
+User-agent: Googlebot
+Disallow: /admin
+
+User-agent: Google-Extended
+Disallow: /admin
+
+# Microsoft Copilot (Bingbot is also covered by * but stated explicitly)
+User-agent: Bingbot
+Disallow: /admin
+
+# Meta AI (Llama / meta.ai)
+User-agent: Meta-ExternalAgent
+Disallow: /admin
+
+User-agent: FacebookBot
+Disallow: /admin
+
+# Apple Intelligence training
+User-agent: Applebot-Extended
+Disallow: /admin
+
+# Amazon Alexa answers
+User-agent: Amazonbot
+Disallow: /admin
+
+# Common Crawl — training corpus used by many LLMs
+User-agent: CCBot
+Disallow: /admin
+
+# You.com, Mistral, Cohere, Allen Institute, Diffbot, ByteDance Doubao
+User-agent: YouBot
+Disallow: /admin
+
+User-agent: MistralAI-User
+Disallow: /admin
+
+User-agent: cohere-ai
+Disallow: /admin
+
+User-agent: AI2Bot
+Disallow: /admin
+
+User-agent: Diffbot
+Disallow: /admin
+
+User-agent: Bytespider
+Disallow: /admin
+
+# Everything else — full access except the admin area
 User-agent: *
 Allow: /
 Disallow: /admin

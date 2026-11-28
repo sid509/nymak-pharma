@@ -53,7 +53,7 @@ class ContactController extends Controller
         // Honeypot/min-time gate: fake success, store nothing - but log why
         // so real submissions caught by the gate stay diagnosable.
         if ($request->looksLikeSpam()) {
-            \Log::info('Enquiry discarded by spam gate', [
+            \Log::warning('Enquiry discarded by spam gate', [
                 'reason' => $request->filled(config('nymak.enquiry.honeypot')) ? 'honeypot' : 'min_time',
                 'email' => $request->input('email'),
                 'ip' => $request->ip(),
@@ -71,7 +71,10 @@ class ContactController extends Controller
         Notification::route('mail', config('nymak.enquiry.notify_to'))
             ->notify(new EnquiryReceived($enquiry));
 
-        return redirect()->route('contact')->with('success',
-            __('Thank you. Your enquiry has been received. Our exports team will get back to you shortly.'));
+        // Real submissions land on the dedicated /thank-you page - its
+        // page_view is the GA4 conversion signal.
+        return redirect()->route('contact.thanks')
+            ->with('enquiry_submitted', true)
+            ->with('enquiry_name', $enquiry->name);
     }
 }

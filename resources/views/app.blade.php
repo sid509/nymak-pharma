@@ -23,7 +23,7 @@
         @if (!empty($locales['en']))
             <link rel="alternate" hreflang="x-default" href="{{ $locales['en'] }}">
         @endif
-        <meta name="robots" content="{{ $seo['robots'] ?? 'index, follow, max-image-preview:large' }}">
+        <meta name="robots" content="{{ $seo['robots'] ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
 
         {{-- Open Graph --}}
         <meta property="og:type" content="{{ $seo['type'] ?? 'website' }}">
@@ -64,7 +64,7 @@
 
         {{-- Per-page schema nodes (Product, Article, FAQPage, BreadcrumbList...) --}}
         @foreach (($seo['schema'] ?? []) as $node)
-            <script type="application/ld+json" data-page-schema>{!! json_encode(array_merge(['@context' => 'https://schema.org'], $node)) !!}</script>
+            <script type="application/ld+json" data-page-schema>{!! \App\Support\Seo::schemaNodeJson($node) !!}</script>
         @endforeach
 
         @viteReactRefresh
