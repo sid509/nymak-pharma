@@ -68,7 +68,7 @@ class HomeController extends Controller
                 ->limit(6)
                 ->get(['id', 'name', 'slug', 'image', 'description', 'product_category_id', 'i18n']) : [],
             'testimonials' => Testimonial::orderBy('sort_order')->get(['name', 'country', 'quote', 'i18n']),
-            'certifications' => Certification::orderBy('sort_order')->limit(6)->get(['name', 'issuer', 'image']),
+            'certifications' => Certification::orderBy('sort_order')->limit(6)->get(['name', 'issuer', 'description', 'image']),
             'posts' => Post::published()->latest('published_at')->limit(3)
                 ->get(['title', 'slug', 'category', 'excerpt', 'published_at', 'i18n']),
             'faqs' => $faqs,

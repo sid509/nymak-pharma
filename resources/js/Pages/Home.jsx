@@ -1,8 +1,8 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight, faArrowTrendUp, faAward, faBoxesStacked, faCircleCheck, faGlobe, faHeartPulse, faIndustry, faLocationDot, faPills, faQuoteLeft } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRight, faArrowTrendUp, faAward, faBoxesStacked, faCircleCheck, faGlobe, faHeartPulse, faIndustry, faLocationDot, faPills, faQuoteLeft, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { usePage } from '@inertiajs/react';
 import Link from '../i18n/LocaleLink';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Reveal, useScrollProgress } from '../Components/Motion';
 import Accordion from '../Components/Accordion';
@@ -22,7 +22,21 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
     const [parallaxRef, parallax] = useScrollProgress();
     const parallaxY = Math.round((parallax - 0.5) * 40); // ±20px drift; stays inside the image's overscan
     const [segment, setSegment] = useState(0);
+    const [activeCert, setActiveCert] = useState(null);
     const activeCat = categories[segment] || categories[0];
+
+    useEffect(() => {
+        if (!activeCert) return undefined;
+        const closeOnEscape = (event) => {
+            if (event.key === 'Escape') setActiveCert(null);
+        };
+        window.addEventListener('keydown', closeOnEscape);
+        document.body.style.overflow = 'hidden';
+        return () => {
+            window.removeEventListener('keydown', closeOnEscape);
+            document.body.style.overflow = '';
+        };
+    }, [activeCert]);
 
     return (
         <SiteLayout>
@@ -282,8 +296,8 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                             {[0, 1].map((track) => (
                                 <div key={track} className="marquee-track marquee-track--certs" aria-hidden={track === 1}>
                                     {certifications.map((cert) => (
-                                        <div key={cert.name}
-                                             className="card-hover flex w-72 shrink-0 flex-col items-center rounded-2xl border border-ink-100 bg-white px-10 py-10 text-center shadow-card sm:w-80">
+                                        <button key={cert.name} type="button" onClick={() => setActiveCert(cert)} tabIndex={track === 1 ? -1 : 0}
+                                                className="card-hover flex w-72 shrink-0 cursor-pointer flex-col items-center rounded-2xl border border-ink-100 bg-white px-10 py-10 text-center shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:w-80">
                                             {cert.image ? (
                                                 <img src={`/${cert.image}`} alt={track === 0 ? `${cert.name} certification` : ''} width="240" height="240" loading="lazy"
                                                      className="h-36 w-auto object-contain" />
@@ -292,7 +306,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                                             )}
                                             <p className="mt-6 text-base font-semibold text-ink-900">{cert.name}</p>
                                             {cert.issuer && <p className="mt-1.5 t-caption text-ink-500">{cert.issuer}</p>}
-                                        </div>
+                                        </button>
                                     ))}
                                 </div>
                             ))}
@@ -473,6 +487,33 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                         </div>
                     </Container>
                 </section>
+            )}
+
+            {activeCert && (
+                <div role="dialog" aria-modal="true" aria-labelledby="certification-modal-title"
+                     className="fixed inset-0 z-[70] flex items-center justify-center bg-ink-950/70 p-4 backdrop-blur-sm"
+                     onClick={() => setActiveCert(null)}>
+                    <div className="relative max-h-[90vh] w-full max-w-3xl overflow-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-7"
+                         onClick={(event) => event.stopPropagation()}>
+                        <button type="button" onClick={() => setActiveCert(null)} aria-label="Close certification preview"
+                                className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-ink-500 shadow-card transition-colors hover:text-ink-900">
+                            <FontAwesomeIcon style={{ fontSize: 18 }} icon={faXmark} aria-hidden />
+                        </button>
+                        <div className="flex min-h-72 items-center justify-center rounded-xl bg-ink-50 p-5">
+                            {activeCert.image ? (
+                                <img src={`/${activeCert.image}`} alt={`${activeCert.name} certificate`} width="900" height="900"
+                                     className="max-h-[62vh] w-auto max-w-full object-contain" />
+                            ) : (
+                                <FontAwesomeIcon style={{ fontSize: 96 }} icon={faAward} className="text-brand-600" aria-hidden />
+                            )}
+                        </div>
+                        <div className="mt-5 pr-10">
+                            <h3 id="certification-modal-title" className="t-h3 text-ink-950">{activeCert.name}</h3>
+                            {activeCert.issuer && <p className="mt-1 text-sm font-semibold uppercase tracking-[0.04em] text-brand-700">{activeCert.issuer}</p>}
+                            {activeCert.description && <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-600">{activeCert.description}</p>}
+                        </div>
+                    </div>
+                </div>
             )}
         </SiteLayout>
     );
