@@ -183,9 +183,9 @@ class PageContent extends Model
         'contact' => [
             ['hero_eyebrow', 'Hero eyebrow', 'text', 'Contact Us'],
             ['hero_title', 'Hero title', 'text', 'Talk to a pharmaceutical company in India'],
-            ['hero_lead', 'Hero lead', 'textarea', 'Whether you are a distributor, hospital, NGO or health programme, share your requirement with our pharmaceutical company in India: a pharma supplier India relies on and a pharmaceutical exporter India works with across 24+ markets. The fastest way to contact pharmaceutical manufacturer India offices like ours is the enquiry form below.'],
+            ['hero_lead', 'Hero lead', 'textarea', 'Whether you are a distributor, hospital, NGO or health programme, share your requirement with our pharmaceutical company in India: a pharma supplier India relies on and a pharmaceutical exporter India works with across 24+ markets.'],
             ['form_title', 'Form heading', 'text', 'Send an enquiry to a pharmaceutical company in India'],
-            ['form_lead', 'Form subheading', 'text', 'Fields marked * are required. Your enquiry reaches a pharma manufacturer, pharma supplier and medicine manufacturer under one roof.'],
+            ['form_lead', 'Form subheading', 'text', 'The fastest way to contact pharmaceutical manufacturer in India is the enquiry form below.'],
         ],
         'products.index' => [
             ['hero_eyebrow', 'Hero eyebrow', 'text', 'Our Products'],

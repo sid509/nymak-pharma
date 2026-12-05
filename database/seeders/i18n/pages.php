@@ -311,11 +311,11 @@ return [
     'contact.hero_eyebrow' => ['fr' => 'Contact', 'es' => 'Contacto'],
     'contact.hero_title' => ['fr' => 'Parlez à une société pharmaceutique en Inde', 'es' => 'Hable con una compañía farmacéutica de la India'],
     'contact.hero_lead' => [
-        'fr' => 'Distributeur, hôpital, ONG ou programme de santé : partagez votre besoin avec notre société pharmaceutique en Inde, un fournisseur pharma sur lequel l’Inde compte et un exportateur pharmaceutique avec lequel l’Inde travaille sur plus de 24 marchés. Le moyen le plus rapide de contacter un fabricant pharmaceutique en Inde comme le nôtre est le formulaire ci-dessous.',
-        'es' => 'Distribuidor, hospital, ONG o programa de salud: comparta su requisito con nuestra compañía farmacéutica en la India, un proveedor farma en el que la India confía y un exportador farmacéutico con el que la India trabaja en más de 24 mercados. La forma más rápida de contactar con un fabricante farmacéutico de la India como el nuestro es el formulario de abajo.',
+        'fr' => 'Distributeur, hôpital, ONG ou programme de santé : partagez votre besoin avec notre société pharmaceutique en Inde, un fournisseur pharma sur lequel l’Inde compte et un exportateur pharmaceutique avec lequel l’Inde travaille sur plus de 24 marchés.',
+        'es' => 'Distribuidor, hospital, ONG o programa de salud: comparta su requisito con nuestra compañía farmacéutica en la India, un proveedor farma en el que la India confía y un exportador farmacéutico con el que la India trabaja en más de 24 mercados.',
     ],
     'contact.form_title' => ['fr' => 'Envoyer une demande à une société pharmaceutique en Inde', 'es' => 'Enviar una consulta a una compañía farmacéutica de la India'],
-    'contact.form_lead' => ['fr' => 'Les champs marqués * sont obligatoires. Votre demande parvient à un fabricant pharma, un fournisseur pharma et un fabricant de médicaments sous un même toit.', 'es' => 'Los campos marcados * son obligatorios. Su consulta llega a un fabricante farma, un proveedor farma y un fabricante de medicamentos bajo un mismo techo.'],
+    'contact.form_lead' => ['fr' => 'Le moyen le plus rapide de contacter un fabricant pharmaceutique en Inde est le formulaire ci-dessous.', 'es' => 'La forma más rápida de contactar con un fabricante farmacéutico en la India es el formulario de abajo.'],
 
     // ── products ─────────────────────────────────────────────────────
     'products.index.hero_eyebrow' => ['fr' => 'Nos produits', 'es' => 'Nuestros productos'],
