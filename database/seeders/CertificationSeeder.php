@@ -10,22 +10,22 @@ class CertificationSeeder extends Seeder
     public function run(): void
     {
         $certifications = [
-            ['WHO-GMP Certificate', 'Food & Drugs Control Administration, Gujarat',
+            ['WHO-GMP Certificate', null,
                 'Good Manufacturing Practices certification for the pharmaceutical manufacturing facility, covering quality systems, premises and processes.',
                 'images/certifications/who-gmp.webp'],
-            ['ISO 13485:2016', 'International Management Certification',
+            ['ISO 13485:2016', 'Quality Management Certificate',
                 'Quality management system certification covering medical devices and pharmaceutical manufacturing operations.',
                 'images/certifications/iso.webp'],
-            ['Star Export House', 'Government of India, DGFT',
+            ['Star Export House', 'Recognized by Government of India',
                 'Certificate of Recognition as a Star Export House, awarded for sustained export performance.',
                 'images/certifications/star-export-house.webp'],
-            ['Pharmexcil RCMC', 'Pharmaceuticals Export Promotion Council of India',
+            ['Registration cum Membership Certificate', 'Pharmaceuticals Export Promotion Council of India',
                 'Registration-cum-Membership Certificate with India\'s pharmaceutical export promotion council.',
                 'images/certifications/rx-india.webp'],
             ['Importer-Exporter Code (IEC)', 'Government of India',
                 'Importer-Exporter Code registration authorising international trade operations.',
                 null],
-            ['GST Registration', 'Government of India',
+            ['Goods and Services Tax Registration', 'Government of India',
                 'Goods and Services Tax registration for Nymak Pharma Private Limited.',
                 null],
         ];

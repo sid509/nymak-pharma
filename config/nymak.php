@@ -41,8 +41,6 @@ return [
         'country_code' => 'IN',
     ],
 
-    'branch_address' => 'A-802, Money Plant High Street, Near BSNL Office, Jagatpur Road, SG Highway, Ahmedabad, Gujarat, India',
-
     /*
     |--------------------------------------------------------------------------
     | Overseas offices / authorised distributors
@@ -60,19 +58,20 @@ return [
             'longitude' => 69.72,
         ],
         [
-            'name' => 'Nymak Pharma - Branch Office',
+            'name' => 'Nymak Pharma - Corporate Office',
             'city' => 'Ahmedabad',
-            'address' => 'A-802, Money Plant High Street, Near BSNL Office, Jagatpur Road, SG Highway, Ahmedabad, Gujarat, India',
-            'phone' => '+91 98252 25567',
+            'address' => '507, The Empire, Sola, S G Highway, Ahmedabad, Gujarat, India',
+            'phone' => null,
             'email' => 'info@nymakpharma.com',
             'country_code' => 'IN',
-            'latitude' => 23.07,
-            'longitude' => 72.55,
+            'latitude' => 23.072927,
+            'longitude' => 72.524733,
         ],
         [
-            'name' => 'Nymak Pharma, United Kingdom',
-            'city' => 'London',
+            'name' => 'PW Consultancy',
+            'city' => 'Harrow',
             'address' => '39, Moat Drive, Harrow, Middlesex, HA1 4RY, United Kingdom',
+            'image' => 'images/clients/pw-consultancy.png',
             'phone' => '+44 7943 534797',
             'email' => 'paresh.wadhwani@nymakpharma.com',
             'country_code' => 'GB',
@@ -80,9 +79,9 @@ return [
             'longitude' => -0.34,
         ],
         [
-            'name' => 'Core Africa, Sierra Leone',
+            'name' => 'Core Africa SL Ltd',
             'city' => 'Freetown',
-            'address' => '1st Floor, 39 Liverpool Street (UP), Off Pademba Road, Freetown, Sierra Leone',
+            'address' => '39 Liverpool Street (UP), Off Pademba Road, Freetown, Sierra Leone',
             'phone' => '+232 90855049',
             'email' => 'sierraleone@coreafrica.net',
             'country_code' => 'SL',

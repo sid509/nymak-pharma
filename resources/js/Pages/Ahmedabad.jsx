@@ -35,12 +35,16 @@ export default function Ahmedabad({ seo, offices, content: c }) {
                                             <FontAwesomeIcon style={{ fontSize: 15 }} icon={faBuilding} className="text-brand-700" aria-hidden />{o.name}
                                         </h4>
                                         <p className="mt-2 text-sm leading-relaxed text-ink-600">{o.address}</p>
-                                        <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-ink-800">
-                                            <FontAwesomeIcon style={{ fontSize: 13 }} icon={faPhone} className="text-brand-600" aria-hidden />{o.phone}
-                                        </p>
-                                        <a href={`mailto:${o.email}`} className="mt-1 flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline">
-                                            <FontAwesomeIcon style={{ fontSize: 13 }} icon={faEnvelope} aria-hidden />{o.email}
-                                        </a>
+                                        {(o.phone || o.phone_alt) && (
+                                            <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-ink-800">
+                                                <FontAwesomeIcon style={{ fontSize: 13 }} icon={faPhone} className="text-brand-600" aria-hidden />{[o.phone, o.phone_alt].filter(Boolean).join(' · ')}
+                                            </p>
+                                        )}
+                                        {o.email && (
+                                            <a href={`mailto:${o.email}`} className="mt-1 flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline">
+                                                <FontAwesomeIcon style={{ fontSize: 13 }} icon={faEnvelope} aria-hidden />{o.email}
+                                            </a>
+                                        )}
                                     </address>
                                 ))}
                             </div>

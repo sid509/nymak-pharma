@@ -26,7 +26,7 @@ return [
     'home.hero_secondary_label' => ['fr' => 'Contactez-nous', 'es' => 'Contáctenos'],
     'home.stats_years_label' => ['fr' => 'Années de lifecare', 'es' => 'Años de lifecare'],
     'home.stats_countries_label' => ['fr' => 'Pays d’exportation', 'es' => 'Países de exportación'],
-    'home.stats_containers_label' => ['fr' => 'Conteneurs par exercice', 'es' => 'Contenedores por ejercicio'],
+    'home.stats_containers_label' => ['fr' => 'Conteneurs par an', 'es' => 'Contenedores por año'],
     'home.stats_products_label' => ['fr' => 'Produits au catalogue', 'es' => 'Productos en cartera'],
     'home.about_eyebrow' => ['fr' => 'À propos de Nymak Pharma', 'es' => 'Acerca de Nymak Pharma'],
     'home.about_title' => [
@@ -42,8 +42,8 @@ return [
         'es' => 'Lo que nos distingue entre las compañías farmacéuticas de la India es cuánto se hace bajo un mismo techo: una planta WHO-GMP en Mundra, Gujarat, con equipos internos de regulación, laboratorio de CQ, CG y diseño que producen embalajes conformes y listos para el mercado. Es la escala operativa que los fabricantes farmacéuticos en la India tardan décadas en alcanzar.',
     ],
     'home.about_p3' => [
-        'fr' => 'Parmi les fabricants pharmaceutiques indiens, Nymak est une Star Export House certifiée par le gouvernement indien, expédiant plus de 200 conteneurs au cours de l’exercice 2023-24 : une seule équipe répond du produit, des documents, de l’emballage et du port.',
-        'es' => 'Entre los fabricantes farmacéuticos indios, Nymak es una Star Export House certificada por el Gobierno de la India, que envía más de 200 contenedores en el ejercicio 2023-24: un solo equipo responde del producto, la documentación, el embalaje y el puerto.',
+        'fr' => 'Parmi les fabricants pharmaceutiques indiens, Nymak est une Star Export House certifiée par le gouvernement indien, expédiant plus de 200 conteneurs au cours de l’exercice 2023-24 : une seule équipe répond du produit, de la réglementation, de l’emballage et de la logistique.',
+        'es' => 'Entre los fabricantes farmacéuticos indios, Nymak es una Star Export House certificada por el Gobierno de la India, que envía más de 200 contenedores en el ejercicio 2023-24: un solo equipo responde del producto, la regulación, el embalaje y la logística.',
     ],
     'home.about_cta_label' => ['fr' => 'Notre histoire', 'es' => 'Nuestra historia'],
     'home.about_cta2_label' => ['fr' => 'Voir notre site', 'es' => 'Ver nuestra planta'],
@@ -71,8 +71,8 @@ return [
         'es' => 'Certificados para los mercados que exigen pruebas',
     ],
     'home.quality_body' => [
-        'fr' => 'Chaque lot est analysé par notre laboratoire de contrôle qualité interne et libéré uniquement après revue AQ. Les systèmes WHO-GMP, ISO 13485:2016, Star Export House et Pharmexcil sont maintenus comme des processus vivants et audités. C’est la discipline attendue des fabricants de médicaments en Inde dont les produits voyagent sur la seule documentation.',
-        'es' => 'Cada lote es analizado por nuestro laboratorio de control de calidad interno y liberado solo tras la revisión de CG. Los sistemas WHO-GMP, ISO 13485:2016, Star Export House y Pharmexcil se mantienen como procesos vivos y auditados. Es la disciplina que se espera de los fabricantes de medicamentos de la India cuyos productos viajan solo con documentación.',
+        'fr' => 'Chaque lot est analysé par notre laboratoire de contrôle qualité interne et libéré uniquement après revue AQ. Les systèmes WHO-GMP et ISO 13485:2016 sont maintenus comme des processus vivants et audités. C’est la discipline attendue des fabricants de médicaments en Inde dont les produits voyagent sur la seule documentation.',
+        'es' => 'Cada lote es analizado por nuestro laboratorio de control de calidad interno y liberado solo tras la revisión de CG. Los sistemas WHO-GMP e ISO 13485:2016 se mantienen como procesos vivos y auditados. Es la disciplina que se espera de los fabricantes de medicamentos de la India cuyos productos viajan solo con documentación.',
     ],
     'home.quality_cta_label' => ['fr' => 'Toutes les certifications', 'es' => 'Todas las certificaciones'],
     'home.global_eyebrow' => ['fr' => 'Présence mondiale', 'es' => 'Presencia global'],
@@ -197,10 +197,6 @@ return [
     ],
     'about.credentials_eyebrow' => ['fr' => 'Références', 'es' => 'Credenciales'],
     'about.credentials_title' => ['fr' => 'Vérifiées, pas seulement affirmées', 'es' => 'Verificadas, no solo declaradas'],
-    'about.credentials_body' => [
-        'fr' => 'Fabrication certifiée WHO-GMP, systèmes qualité ISO 13485:2016, reconnaissance Star Export House et adhésion à Pharmexcil: des références que régulateurs et partenaires peuvent vérifier, et la norme à laquelle sont tenus les fabricants pharmaceutiques indiens fournissant des marchés réglementés.',
-        'es' => 'Fabricación certificada WHO-GMP, sistemas de calidad ISO 13485:2016, reconocimiento Star Export House y membresía en Pharmexcil: credenciales que reguladores y socios pueden verificar, el estándar al que se atienen los fabricantes farmacéuticos de la India que abastecen mercados regulados.',
-    ],
 
     // ── manufacturing ────────────────────────────────────────────────
     'manufacturing.hero_eyebrow' => ['fr' => 'Fabrication', 'es' => 'Fabricación'],
@@ -315,8 +311,8 @@ return [
     'contact.hero_eyebrow' => ['fr' => 'Contact', 'es' => 'Contacto'],
     'contact.hero_title' => ['fr' => 'Parlez à une société pharmaceutique en Inde', 'es' => 'Hable con una compañía farmacéutica de la India'],
     'contact.hero_lead' => [
-        'fr' => 'Distributeur, hôpital, ONG ou programme de santé : partagez votre besoin avec notre société pharmaceutique en Inde, un fournisseur pharma sur lequel comptent les appels d’offres en Inde et un exportateur pharmaceutique avec lequel l’Inde travaille sur plus de 24 marchés. Le moyen le plus rapide de contacter un fabricant pharmaceutique en Inde comme le nôtre est le formulaire ci-dessous.',
-        'es' => 'Distribuidor, hospital, ONG o programa de salud: comparta su requisito con nuestra compañía farmacéutica en la India, un proveedor farma en el que confían las licitaciones de la India y un exportador farmacéutico con el que la India trabaja en más de 24 mercados. La forma más rápida de contactar con un fabricante farmacéutico de la India como el nuestro es el formulario de abajo.',
+        'fr' => 'Distributeur, hôpital, ONG ou programme de santé : partagez votre besoin avec notre société pharmaceutique en Inde, un fournisseur pharma sur lequel l’Inde compte et un exportateur pharmaceutique avec lequel l’Inde travaille sur plus de 24 marchés. Le moyen le plus rapide de contacter un fabricant pharmaceutique en Inde comme le nôtre est le formulaire ci-dessous.',
+        'es' => 'Distribuidor, hospital, ONG o programa de salud: comparta su requisito con nuestra compañía farmacéutica en la India, un proveedor farma en el que la India confía y un exportador farmacéutico con el que la India trabaja en más de 24 mercados. La forma más rápida de contactar con un fabricante farmacéutico de la India como el nuestro es el formulario de abajo.',
     ],
     'contact.form_title' => ['fr' => 'Envoyer une demande à une société pharmaceutique en Inde', 'es' => 'Enviar una consulta a una compañía farmacéutica de la India'],
     'contact.form_lead' => ['fr' => 'Les champs marqués * sont obligatoires. Votre demande parvient à un fabricant pharma, un fournisseur pharma et un fabricant de médicaments sous un même toit.', 'es' => 'Los campos marcados * son obligatorios. Su consulta llega a un fabricante farma, un proveedor farma y un fabricante de medicamentos bajo un mismo techo.'],
@@ -440,8 +436,8 @@ return [
     'markets.index.map_eyebrow' => ['fr' => 'Où nous travaillons', 'es' => 'Dónde trabajamos'],
     'markets.index.map_title' => ['fr' => 'Une seule ligne d’approvisionnement de l’Inde vers le monde', 'es' => 'Una sola línea de suministro de la India al mundo'],
     'markets.index.map_lead' => [
-        'fr' => 'Chaque épingle marque un marché que nous approvisionnons aujourd’hui : or pour nos bureaux, bleu pour les marchés éthiques, vert pour les marchés partenaires. Cliquez sur une épingle, ou choisissez dans la liste, pour voir le travail, les produits et les équipes sur place.',
-        'es' => 'Cada pin marca un mercado al que suministramos hoy: dorado para nuestras oficinas, azul para mercados éticos, verde para mercados asociados. Haga clic en un pin, o elija de la lista, para ver el trabajo, los productos y las personas sobre el terreno.',
+        'fr' => 'Chaque épingle marque un marché que nous approvisionnons aujourd’hui : or pour nos bureaux, bleu pour les marchés éthiques, vert pour les marchés partenaires.',
+        'es' => 'Cada pin marca un mercado al que suministramos hoy: dorado para nuestras oficinas, azul para mercados éticos, verde para mercados asociados.',
     ],
     'markets.index.map_empty_title' => ['fr' => 'Choisissez une épingle, explorez un marché', 'es' => 'Elija un pin, explore un mercado'],
     'markets.index.map_empty_body' => [
@@ -574,8 +570,8 @@ return [
     ],
     'ahmedabad.overview_title' => ['fr' => 'Bureau corporate, Ahmedabad', 'es' => 'Oficina corporativa, Ahmedabad'],
     'ahmedabad.overview_p1' => [
-        'fr' => 'Parmi les sociétés pharmaceutiques d’Ahmedabad, Nymak Pharma dirige son bureau corporate au Money Plant High Street, SG Highway : le centre commercial où nos équipes export, affaires réglementaires, design et comptabilité coordonnent chaque envoi quittant notre usine de Mundra, à environ 90 kilomètres au sud-ouest sur la côte du Kutch. C’est l’adresse à laquelle les partenaires écrivent, l’équipe qui répond, et le point où les commandes d’export deviennent des envois enregistrés et documentés. Choisir Ahmedabad pour le bureau corporate était délibéré : cela place Nymak parmi les sociétés pharmaceutiques du Gujarat les plus proches de l’infrastructure d’exportation, des organismes professionnels et des talents commerciaux de l’État, tandis que l’usine reste à quelques minutes du quai.',
-        'es' => 'Entre las compañías farmacéuticas de Ahmedabad, Nymak Pharma dirige su oficina corporativa en Money Plant High Street, SG Highway: el centro comercial donde nuestros equipos de exportación, asuntos regulatorios, diseño y contabilidad coordinan cada envío que sale de nuestra planta de Mundra, a unos 90 kilómetros al suroeste en la costa de Kutch. Es la dirección a la que los socios escriben, el equipo que responde, y el punto donde los pedidos de exportación se convierten en envíos registrados y documentados. Elegir Ahmedabad para la oficina corporativa fue deliberado: sitúa a Nymak entre las compañías farmacéuticas de Gujarat más cercanas a la infraestructura de exportación, los organismos del sector y el talento comercial del estado, mientras la planta permanece a minutos del muelle.',
+        'fr' => 'Parmi les sociétés pharmaceutiques d’Ahmedabad, Nymak Pharma dirige son bureau corporate au 507, The Empire, Sola, S G Highway : le centre commercial où nos équipes export, affaires réglementaires, design et comptabilité coordonnent chaque envoi quittant notre usine de Mundra, à environ 90 kilomètres au sud-ouest sur la côte du Kutch. C’est l’adresse à laquelle les partenaires écrivent, l’équipe qui répond, et le point où les commandes d’export deviennent des envois enregistrés et documentés. Choisir Ahmedabad pour le bureau corporate était délibéré : cela place Nymak parmi les sociétés pharmaceutiques du Gujarat les plus proches de l’infrastructure d’exportation, des organismes professionnels et des talents commerciaux de l’État, tandis que l’usine reste à quelques minutes du quai.',
+        'es' => 'Entre las compañías farmacéuticas de Ahmedabad, Nymak Pharma dirige su oficina corporativa en 507, The Empire, Sola, S G Highway: el centro comercial donde nuestros equipos de exportación, asuntos regulatorios, diseño y contabilidad coordinan cada envío que sale de nuestra planta de Mundra, a unos 90 kilómetros al suroeste en la costa de Kutch. Es la dirección a la que los socios escriben, el equipo que responde, y el punto donde los pedidos de exportación se convierten en envíos registrados y documentados. Elegir Ahmedabad para la oficina corporativa fue deliberado: sitúa a Nymak entre las compañías farmacéuticas de Gujarat más cercanas a la infraestructura de exportación, los organismos del sector y el talento comercial del estado, mientras la planta permanece a minutos del muelle.',
     ],
     'ahmedabad.overview_p2' => [
         'fr' => 'Le bureau gère le travail que les acheteurs ressentent sans le voir : dossiers d’enregistrement pour les marchés de destination, emballages et étiquetage conformes conçus en interne, documentation d’appels d’offres pour les programmes, et documents d’exportation qui mènent un envoi de notre entrepôt aux ports de Mundra et Kandla. Quand un distributeur demande ce qui distingue un fabricant pharmaceutique d’Ahmedabad d’un bureau de négoce, la réponse est cette équipe : des spécialistes qui suivent le dossier de la première demande au connaissement final. Le bureau accueille aussi les aspects pour lesquels les acheteurs nous rendent visite : programmation des audits, validations d’emballage, envois d’échantillons et revues de contrat qui transforment un devis en accord d’approvisionnement durable. C’est la forme de travail d’une société de fabrication pharmaceutique à Ahmedabad : des esprits commerciaux aux côtés d’un site WHO-GMP.',

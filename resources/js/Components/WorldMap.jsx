@@ -10,7 +10,7 @@ import { numericId } from '../data/countries';
  * market Nymak serves. Pins come in three finishes matching the office-wall
  * legend: gold for our own presence, blue for ethical markets, green for
  * partner markets. Pure SVG + d3-geo: renders on the server, no tiles or API
- * keys. Pins (and their countries) select a market; the map itself stays
+ * keys. Hovering a pin names the market or office; the map itself stays
  * still like the wall it is drawn from.
  */
 
@@ -40,11 +40,10 @@ export function placeMarkets(markets) {
 
 const PIN_TYPES = ['presence', 'ethical', 'partner'];
 
-export default function WorldMap({ markets, offices = [], selected, onSelect, className = '', officeAnchor = 'offices' }) {
+export default function WorldMap({ markets, offices = [], className = '' }) {
     const [hover, setHover] = useState(null); // { slug, x, y }
 
     const placed = useMemo(() => placeMarkets(markets), [markets]);
-    const byCountry = useMemo(() => new Map(placed.filter((m) => m.countryId).map((m) => [m.countryId, m])), [placed]);
 
     // Offices are gold "presence" pins too, but only where no market pin
     // already marks that office's country (Sierra Leone / Liberia market pins
@@ -59,32 +58,20 @@ export default function WorldMap({ markets, offices = [], selected, onSelect, cl
     const hovered = hover
         ? placed.find((m) => m.slug === hover.slug) ?? officePins.find((o) => o.slug === hover.slug)
         : null;
-    const active = placed.find((m) => m.slug === selected) ?? null;
 
     const projection = useMemo(() => geoNaturalEarth1()
         .fitExtent([[26, 18], [W - 26, H - 26]], { type: 'FeatureCollection', features }), []);
     const path = useMemo(() => geoPath(projection), [projection]);
 
     const landPath = useMemo(() => path(land), [path]);
-    const countries = useMemo(() => features
-        .map((f) => ({ id: f.id, name: f.properties.name, d: path(f) }))
-        .filter((c) => c.d), [path]);
 
     const pins = placed.filter((m) => m.point).map((m) => ({ m, xy: projection(m.point) }));
     const offPins = officePins.filter((o) => o.point).map((o) => ({ o, xy: projection(o.point) }));
-
-    // Office pins are not markets - clicking brings the offices list into view.
-    const goToOffices = () => document.getElementById(officeAnchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     const tip = (m) => (e) => {
         const box = e.currentTarget.ownerSVGElement.getBoundingClientRect();
         setHover({ slug: m.slug, x: ((e.clientX - box.left) / box.width) * 100, y: ((e.clientY - box.top) / box.height) * 100 });
     };
-    const tipAt = (m, xy) => setHover({ slug: m.slug, x: (xy[0] / W) * 100, y: (xy[1] / H) * 100 });
-    const key = (m) => (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(m.slug); }
-    };
-    const toggle = (m) => () => onSelect(m.slug === selected ? null : m.slug);
     const pinClass = (m) => PIN_TYPES.includes(m.pin_type) ? m.pin_type : 'partner';
 
     return (
@@ -138,19 +125,6 @@ export default function WorldMap({ markets, offices = [], selected, onSelect, cl
                     wall piece reads. Market countries keep an invisible shape
                     under the pointer: a faint tint on hover, nothing at rest. */}
                 <path className="pin-land-shape" d={landPath} aria-hidden />
-                <g className="pin-land-active">
-                    {countries.filter((c) => byCountry.has(c.id)).map((c) => {
-                        const m = byCountry.get(c.id);
-                        return (
-                            <path key={c.id} d={c.d} data-selected={m.slug === selected ? 'true' : undefined}
-                                  onClick={toggle(m)} onMouseEnter={tip(m)} onMouseMove={tip(m)}
-                                  onMouseLeave={() => setHover(null)}>
-                                <title>{m.name}</title>
-                            </path>
-                        );
-                    })}
-                </g>
-
                 {/* Grain over board + land, under the pins */}
                 <rect x="8" y="8" width={W - 16} height={H - 16} rx="14" filter="url(#board-grain)"
                       pointerEvents="none" aria-hidden />
@@ -163,12 +137,9 @@ export default function WorldMap({ markets, offices = [], selected, onSelect, cl
                         <g key={o.slug} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`} className="ppin ppin-presence">
                             <ellipse className="ppin-shadow" cx="2" cy="1.5" rx="5" ry="1.6" />
                             <line className="ppin-needle" x1="0" y1="0" x2="0" y2="-6" />
-                            <circle className="ppin-hit" cy="-8" r="7.5" role="link" tabIndex={0}
-                                    aria-label={`${o.name} - see our offices`}
-                                    onClick={goToOffices} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goToOffices(); } }}
+                            <circle className="ppin-hit" cy="-8" r="7.5"
                                     onMouseEnter={tip(o)} onMouseMove={tip(o)}
-                                    onFocus={() => tipAt(o, xy)}
-                                    onBlur={() => setHover(null)} />
+                                    onMouseLeave={() => setHover(null)} />
                             <circle className="ppin-head" cy="-8" r="6.5" fill="url(#pin-presence)" />
                             <title>{o.name}</title>
                         </g>
@@ -179,25 +150,20 @@ export default function WorldMap({ markets, offices = [], selected, onSelect, cl
                 <g className="map-pins">
                     {pins.map(({ m, xy }) => {
                         const [x, y] = xy;
-                        const isSel = m.slug === selected;
                         const type = pinClass(m);
                         return (
                             <g key={m.slug} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}
-                               className={`ppin ppin-${type}`} data-selected={isSel ? 'true' : undefined}>
-                                {isSel && <circle className="ppin-glow" cy="-8" r="15" fill="url(#pin-halo)" />}
+                               className={`ppin ppin-${type}`}>
                                 <ellipse className="ppin-shadow" cx="2" cy="1.5" rx="5" ry="1.6" />
                                 <line className="ppin-needle" x1="0" y1="0" x2="0" y2="-6" />
                                 {/* The invisible hit disc IS the button and sits exactly on the
                                     pin head: neighbouring pins can stand only a few units apart
                                     (Sierra Leone / Liberia), so the target stays tight to the
                                     head instead of swallowing clicks meant for the next pin. */}
-                                <circle className="ppin-hit" cy="-8" r="7.5" role="button" tabIndex={0}
-                                        aria-label={`${m.name}, view what we do here`} aria-pressed={isSel}
-                                        onClick={toggle(m)} onKeyDown={key(m)}
+                                <circle className="ppin-hit" cy="-8" r="7.5"
                                         onMouseEnter={tip(m)} onMouseMove={tip(m)}
-                                        onFocus={() => tipAt(m, xy)}
-                                        onBlur={() => setHover(null)} />
-                                <circle className="ppin-head" cy="-8" r={isSel ? 7.5 : 6.5} fill={`url(#pin-${type})`} />
+                                        onMouseLeave={() => setHover(null)} />
+                                <circle className="ppin-head" cy="-8" r="6.5" fill={`url(#pin-${type})`} />
                                 <title>{m.name}</title>
                             </g>
                         );
@@ -207,15 +173,10 @@ export default function WorldMap({ markets, offices = [], selected, onSelect, cl
 
             {/* Hover card - sits above the pointer so it never covers the neighbouring pins; drops below near the top edge */}
             {hovered && (
-                <div role="tooltip" className="map-tip pointer-events-none absolute z-10 w-56 rounded-xl border border-ink-100 bg-white/95 p-3 shadow-card backdrop-blur"
+                <div role="tooltip" className="map-tip pointer-events-none absolute z-10 w-max max-w-56 rounded-xl border border-ink-100 bg-white/95 p-3 shadow-card backdrop-blur"
                      style={{ left: `${Math.min(Math.max(hover.x, 14), 86)}%`, top: `${hover.y}%`, transform: `translate(-50%, ${hover.y < 30 ? '18px' : 'calc(-100% - 18px)'})` }}>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-brand-700">{hovered.region ?? hovered.city ?? 'Office'}</p>
-                    <p className="mt-0.5 text-sm font-semibold text-ink-900">{hovered.name}</p>
-                    {hovered.description && <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-ink-600">{hovered.description}</p>}
-                    {hovered.address && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-600">{hovered.address}</p>}
-                    <p className="mt-1.5 text-[11px] font-bold text-brand-700">
-                        {hovered.slug?.startsWith('office-') ? 'See our offices' : active?.slug === hovered.slug ? 'Selected' : 'Click to explore'}
-                    </p>
+                    <p className="text-sm font-semibold text-ink-900">{hovered.name}</p>
+                    {hovered.slug?.startsWith('office-') && hovered.city && <p className="mt-0.5 text-xs leading-relaxed text-ink-600">{hovered.city}</p>}
                 </div>
             )}
         </div>

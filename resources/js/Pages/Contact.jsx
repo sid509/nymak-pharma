@@ -10,6 +10,7 @@ import { useT } from '../i18n/useT';
 export default function Contact({ seo, offices, products, selectedProduct, formStartedAt, honeypot, content }) {
     const { site, flash } = usePage().props;
     const { t } = useT();
+    const officeName = (name) => name.replace(/^Nymak Pharma\b/, 'Nymak Pharma Pvt. Ltd.');
 
     return (
         <SiteLayout>
@@ -46,10 +47,6 @@ export default function Contact({ seo, offices, products, selectedProduct, formS
                                         {site.address.street}, {site.address.city}, {site.address.region}, {site.address.postal_code}, {site.address.country}
                                     </span>
                                 </p>
-                                <p className="flex gap-2.5 text-ink-200">
-                                    <FontAwesomeIcon style={{ fontSize: 16 }} icon={faLocationDot} className="mt-0.5 shrink-0 text-brand-400" aria-hidden />
-                                    <span>{t('Branch')}: {site.branch_address}</span>
-                                </p>
                                 <p>
                                     <a href={`tel:${site.phone_href}`} className="flex gap-2.5 font-semibold transition-colors hover:text-white">
                                         <FontAwesomeIcon style={{ fontSize: 16 }} icon={faPhone} className="mt-0.5 shrink-0 text-brand-400" aria-hidden />{site.phone}
@@ -82,11 +79,14 @@ export default function Contact({ seo, offices, products, selectedProduct, formS
                         {offices.map((o) => (
                             <address key={o.name} className="card-hover rounded-2xl border border-ink-100 bg-white p-5 not-italic shadow-card">
                                 <h3 className="flex items-center gap-2 text-sm font-semibold text-ink-900">
-                                    <FontAwesomeIcon style={{ fontSize: 15 }} icon={faBuilding} className="text-brand-700" aria-hidden />{o.name}
+                                    <FontAwesomeIcon style={{ fontSize: 15 }} icon={faBuilding} className="text-brand-700" aria-hidden />{officeName(o.name)}
                                 </h3>
+                                {o.image && <img src={`/${o.image}`} alt={`${o.name} logo`} className="mt-3 h-8 w-auto object-contain" loading="lazy" decoding="async" />}
                                 <p className="mt-2 text-sm leading-relaxed text-ink-600">{o.address}</p>
-                                <p className="mt-2 text-sm font-semibold text-ink-800">{o.phone}{o.phone_alt ? ` · ${o.phone_alt}` : ''}</p>
-                                <a href={`mailto:${o.email}`} className="text-sm font-semibold text-brand-700 hover:underline">{o.email}</a>
+                                {(o.phone || o.phone_alt) && (
+                                    <p className="mt-2 text-sm font-semibold text-ink-800">{[o.phone, o.phone_alt].filter(Boolean).join(' · ')}</p>
+                                )}
+                                {o.email && <a href={`mailto:${o.email}`} className="text-sm font-semibold text-brand-700 hover:underline">{o.email}</a>}
                             </address>
                         ))}
                     </aside>
