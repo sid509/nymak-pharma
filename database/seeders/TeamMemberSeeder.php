@@ -37,17 +37,20 @@ class TeamMemberSeeder extends Seeder
             ['Mr. Chintan Patel', 'Head of Quality Control', false,
                 'Chintan Patel brings a relentless commitment to excellence in his role as Head of Quality Control. With a sharp focus on detail and adherence to industry standards, he ensures that every product meets our strict quality benchmarks. His proactive approach and deep technical knowledge are key to maintaining consistency, reliability, and customer trust.'],
             ['Mr. Siddharth Pujara', 'Digital Marketing Executive', false,
-                'Siddharth Pujara is a Digital Marketing Executive at Nymak Pharma, handling the company\'s social media presence, content creation, and brand communication across digital platforms. He focuses on building brand visibility, creating engaging content, managing social media activities, and driving digital lead generation to support the company\'s marketing and business growth objectives.'],
+                'Siddharth Pujara is a Digital Marketing Executive at Nymak Pharma, handling the company\'s social media presence, content creation, and brand communication across digital platforms. He focuses on building brand visibility, creating engaging content, managing social media activities, and driving digital lead generation to support the company\'s marketing and business growth objectives.',
+                'images/team/siddharth-pujara-v2.webp'],
         ];
 
-        foreach ($team as $i => [$name, $role, $leadership, $bio]) {
+        foreach ($team as $i => $member) {
+            [$name, $role, $leadership, $bio] = $member;
+            $photoOverride = $member[4] ?? null;
             $slug = Str::slug(Str::remove(['Mr.', 'Ms.', 'Dr.', 'CA'], $name));
             TeamMember::updateOrCreate(['name' => $name], [
                 'slug' => $slug,
                 'role' => $role,
                 'is_leadership' => $leadership,
                 'bio' => $bio,
-                'photo' => file_exists(public_path("images/team/{$slug}.webp")) ? "images/team/{$slug}.webp" : null,
+                'photo' => $photoOverride ?? (file_exists(public_path("images/team/{$slug}.webp")) ? "images/team/{$slug}.webp" : null),
                 'sort_order' => $i,
             ]);
         }
