@@ -36,6 +36,8 @@ class TeamMemberSeeder extends Seeder
                 'Mehul Vaghela leverages 8 years of experience in artwork and product designing within the pharmaceutical sector. His expertise lies in product packaging development and creating promotional inputs for brand support.'],
             ['Mr. Chintan Patel', 'Head of Quality Control', false,
                 'Chintan Patel brings a relentless commitment to excellence in his role as Head of Quality Control. With a sharp focus on detail and adherence to industry standards, he ensures that every product meets our strict quality benchmarks. His proactive approach and deep technical knowledge are key to maintaining consistency, reliability, and customer trust.'],
+            ['Mr. Siddharth Pujara', 'Digital Marketing Executive', false,
+                'Siddharth Pujara is a Digital Marketing Executive at Nymak Pharma, handling the company\'s social media presence, content creation, and brand communication across digital platforms. He focuses on building brand visibility, creating engaging content, managing social media activities, and driving digital lead generation to support the company\'s marketing and business growth objectives.'],
         ];
 
         foreach ($team as $i => [$name, $role, $leadership, $bio]) {
