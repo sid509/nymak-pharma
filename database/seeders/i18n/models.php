@@ -411,13 +411,6 @@ return [
                 'es' => 'Dolat Pokar es un experimentado jefe de cumplimiento financiero y contable con 15 años de amplia experiencia en gestión financiera, contabilidad y cumplimiento normativo. Su experiencia asegura la integridad financiera y el cumplimiento de las obligaciones de la organización.',
             ],
         ],
-        'hitesh-asnani' => [
-            'role' => ['fr' => 'Directeur financier', 'es' => 'Director financiero'],
-            'bio' => [
-                'fr' => 'Hitesh Asnani est un expert-comptable qui dirige la finance chez Nymak Pharma. Sa maîtrise de la stratégie financière, de la comptabilité et de la conformité soutient la croissance des exportations de l’entreprise sur plus de 24 marchés.',
-                'es' => 'Hitesh Asnani es un contador colegiado que dirige las finanzas de Nymak Pharma. Su dominio de la estrategia financiera, la contabilidad y el cumplimiento apoya el crecimiento de las exportaciones de la empresa en más de 24 mercados.',
-            ],
-        ],
         'mehul-j-vaghela' => [
             'role' => ['fr' => 'Graphiste senior', 'es' => 'Diseñador gráfico sénior'],
             'bio' => [

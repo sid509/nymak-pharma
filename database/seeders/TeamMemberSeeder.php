@@ -30,8 +30,6 @@ class TeamMemberSeeder extends Seeder
                 'With a keen eye for detail and a strong command over financial strategy, Shivaksh Somani leads our accounting operations with precision and integrity. His expertise ensures smooth financial management, compliance, and transparency across the board, playing a pivotal role in driving fiscal efficiency and supporting the company\'s growth.'],
             ['Mr. Dolat Pokar', 'Statutory Compliance Head', false,
                 'Dolat Pokar is a seasoned finance and compliance professional with 15 years of extensive experience in statutory compliance and regulatory adherence. His expertise ensures the organisation meets every statutory and compliance obligation.'],
-            ['CA Hitesh Asnani', 'Finance Head', false,
-                'Hitesh Asnani is a Chartered Accountant heading finance at Nymak Pharma. His command over financial strategy, accounting and compliance supports the company\'s export growth across 24+ markets.'],
             ['Mr. Mehul J. Vaghela', 'Sr. Graphic Designer', false,
                 'Mehul Vaghela leverages 8 years of experience in artwork and product designing within the pharmaceutical sector. His expertise lies in product packaging development and creating promotional inputs for brand support.'],
             ['Mr. Chintan Patel', 'Head of Quality Control', false,
