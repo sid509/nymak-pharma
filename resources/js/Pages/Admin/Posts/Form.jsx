@@ -55,7 +55,7 @@ export default function PostForm({ post = null }) {
                         <input id="f-cover" type="file" accept="image/jpeg,image/png,image/webp"
                                onChange={(e) => set('cover_image', e.target.files[0] || null)}
                                className={`${inputCls} file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-ink-800`} />
-                        <p className="mt-1.5 text-xs text-ink-400">Used for cards, OG share image and Article schema. JPEG/PNG/WebP ≤2 MB.</p>
+                        <p className="mt-1.5 text-xs text-ink-400">Used for cards, OG share image and Article schema. JPEG/PNG/WebP up to 20 MB.</p>
                         {form.errors.cover_image && <p className="mt-1.5 text-xs font-semibold text-red-600" role="alert">{form.errors.cover_image}</p>}
                     </div>
                 </section>

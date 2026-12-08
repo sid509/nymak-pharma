@@ -45,7 +45,7 @@ class TeamMemberSeeder extends Seeder
                 'role' => $role,
                 'is_leadership' => $leadership,
                 'bio' => $bio,
-                'photo' => file_exists(public_path("images/team/{$slug}.png")) ? "images/team/{$slug}.png" : null,
+                'photo' => file_exists(public_path("images/team/{$slug}.webp")) ? "images/team/{$slug}.webp" : null,
                 'sort_order' => $i,
             ]);
         }

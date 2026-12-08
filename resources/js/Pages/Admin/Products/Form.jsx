@@ -81,7 +81,7 @@ export default function ProductForm({ product = null, categories, markets }) {
                         <input id="f-image" type="file" accept="image/jpeg,image/png,image/webp"
                                onChange={(e) => set('image', e.target.files[0] || null)}
                                className={`${inputCls} file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-ink-800`} />
-                        <p className="mt-1.5 text-xs text-ink-400">JPEG, PNG or WebP up to 2 MB, converted to WebP automatically.</p>
+                        <p className="mt-1.5 text-xs text-ink-400">JPEG, PNG or WebP up to 20 MB, stored as high-quality WebP.</p>
                         {form.errors.image && <p className="mt-1.5 text-xs font-semibold text-red-600" role="alert">{form.errors.image}</p>}
                     </div>
                     <div className="grid gap-5 sm:grid-cols-2">

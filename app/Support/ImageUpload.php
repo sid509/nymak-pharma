@@ -10,11 +10,15 @@ use Illuminate\Support\Str;
  *
  * Matches the site's existing asset convention (committed WebP files served
  * directly from public/). Width is capped for performance; EXIF orientation
- * is honoured via Imagick when available.
+ * is honoured in both the Imagick and GD paths.
  */
 class ImageUpload
 {
-    public const MAX_WIDTH = 1200;
+    public const MAX_WIDTH = 1600;
+
+    public const MAX_UPLOAD_KB = 20480;
+
+    private const WEBP_QUALITY = 90;
 
     /**
      * @return string web-relative path, e.g. "images/products/foo.webp"
@@ -76,14 +80,19 @@ class ImageUpload
 
     private static function toWebp(string $src, string $dest): void
     {
+        // Admin uploads can be large camera/source files; decoding them needs
+        // more headroom than the web-facing PHP default on some servers.
+        ini_set('memory_limit', '256M');
+
         if (extension_loaded('imagick')) {
             $img = new \Imagick($src);
             $img->autoOrient();
             $img->setImageFormat('webp');
-            $img->setImageCompressionQuality(82);
+            $img->setImageCompressionQuality(self::WEBP_QUALITY);
             if ($img->getImageWidth() > self::MAX_WIDTH) {
                 $img->resizeImage(self::MAX_WIDTH, 0, \Imagick::FILTER_LANCZOS, 1);
             }
+            $img->stripImage();
             $img->writeImage($dest);
             $img->destroy();
 
@@ -100,16 +109,53 @@ class ImageUpload
         if (! $srcImg) {
             throw new \RuntimeException('Unsupported image type');
         }
+
+        $srcImg = self::orientGdImage($srcImg, $src);
+        if (! imageistruecolor($srcImg)) {
+            imagepalettetotruecolor($srcImg);
+        }
+        imagesavealpha($srcImg, true);
+
         $w = imagesx($srcImg);
         $h = imagesy($srcImg);
         if ($w > self::MAX_WIDTH) {
-            $h = (int) ($h * self::MAX_WIDTH / $w);
+            $h = (int) round($h * self::MAX_WIDTH / $w);
             $w = self::MAX_WIDTH;
-            $resized = imagescale($srcImg, $w, $h);
+            $resized = imagecreatetruecolor($w, $h);
+            imagealphablending($resized, false);
+            imagesavealpha($resized, true);
+            imagecopyresampled($resized, $srcImg, 0, 0, 0, 0, $w, $h, imagesx($srcImg), imagesy($srcImg));
             imagedestroy($srcImg);
             $srcImg = $resized;
         }
-        imagewebp($srcImg, $dest, 82);
+        imagewebp($srcImg, $dest, self::WEBP_QUALITY);
         imagedestroy($srcImg);
+    }
+
+    private static function orientGdImage(\GdImage $img, string $src): \GdImage
+    {
+        if (mime_content_type($src) !== 'image/jpeg' || ! function_exists('exif_read_data')) {
+            return $img;
+        }
+
+        $orientation = (int) (@exif_read_data($src)['Orientation'] ?? 1);
+        $angle = match ($orientation) {
+            3 => 180,
+            6 => -90,
+            8 => 90,
+            default => null,
+        };
+        if ($angle === null) {
+            return $img;
+        }
+
+        $rotated = imagerotate($img, $angle, 0);
+        if ($rotated instanceof \GdImage) {
+            imagedestroy($img);
+
+            return $rotated;
+        }
+
+        return $img;
     }
 }

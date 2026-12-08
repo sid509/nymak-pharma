@@ -62,7 +62,7 @@ export default function JourneyTimeline({ items, partners = [] }) {
                             {p.image
                                 ? <img src={`/${p.image}`} alt={`${p.name} logo`} loading="lazy" decoding="async" />
                                 : <span className="journey-partner-mark" aria-hidden>{p.name.charAt(0)}</span>}
-                            <span>{p.name}</span>
+                            <span className={p.image ? 'sr-only' : ''}>{p.name}</span>
                         </li>
                     ))}
                 </ul>

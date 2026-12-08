@@ -32,8 +32,8 @@ class CertificationController extends CrudController
                 ['name' => 'name', 'label' => 'Name', 'type' => 'text', 'required' => true],
                 ['name' => 'issuer', 'label' => 'Issuer', 'type' => 'text'],
                 ['name' => 'description', 'label' => 'Description', 'type' => 'textarea', 'rows' => 3],
-                ['name' => 'image', 'label' => 'Logo / badge', 'type' => 'image', 'dir' => 'certifications',
-                    'help' => 'Optional. Shown on Quality and About pages.'],
+                ['name' => 'image', 'label' => 'Certificate image', 'type' => 'image', 'dir' => 'certifications',
+                    'help' => 'Optional. Certificate scan, logo or badge shown on Quality and About pages.'],
                 ['name' => 'sort_order', 'label' => 'Sort order', 'type' => 'number'],
             ],
         ];

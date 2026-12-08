@@ -64,7 +64,7 @@ class SeoPageController extends Controller
             'focus_keyword' => ['nullable', 'string', 'max:120'],
             'long_tail_keywords' => ['nullable', 'string', 'max:500'],
             'secondary_keywords' => ['nullable', 'string', 'max:500'],
-            'og_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'og_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.ImageUpload::MAX_UPLOAD_KB],
         ]);
 
         if ($file = $request->file('og_image')) {

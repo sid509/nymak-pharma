@@ -9,8 +9,15 @@ import SiteLayout from '../Layouts/SiteLayout';
 export default function Quality({ seo, certifications, faqs, content }) {
     const { t } = useT();
     const certScans = [
+        { image: content.cert_who_gmp_image, label: t('WHO-GMP Certificate') },
         { image: content.cert_iso_image, label: t('ISO 13485:2016 Certificate') },
+        { image: content.cert_gdp_image, label: t('Good Distribution Practices Certificate') },
         { image: content.cert_star_image, label: t('Star Export House Certificate of Recognition') },
+        { image: content.cert_rcmc_image, label: t('Registration cum Membership Certificate') },
+        { image: content.cert_iec_image, label: t('Importer-Exporter Code Certificate') },
+        { image: content.cert_gst_image, label: t('Goods and Services Tax Registration Certificate') },
+        { image: content.cert_udyam_image, label: t('Udyam Registration Certificate') },
+        { image: content.cert_fssai_image, label: t('FSSAI Central License') },
     ].filter((c) => c.image);
 
     return (
@@ -35,7 +42,7 @@ export default function Quality({ seo, certifications, faqs, content }) {
                             <article key={c.name} className="card-hover flex flex-col rounded-2xl border border-ink-100 bg-white p-7 shadow-card">
                                 <div className="flex h-28 items-center justify-center rounded-xl bg-ink-50 p-4">
                                     {c.image ? (
-                                        <img src={`/${c.image}`} alt={`${c.name} certificate logo`} width="160" height="96" loading="lazy"
+                                        <img src={`/${c.image}`} alt={`${c.name} certificate image`} width="160" height="96" loading="lazy"
                                              className="max-h-24 w-auto object-contain" />
                                     ) : (
                                         <FontAwesomeIcon style={{ fontSize: 44 }} icon={faShieldHalved} className="text-brand-600" aria-hidden />

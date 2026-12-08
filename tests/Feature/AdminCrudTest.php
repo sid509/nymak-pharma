@@ -91,22 +91,25 @@ class AdminCrudTest extends TestCase
     }
 
     #[Test]
-    public function product_image_upload_converts_to_webp(): void
+    public function product_image_upload_converts_high_quality_files_to_webp(): void
     {
         $product = Product::firstOrFail();
-        $file = UploadedFile::fake()->image('shot.png', 200, 200);
+        $file = UploadedFile::fake()->image('shot.png', 1800, 1200)->size(3000);
 
         $this->actingAs($this->admin)->put("/admin/products/{$product->slug}", [
             'name' => $product->name,
             'slug' => $product->slug,
             'product_category_id' => $product->product_category_id,
             'image' => $file,
-        ]);
+        ])->assertRedirect('/admin/products');
 
         $fresh = $product->fresh();
         $this->assertStringStartsWith('images/products/', $fresh->image);
         $this->assertStringEndsWith('.webp', $fresh->image);
         $this->assertFileExists(public_path($fresh->image));
+        [$width, $height] = getimagesize(public_path($fresh->image));
+        $this->assertSame(1600, $width);
+        $this->assertSame(1067, $height);
 
         unlink(public_path($fresh->image)); // cleanup
     }

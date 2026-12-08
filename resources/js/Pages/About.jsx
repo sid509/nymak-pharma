@@ -114,7 +114,7 @@ export default function About({ seo, leadership, team, certifications, content, 
                                     <p>{content.story_p3}</p>
                                 </div>
                                 <Link href="/team/ranjit-advani" className="card-hover group mt-8 inline-flex items-center gap-4 rounded-2xl border border-ink-100 bg-white py-3 pl-3 pr-6 shadow-card">
-                                    <img src="/images/team/ranjit-advani.png" alt={content.story_signature_name}
+                                    <img src="/images/team/ranjit-advani.webp" alt={content.story_signature_name}
                                          width="96" height="96" loading="lazy"
                                          className="h-14 w-14 rounded-full object-cover object-top ring-2 ring-brand-100" />
                                     <span>
@@ -206,7 +206,7 @@ export default function About({ seo, leadership, team, certifications, content, 
                                 <div key={c.name} className="card-hover flex flex-col items-center rounded-2xl border border-ink-100 bg-white px-8 py-9 text-center shadow-card">
                                     <span className="flex h-24 items-center justify-center">
                                         {c.image ? (
-                                            <img src={`/${c.image}`} alt={`${c.name} logo`} width="160" height="160" loading="lazy" className="max-h-24 w-auto object-contain" />
+                                            <img src={`/${c.image}`} alt={`${c.name} certificate image`} width="160" height="160" loading="lazy" className="max-h-24 w-auto object-contain" />
                                         ) : (
                                             <FontAwesomeIcon style={{ fontSize: 48 }} icon={faAward} className="text-brand-600" aria-hidden />
                                         )}

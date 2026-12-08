@@ -40,7 +40,7 @@ class SiteSettingsController extends Controller
         $rules = [];
         foreach (SiteSetting::FIELDS as $key => [$label, $type]) {
             $rules[str_replace('.', '_', $key)] = match ($type) {
-                'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+                'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.ImageUpload::MAX_UPLOAD_KB],
                 'file' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
                 'email' => ['nullable', 'email', 'max:200'],
                 'json' => ['nullable', 'json', 'max:20000'],

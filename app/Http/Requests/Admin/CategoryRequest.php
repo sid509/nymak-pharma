@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Support\ImageUpload;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CategoryRequest extends FormRequest
@@ -14,7 +15,7 @@ class CategoryRequest extends FormRequest
             'intro' => ['nullable', 'string', 'max:300'],
             'description' => ['nullable', 'string', 'max:5000'],
             'content' => ['nullable', 'string', 'max:100000'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.ImageUpload::MAX_UPLOAD_KB],
             'meta_title' => ['nullable', 'string', 'max:70'],
             'meta_description' => ['nullable', 'string', 'max:200'],
             'focus_keyword' => ['nullable', 'string', 'max:120'],

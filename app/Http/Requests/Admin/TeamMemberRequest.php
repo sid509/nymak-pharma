@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Support\ImageUpload;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -24,7 +25,7 @@ class TeamMemberRequest extends FormRequest
             'slug' => ['required', 'string', 'max:140',
                 Rule::unique('team_members', 'slug')->ignore($this->route('team_member'))],
             'role' => ['required', 'string', 'max:120'],
-            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.ImageUpload::MAX_UPLOAD_KB],
             'bio' => ['nullable', 'string', 'max:10000'],
             'is_leadership' => ['boolean'],
             'meta_title' => ['nullable', 'string', 'max:70'],

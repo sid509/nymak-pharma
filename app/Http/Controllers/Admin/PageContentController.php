@@ -54,7 +54,7 @@ class PageContentController extends Controller
         $rules = [];
         foreach (PageContent::SCHEMA[$page] as [$key, , $type]) {
             $rules[$key] = match ($type) {
-                'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+                'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.ImageUpload::MAX_UPLOAD_KB],
                 'json' => ['nullable', 'json', 'max:20000'],
                 'textarea' => ['nullable', 'string', 'max:5000'],
                 'richtext' => ['nullable', 'string', 'max:100000'],
