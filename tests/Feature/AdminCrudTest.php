@@ -306,8 +306,12 @@ class AdminCrudTest extends TestCase
     {
         $this->actingAs($this->admin)->post('/admin/team-members', [
             'name' => 'Test Person', 'role' => 'QA', 'is_leadership' => false,
+            'social_linkedin' => 'https://www.linkedin.com/in/test-person',
         ])->assertRedirect('/admin/team-members');
-        $this->assertDatabaseHas('team_members', ['name' => 'Test Person', 'is_leadership' => false]);
+        $this->assertDatabaseHas('team_members', [
+            'name' => 'Test Person', 'is_leadership' => false,
+            'social_linkedin' => 'https://www.linkedin.com/in/test-person',
+        ]);
     }
 
     #[Test]

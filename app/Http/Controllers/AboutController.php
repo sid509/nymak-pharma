@@ -30,6 +30,7 @@ class AboutController extends Controller
                     'name' => $m->name, 'slug' => $m->slug, 'role' => $m->role,
                     'photo' => $m->photo, 'has_page' => filled($m->bio),
                     'excerpt' => Str::limit($m->bio, 170, '...', true),
+                    'socials' => $m->socialLinks(),
                 ]),
             'team' => TeamMember::where('is_leadership', false)->orderBy('sort_order')
                 ->get(['name', 'slug', 'role', 'photo', 'bio', 'i18n'])
@@ -37,6 +38,7 @@ class AboutController extends Controller
                     'name' => $m->name, 'slug' => $m->slug, 'role' => $m->role,
                     'photo' => $m->photo, 'has_page' => filled($m->bio),
                     'excerpt' => Str::limit($m->bio, 170, '...', true),
+                    'socials' => $m->socialLinks(),
                 ]),
             'certifications' => Certification::orderBy('sort_order')->get(['name', 'issuer', 'image']),
             'journey' => JourneyItem::orderBy('sort_order')->orderBy('id')

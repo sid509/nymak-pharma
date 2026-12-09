@@ -24,6 +24,7 @@ class TeamController extends Controller
                 'is_leadership' => $m->is_leadership,
                 'has_page' => filled($m->bio),
                 'excerpt' => $m->bio ? Str::limit($m->bio, 170, '...', true) : null,
+                'socials' => $m->socialLinks(),
             ]);
 
         return Inertia::render('Team/Index', [
