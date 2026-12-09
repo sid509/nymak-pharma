@@ -1,11 +1,12 @@
+import { usePage } from '@inertiajs/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight, faAward, faBoxesStacked, faCircleCheck, faFlask, faHandHoldingHeart, faShieldHalved } from '@fortawesome/free-solid-svg-icons';
 import Link from '../i18n/LocaleLink';
 
 import JourneyTimeline from '../Components/JourneyTimeline';
-import MemberPortrait from '../Components/MemberPortrait';
 import { Reveal } from '../Components/Motion';
 import { ButtonLink, Container, PageHero, SectionHeading } from '../Components/Ui';
+import SocialIcon from '../Components/SocialIcons';
 import SiteLayout from '../Layouts/SiteLayout';
 import { useT } from '../i18n/useT';
 
@@ -169,26 +170,11 @@ export default function About({ seo, leadership, team, certifications, content, 
                         ))}
                     </div>
                     {team?.length > 0 && (
-                        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                            {team.map((m) => (
-                                m.has_page ? (
-                                    <Link key={m.name} href={`/team/${m.slug}`}
-                                          className="card-hover flex items-center gap-3 rounded-xl border border-ink-100 bg-ink-50/50 px-5 py-4 hover:bg-brand-50/60">
-                                        {m.photo && <img src={`/${m.photo}`} alt={m.name} width="40" height="40" loading="lazy" className="h-10 w-10 rounded-full object-cover object-top" />}
-                                        <div>
-                                            <p className="text-[0.9375rem] font-semibold text-ink-900">{m.name}</p>
-                                            <p className="text-xs font-medium text-ink-500">{m.role}</p>
-                                        </div>
-                                    </Link>
-                                ) : (
-                                    <div key={m.name} className="card-hover flex items-center gap-3 rounded-xl border border-ink-100 bg-ink-50/50 px-5 py-4">
-                                        {m.photo && <img src={`/${m.photo}`} alt={m.name} width="40" height="40" loading="lazy" className="h-10 w-10 rounded-full object-cover object-top" />}
-                                        <div>
-                                            <p className="text-[0.9375rem] font-semibold text-ink-900">{m.name}</p>
-                                            <p className="text-xs font-medium text-ink-500">{m.role}</p>
-                                        </div>
-                                    </div>
-                                )
+                        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                            {team.map((m, i) => (
+                                <Reveal key={m.name} delay={i * 60} className="h-full">
+                                    <MemberCard m={m} i={i + leadership.length} />
+                                </Reveal>
                             ))}
                         </div>
                     )}
@@ -228,27 +214,39 @@ export default function About({ seo, leadership, team, certifications, content, 
 
 /** Leadership card - portrait band on top, identity below; links to the
     member's profile page when one exists. */
-function MemberCard({ m, i }) {
+function MemberCard({ m }) {
+    const { site = {} } = usePage().props;
+    const socials = site.socials || {};
     const member = { ...m, initials: m.initials || initials(m.name) };
-    const body = (
-        <>
-            <div className="aspect-[4/3]">
-                <MemberPortrait member={member} tone={i % 2 ? 'blue' : 'green'}
-                                photoClass="h-32 w-32 sm:h-36 sm:w-36" initialClass="text-4xl" />
-            </div>
-            <div className="p-5">
-                <h3 className="t-h4 leading-snug text-ink-900">{m.name}</h3>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.04em] text-brand-700">{m.role}</p>
-                {m.has_page && (
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
-                        Full profile <FontAwesomeIcon style={{ fontSize: 14 }} icon={faArrowRight} className="btn-arrow" aria-hidden />
-                    </span>
-                )}
-            </div>
-        </>
+    const socialOrder = ['facebook', 'x', 'instagram', 'linkedin', 'youtube'].filter((name) => socials[name]);
+
+    const portrait = member.photo ? (
+        <img src={`/${member.photo}`} alt={member.name} width="224" height="224" loading="lazy"
+             className="h-28 w-28 rounded-full object-cover object-top" />
+    ) : (
+        <span className="flex h-28 w-28 items-center justify-center rounded-full bg-brand-700 text-3xl font-bold text-white">{member.initials}</span>
     );
-    const cls = 'card-hover block h-full overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-card';
-    return m.has_page
-        ? <Link href={`/team/${m.slug}`} className={cls}>{body}</Link>
-        : <div className={cls}>{body}</div>;
+
+    return (
+        <div className="card-hover flex h-full flex-col items-center rounded-2xl border border-ink-100 bg-white px-6 pb-6 pt-8 text-center shadow-card">
+            <div className="rounded-full p-1 ring-2 ring-[#e6b89f]">
+                {m.has_page ? <Link href={`/team/${m.slug}`} aria-label={`View ${m.name}'s profile`}>{portrait}</Link> : portrait}
+            </div>
+            <h3 className="mt-5 text-lg font-semibold text-ink-900">
+                {m.has_page ? <Link href={`/team/${m.slug}`} className="hover:text-brand-700">{m.name}</Link> : m.name}
+            </h3>
+            {m.excerpt && <p className="mt-3 flex-1 text-[0.875rem] italic leading-relaxed text-ink-500">{m.excerpt}</p>}
+            <p className="mt-3 text-xs font-extrabold tracking-[0.02em] text-ink-900">{m.role}</p>
+            {socialOrder.length > 0 && (
+                <div className="mt-4 flex items-center justify-center gap-3 text-ink-900">
+                    {socialOrder.map((name) => (
+                        <a key={name} href={socials[name]} target="_blank" rel="noopener noreferrer" aria-label={`${site.short_name || 'Nymak Pharma'} on ${name}`}
+                           className="transition-colors hover:text-brand-700" onClick={(e) => e.stopPropagation()}>
+                            <SocialIcon name={name} size={15} />
+                        </a>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
 }

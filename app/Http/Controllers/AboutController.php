@@ -8,6 +8,7 @@ use App\Models\JourneyItem;
 use App\Models\PageContent;
 use App\Models\TeamMember;
 use App\Support\Seo;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -28,12 +29,14 @@ class AboutController extends Controller
                 ->map(fn ($m) => [
                     'name' => $m->name, 'slug' => $m->slug, 'role' => $m->role,
                     'photo' => $m->photo, 'has_page' => filled($m->bio),
+                    'excerpt' => Str::limit($m->bio, 170, '...', true),
                 ]),
             'team' => TeamMember::where('is_leadership', false)->orderBy('sort_order')
                 ->get(['name', 'slug', 'role', 'photo', 'bio', 'i18n'])
                 ->map(fn ($m) => [
                     'name' => $m->name, 'slug' => $m->slug, 'role' => $m->role,
                     'photo' => $m->photo, 'has_page' => filled($m->bio),
+                    'excerpt' => Str::limit($m->bio, 170, '...', true),
                 ]),
             'certifications' => Certification::orderBy('sort_order')->get(['name', 'issuer', 'image']),
             'journey' => JourneyItem::orderBy('sort_order')->orderBy('id')
