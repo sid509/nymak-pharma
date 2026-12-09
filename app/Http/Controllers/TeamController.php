@@ -23,7 +23,7 @@ class TeamController extends Controller
                 'initials' => $m->initials(),
                 'is_leadership' => $m->is_leadership,
                 'has_page' => filled($m->bio),
-                'excerpt' => $m->bio ? Str::limit($m->bio, 140) : null,
+                'excerpt' => $m->bio ? Str::limit($m->bio, 170, '...', true) : null,
             ]);
 
         return Inertia::render('Team/Index', [

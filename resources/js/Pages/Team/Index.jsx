@@ -1,43 +1,34 @@
+import { usePage } from '@inertiajs/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import Link from '../../i18n/LocaleLink';
 
 import { Reveal } from '../../Components/Motion';
-import MemberPortrait from '../../Components/MemberPortrait';
 import { ButtonLink, Container, PageHero, SectionHeading } from '../../Components/Ui';
+import SocialIcon from '../../Components/SocialIcons';
 import SiteLayout from '../../Layouts/SiteLayout';
 import { useT } from '../../i18n/useT';
 
-function MemberCard({ m, i }) {
-    const inner = (
-        <>
-            <div className="aspect-[4/4.4] overflow-hidden">
-                <MemberPortrait member={m} tone={i % 2 ? 'blue' : 'green'}
-                                photoClass="h-40 w-40 sm:h-48 sm:w-48" initialClass="text-5xl sm:text-6xl"
-                                className="transition-transform duration-500 ease-out group-hover:scale-[1.05]" />
-            </div>
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/90 via-ink-950/45 to-transparent p-4 pt-10 sm:p-5 sm:pt-14">
-                <h3 className="text-base font-semibold leading-snug text-white sm:text-lg">{m.name}</h3>
-                <p className="mt-1 text-[13px] font-semibold text-brand-300 sm:text-sm">{m.role}</p>
-                {m.excerpt && (
-                    <p className="mt-0 max-h-0 overflow-hidden text-sm leading-relaxed text-white/70 opacity-0 transition-[max-height,opacity,margin] duration-300 ease-out group-hover:mt-2 group-hover:max-h-24 group-hover:opacity-100">
-                        {m.excerpt}
-                    </p>
-                )}
-                {m.has_page && (
-                    <span className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-white/80">
-                        Full profile <FontAwesomeIcon style={{ fontSize: 13 }} icon={faArrowRight} className="btn-arrow" aria-hidden />
-                    </span>
-                )}
-            </div>
-        </>
+function MemberCard({ m }) {
+    const { site = {} } = usePage().props;
+    const socials = site.socials || {};
+    const socialOrder = ['facebook', 'x', 'instagram', 'linkedin', 'youtube'].filter((name) => socials[name]);
+    const portrait = m.photo ? (
+        <img src={`/${m.photo}`} alt={m.name} width="224" height="224" loading="lazy" className="h-28 w-28 rounded-full object-cover object-top" />
+    ) : (
+        <span className="flex h-28 w-28 items-center justify-center rounded-full bg-brand-700 text-3xl font-bold text-white">{m.initials}</span>
     );
-
-    const cls = 'group relative block h-full overflow-hidden rounded-2xl border border-ink-100 bg-ink-950 shadow-card transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-card-hover';
-
-    return m.has_page
-        ? <Link href={`/team/${m.slug}`} className={cls}>{inner}</Link>
-        : <div className={cls}>{inner}</div>;
+    return (
+        <div className="card-hover flex h-full flex-col items-center rounded-2xl border border-ink-100 bg-white px-6 pb-6 pt-8 text-center shadow-card">
+            <div className="rounded-full p-1 ring-2 ring-[#e6b89f]">
+                {m.has_page ? <Link href={`/team/${m.slug}`} aria-label={`View ${m.name}'s profile`}>{portrait}</Link> : portrait}
+            </div>
+            <h3 className="mt-5 text-lg font-semibold text-ink-900">{m.has_page ? <Link href={`/team/${m.slug}`} className="hover:text-brand-700">{m.name}</Link> : m.name}</h3>
+            {m.excerpt && <p className="mt-3 flex-1 text-[0.875rem] italic leading-relaxed text-ink-500">{m.excerpt}</p>}
+            <p className="mt-3 text-xs font-extrabold tracking-[0.02em] text-ink-900">{m.role}</p>
+            {socialOrder.length > 0 && <div className="mt-4 flex items-center justify-center gap-3 text-ink-900">{socialOrder.map((name) => <a key={name} href={socials[name]} target="_blank" rel="noopener noreferrer" aria-label={`${site.short_name || 'Nymak Pharma'} on ${name}`} className="transition-colors hover:text-brand-700"><SocialIcon name={name} size={15} /></a>)}</div>}
+        </div>
+    );
 }
 
 export default function TeamIndex({ seo, leadership, members, content }) {
