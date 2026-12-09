@@ -21,7 +21,7 @@ export default function TeamIndex({ seo, leadership, members, content }) {
                     <div className="mt-10 grid gap-5 grid-cols-2 lg:grid-cols-4">
                         {leadership.map((m, i) => (
                             <Reveal key={m.slug || m.name} delay={i * 60} className="h-full">
-                                <TeamMemberCard m={m} i={i} />
+                                <TeamMemberCard m={m} />
                             </Reveal>
                         ))}
                     </div>
@@ -35,7 +35,7 @@ export default function TeamIndex({ seo, leadership, members, content }) {
                         <div className="mt-10 grid gap-5 grid-cols-2 lg:grid-cols-4">
                             {members.map((m, i) => (
                                 <Reveal key={m.slug || m.name} delay={i * 50} className="h-full">
-                                    <TeamMemberCard m={m} i={i} />
+                                    <TeamMemberCard m={m} />
                                 </Reveal>
                             ))}
                         </div>

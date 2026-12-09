@@ -163,7 +163,7 @@ export default function About({ seo, leadership, team, certifications, content, 
                     <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                         {leadership.map((m, i) => (
                             <Reveal key={m.name} delay={i * 60} className="h-full">
-                                <TeamMemberCard m={m} i={i} />
+                                <TeamMemberCard m={m} />
                             </Reveal>
                         ))}
                     </div>
@@ -171,7 +171,7 @@ export default function About({ seo, leadership, team, certifications, content, 
                         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                             {team.map((m, i) => (
                                 <Reveal key={m.name} delay={i * 60} className="h-full">
-                                    <TeamMemberCard m={m} i={i + leadership.length} />
+                                    <TeamMemberCard m={m} />
                                 </Reveal>
                             ))}
                         </div>

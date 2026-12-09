@@ -6,14 +6,13 @@ import SocialIcon from './SocialIcons';
 const initials = (name) => name.replace('Mr. ', '').replace('Ms. ', '').split(' ').map((w) => w[0]).slice(0, 2).join('');
 
 /** Team card: centered circular portrait, bio excerpt, role, and social links. */
-export default function TeamMemberCard({ m, i = 0 }) {
+export default function TeamMemberCard({ m }) {
     const { site = {} } = usePage().props;
     const companySocials = site.socials || {};
     const member = { ...m, initials: m.initials || initials(m.name) };
     const networks = ['facebook', 'x', 'instagram', 'linkedin', 'youtube'];
     const socialOrder = networks.filter((name) => member.socials?.[name] || companySocials[name]);
     const socialUrl = (name) => member.socials?.[name] || companySocials[name];
-    const ringTone = i % 2 ? 'ring-gold-500' : 'ring-brand-500';
 
     const portrait = member.photo ? (
         <img src={`/${member.photo}`} alt={member.name} width="224" height="224" loading="lazy"
@@ -24,7 +23,7 @@ export default function TeamMemberCard({ m, i = 0 }) {
 
     return (
         <div className="card-hover flex h-full flex-col items-center rounded-2xl border border-ink-100 bg-white px-6 pb-6 pt-8 text-center shadow-card">
-            <div className={`rounded-full p-1 ring-2 ${ringTone}`}>
+            <div className="rounded-full p-1 ring-2 ring-brand-500">
                 {m.has_page ? <Link href={`/team/${m.slug}`} aria-label={`View ${m.name}'s profile`}>{portrait}</Link> : portrait}
             </div>
             <h3 className="mt-5 text-lg font-semibold text-ink-900">
