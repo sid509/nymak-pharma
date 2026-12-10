@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+@font-face {
+    font-family: 'Nymak Futura';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/futura-bold.woff2') format('woff2'),
+         url('../fonts/futura-bold.woff') format('woff');
+}
+
 @theme {
     --font-sans: 'Inter', Arial, ui-sans-serif, system-ui, -apple-system, sans-serif;
 
@@ -174,7 +183,7 @@ body {
     width: max-content;
     max-width: 96vw;
     overflow: hidden;
-    font-family: 'Jost', 'Futura', 'Century Gothic', 'Inter', sans-serif;
+    font-family: 'Nymak Futura', 'Futura', 'Century Gothic', 'Inter', sans-serif;
     font-size: clamp(2.75rem, 7vw, 5rem);
     font-weight: 800;
     letter-spacing: .01em;
