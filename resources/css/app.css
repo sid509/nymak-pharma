@@ -174,7 +174,7 @@ body {
     width: max-content;
     max-width: 96vw;
     overflow: hidden;
-    font-family: 'Futura Md BT', 'Futura', 'Century Gothic', 'Inter', sans-serif;
+    font-family: 'Jost', 'Futura', 'Century Gothic', 'Inter', sans-serif;
     font-size: clamp(2.75rem, 7vw, 5rem);
     font-weight: 800;
     letter-spacing: .01em;
