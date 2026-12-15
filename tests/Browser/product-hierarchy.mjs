@@ -7,12 +7,14 @@
  * Chrome like an operator:
  * 1. Admin flips a home-section toggle in Page content and edits a category -
  *    changes verified live, then restored.
- * 2. Visitor journey: home (categories, no product grid) → category landing
- *    → full product list → product detail → contact CTA (no quote flow).
+ * 2. Visitor journey: home categories → category landing → full product list,
+ *    with the rendered rows checked exactly against the client-approved
+ *    catalogue data.
  * 3. Redirect + canonical checks for the old URL shapes.
  * The admin-authored changes are restored at the end so the run is
  * non-destructive.
  */
+import fs from 'node:fs';
 import { browserPageOptions, launchBrowser } from './support.mjs';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:8000';
@@ -122,10 +124,10 @@ await step('home highlights categories, not a product grid', async () => {
     const card = page.getByRole('link', { name: /IV Fluids/i }).first();
     await card.waitFor();
     expect((await card.getAttribute('href')) === '/product/iv-fluids', `card href → ${await card.getAttribute('href')}`);
-    // Branded products ship enabled per the approved plan - the section shows
-    // named Nymak ranges (Alumak etc.), not the full catalogue.
+    // The client-approved catalogue is table-only, so no branded/detail grid
+    // should appear on the home page.
     const productLinks = await page.getByRole('link', { name: /View product/i }).count();
-    expect(productLinks > 0, 'branded products section renders');
+    expect(productLinks === 0, 'unexpected branded product grid renders');
     const body = (await page.textContent('body')).toLowerCase();
     expect(!body.includes('request a quote') && !body.includes('get a quote'), 'no quote language on home');
 });
@@ -141,14 +143,14 @@ await step('category card → landing page with content + link to the full list'
     expect((await listLink.getAttribute('href')) === '/product/iv-fluids/products', 'links to the full list');
 });
 
-await step('full list shows grouped spec tables with detail links', async () => {
+await step('full list shows grouped spec tables without detail links', async () => {
     await page.getByRole('link', { name: /view all.*products|full product list/i }).first().click();
     await page.waitForURL(/\/product\/iv-fluids\/products$/);
     await page.getByRole('heading', { name: /iv fluids.*product list/i, level: 1 }).waitFor();
     expect((await page.locator('table').count()) >= 3, 'grouped tables rendered');
     expect((await page.locator('tbody td').count()) > 20, 'rows rendered');
-    // Detail links exist only on categories with detail-enabled products -
-    // checked on finished-formulations in the next step.
+    // The approved catalogue is table-only: no row should link to a detail page.
+    expect((await page.locator('tbody a').count()) === 0, 'catalogue rows link to detail pages');
     // Search narrows the list.
     const search = page.getByLabel(/search this list/i);
     await search.fill('dextrose');
@@ -158,26 +160,47 @@ await step('full list shows grouped spec tables with detail links', async () => 
     }, 'search should narrow the table to dextrose rows');
 });
 
-await step('product detail has a contact CTA - no quote flow', async () => {
-    await page.goto(`${BASE}/product/finished-formulations/products`);
-    // Detail-enabled products appear as linked cards/rows - pick the first.
-    const productLink = page.locator('a[href^="/product/finished-formulations/"]').first();
-    const href = await productLink.getAttribute('href');
-    await productLink.click();
-    await page.waitForURL(new RegExp(href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
-    const body = (await page.textContent('body')).toLowerCase();
-    expect(!body.includes('quote'), 'no quote language on detail page');
-    const cta = page.getByRole('link', { name: /contact us about this product/i });
-    await cta.waitFor();
-    await cta.click();
-    await page.waitForURL(/\/contact\?product=/);
-    await until(async () => (await page.locator('#f-product').inputValue()) !== '', 'product pre-selected in enquiry form');
+await step('every catalogue row matches the client-approved document exactly', async () => {
+    const canonical = JSON.parse(fs.readFileSync(new URL('../../database/seeders/client-product-catalog.json', import.meta.url), 'utf8'));
+    const categories = ['iv-fluids', 'finished-formulations', 'medical-devices-and-disposables', 'rapid-diagnostic-kits'];
+
+    for (const category of categories) {
+        await page.goto(`${BASE}/product/${category}/products`);
+        await page.locator('.spec-table tbody tr').first().waitFor();
+        const actualGroups = await page.evaluate(() => [...document.querySelectorAll('.spec-table')].map((table) => {
+            const section = table.closest('section');
+            return {
+                group: section?.querySelector('h2')?.textContent.trim(),
+                rows: [...table.querySelectorAll('tbody tr')].map((tr) => [...tr.cells].map((td) => td.textContent.trim())),
+            };
+        }));
+
+        const expectedRows = canonical.filter((row) => row.category === category);
+        const expectedGroupNames = [...new Set(expectedRows.map((row) => row.group))];
+        expect(actualGroups.map((g) => g.group).join('|') === expectedGroupNames.join('|'),
+            `${category} group order differs: ${actualGroups.map((g) => g.group).join(' | ')}`);
+
+        const actualRows = actualGroups.flatMap((g) => g.rows);
+        expect(actualRows.length === expectedRows.length,
+            `${category} row count ${actualRows.length}, expected ${expectedRows.length}`);
+
+        const isKit = category === 'rapid-diagnostic-kits';
+        for (const [index, expected] of expectedRows.entries()) {
+            const actual = actualRows[index];
+            const wanted = isKit
+                ? [expected.name, expected.specimen || '-', '']
+                : [expected.name, expected.strength || '-', expected.pack_size || '-', ''];
+            const got = actual.slice(0, wanted.length);
+            expect(JSON.stringify(got) === JSON.stringify(wanted),
+                `${category} row ${index + 1} differs: got ${JSON.stringify(got)}, expected ${JSON.stringify(wanted)}`);
+        }
+    }
 });
 
 await step('old and trailing-slash URLs 301 to the canonical paths', async () => {
     const checks = [
         ['/products/iv-fluids', '/product/iv-fluids'],
-        ['/products/finished-formulations/alumak-20-120-tablets-liberia', '/product/finished-formulations/alumak-20-120-tablets-liberia'],
+        ['/products/finished-formulations/some-product', '/product/finished-formulations/some-product'],
         ['/product/iv-fluids/', '/product/iv-fluids'],
         ['/about-us/', '/about'],
         ['/contact-us/', '/contact'],

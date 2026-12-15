@@ -56,9 +56,9 @@ class AdminCrudTest extends TestCase
             ->assertOk()->assertInertia(fn ($p) => $p->component('Admin/Products/Index')->has('products.data', 25));
 
         // Assert the search result equals the real DB count for the term.
-        $expected = Product::where('name', 'like', '%Alumak%')->count();
-        $this->actingAs($this->admin)->get('/admin/products?q=Alumak')
-            ->assertInertia(fn ($p) => $p->where('filters.q', 'Alumak')
+        $expected = Product::where('name', 'like', '%Ciprofloxacin%')->count();
+        $this->actingAs($this->admin)->get('/admin/products?q=Ciprofloxacin')
+            ->assertInertia(fn ($p) => $p->where('filters.q', 'Ciprofloxacin')
                 ->where('products.total', $expected));
     }
 
@@ -147,7 +147,8 @@ class AdminCrudTest extends TestCase
         ])->assertRedirect('/admin/markets');
         $this->assertDatabaseHas('markets', ['slug' => 'rwanda', 'show_in_portfolio' => true]);
 
-        $used = Market::whereHas('products')->firstOrFail();
+        $used = Market::where('slug', 'sierra-leone')->firstOrFail();
+        Product::firstOrFail()->update(['market_id' => $used->id]);
         $this->actingAs($this->admin)->delete("/admin/markets/{$used->slug}")->assertStatus(422);
 
         $unused = Market::whereDoesntHave('products')->firstOrFail();

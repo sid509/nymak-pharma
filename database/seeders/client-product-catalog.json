@@ -1,0 +1,2762 @@
+[
+  {
+    "category": "iv-fluids",
+    "group": "Antibacterial Infusions",
+    "name": "Ciprofloxacin Intravenous Infusion",
+    "strength": "200 mg / 100 ml",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Antibacterial Infusions",
+    "name": "Ofloxacin Intravenous Infusion",
+    "strength": "200 mg / 100 ml",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Antibacterial Infusions",
+    "name": "Levofloxacin Intravenous Infusion",
+    "strength": "500 mg / 100 ml",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Antibacterial Infusions",
+    "name": "Moxifloxacin Infusion",
+    "strength": "400 mg / 100 ml",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Antibacterial Infusions",
+    "name": "Linezolid Intravenous Infusion",
+    "strength": "600 mg / 300 ml",
+    "pack_size": "300 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Antifungal Infusions",
+    "name": "Fluconazole Intravenous Infusion",
+    "strength": "200 mg / 100 ml",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Antiprotozoal Infusions",
+    "name": "Metronidazole Intravenous Infusion",
+    "strength": "500 mg / 100 ml",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Antiprotozoal Infusions",
+    "name": "Ornidazole Intravenous Infusion",
+    "strength": "500 mg / 100 ml",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Antiprotozoal Infusions",
+    "name": "Tinidazole Intravenous Infusion",
+    "strength": "800 mg / 400 ml",
+    "pack_size": "400 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Analgesic & Antipyretic Infusions",
+    "name": "Paracetamol Intravenous Infusion",
+    "strength": "1000 mg / 100 ml",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Intravenous Fluids & Electrolyte Replenishers",
+    "name": "Sodium chloride Intravenous Infusion",
+    "strength": "0.9% w/v",
+    "pack_size": "100 ml, 500 ml & 1000 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Intravenous Fluids & Electrolyte Replenishers",
+    "name": "Sodium chloride Intravenous Infusion",
+    "strength": "0.45% w/v",
+    "pack_size": "500 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Intravenous Fluids & Electrolyte Replenishers",
+    "name": "Ringer Lactate Intravenous Infusion",
+    "strength": null,
+    "pack_size": "500 ml & 1000 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Dextrose & Nutrient Infusions",
+    "name": "Dextrose Intravenous Infusion",
+    "strength": "5% w/v",
+    "pack_size": "500 ml & 1000 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Dextrose & Nutrient Infusions",
+    "name": "Dextrose Intravenous Infusion",
+    "strength": "10% w/v",
+    "pack_size": "500 ml & 1000 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Dextrose & Nutrient Infusions",
+    "name": "Dextrose Intravenous Infusion",
+    "strength": "25% w/v",
+    "pack_size": "500 ml & 1000 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Dextrose & Nutrient Infusions",
+    "name": "Sodium chloride and Dextrose Intravenous Infusion",
+    "strength": "0.9% w/v & 5% w/v",
+    "pack_size": "500 ml & 1000 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Dextrose & Nutrient Infusions",
+    "name": "Sodium chloride and Dextrose Intravenous Infusion",
+    "strength": "0.45% w/v & 5% w/v",
+    "pack_size": "500 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Electrolyte & Dextrose Infusions",
+    "name": "Multiple electrolytes ‘P’ & Dextrose Intravenous Infusion",
+    "strength": null,
+    "pack_size": "500 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Electrolyte & Dextrose Infusions",
+    "name": "Multiple electrolyte ‘G’ & Dextrose Intravenous Infusion",
+    "strength": null,
+    "pack_size": "500 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Electrolyte & Dextrose Infusions",
+    "name": "Multiple electrolyte ‘M’ & Dextrose Intravenous Infusion",
+    "strength": null,
+    "pack_size": "500 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Electrolyte & Dextrose Infusions",
+    "name": "Multiple electrolytes ‘E’ & Dextrose Intravenous Infusion",
+    "strength": null,
+    "pack_size": "500 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Osmotic Diuretic Infusions",
+    "name": "Mannitol Intravenous Infusion",
+    "strength": "10% w/v",
+    "pack_size": "100 ml & 500 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Osmotic Diuretic Infusions",
+    "name": "Mannitol Intravenous Infusion",
+    "strength": "20% w/v",
+    "pack_size": "100 ml & 500 ml",
+    "specimen": null
+  },
+  {
+    "category": "iv-fluids",
+    "group": "Peritoneal Dialysis Solutions",
+    "name": "Intraperitoneal Dialysis Fluid",
+    "strength": "1.7% w/v",
+    "pack_size": "1000 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Opioid Analgesics & Opioid Dependence Treatment",
+    "name": "Buprenorphine Sublingual Tablets",
+    "strength": "0.2/ 0.4/ 1/ 2/ 4/ 8 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Opioid Analgesics & Opioid Dependence Treatment",
+    "name": "Buprenorphine and Naloxone Sublingual Tablets",
+    "strength": "0.4 mg + 0.1 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Opioid Analgesics & Opioid Dependence Treatment",
+    "name": "Buprenorphine and Naloxone Sublingual Tablets",
+    "strength": "2 mg + 0.5 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Opioid Analgesics & Opioid Dependence Treatment",
+    "name": "Buprenorphine and Naloxone Sublingual Tablets",
+    "strength": "8 mg + 2 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Opioid Analgesics & Opioid Dependence Treatment",
+    "name": "Naltrexone Tablets",
+    "strength": "50 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Opioid Analgesics & Opioid Dependence Treatment",
+    "name": "Methadone Hydrochloride Tablets",
+    "strength": "5/ 10/ 20 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Opioid Analgesics & Opioid Dependence Treatment",
+    "name": "Methadone Oral Concentrate",
+    "strength": "10 mg/ml",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Opioid Analgesics & Opioid Dependence Treatment",
+    "name": "Fentanyl Citrate Injection",
+    "strength": "50 µg/ml",
+    "pack_size": "2 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Opioid Analgesics & Opioid Dependence Treatment",
+    "name": "Buprenorphine Hydrochloride Injection",
+    "strength": "0.3 mg/ml",
+    "pack_size": "1 ml / 2 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Opioid Analgesics & Opioid Dependence Treatment",
+    "name": "Naloxone Hydrochloride Injection",
+    "strength": "0.4 mg/ml",
+    "pack_size": "1 ml Ampoule / 10 ml vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Opioid Analgesics & Opioid Dependence Treatment",
+    "name": "Nalbuphine Hydrochloride Injection",
+    "strength": "10 mg / ml & 20 mg/ ml",
+    "pack_size": "1 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Chloroquine Phosphate Tablets",
+    "strength": "100 mg / 250 mg / 500 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Artemether and Lumefantrine Tablets",
+    "strength": "20 mg + 120 mg",
+    "pack_size": "4 x 6 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Artemether and Lumefantrine Tablets",
+    "strength": "40 mg + 240 mg",
+    "pack_size": "2 x 6 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Artemether and Lumefantrine Tablets",
+    "strength": "80 mg + 480 mg",
+    "pack_size": "1 x 6 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Artemether and Lumefantrine Dispersible Tablets",
+    "strength": "20 mg + 120 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Artemether and Lumefantrine Dispersible Tablets",
+    "strength": "80 mg + 480 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Quinine Sulphate Tablets",
+    "strength": "300 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Primaquine Phosphate Tablets",
+    "strength": "7.5 mg / 15 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Sulfadoxine and Pyrimethamine Tablets",
+    "strength": "500 mg + 25 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Artesunate and Amodiaquine Tablets",
+    "strength": "100 mg + 270 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "α - ß Arteether Injection",
+    "strength": "150 mg / 2 ml",
+    "pack_size": "2 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Chloroquine Phosphate Injection",
+    "strength": "40 mg/ml",
+    "pack_size": "5 ml Ampoule / 30 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Quinine Dihydrochloride Sterile Concentrate",
+    "strength": "300 mg/ml",
+    "pack_size": "2 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Quinine Dihydrochloride Injection",
+    "strength": "100 mg/ml",
+    "pack_size": "1 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Artemether Injection",
+    "strength": "40 mg/ml & 80 mg/ml",
+    "pack_size": "1 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antimalarial Medicines",
+    "name": "Chloroquine Phosphate Syrup",
+    "strength": "80 mg/ 5 ml",
+    "pack_size": "60 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Zinc Sulphate Dispersible Tablets",
+    "strength": "20 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Glucose Tablets",
+    "strength": "3.4 gm",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Folic Acid Tablets",
+    "strength": "5 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Mecobalamin (Methylcobalamin) Tablets",
+    "strength": "500 µg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Mecobalamin (Methylcobalamin) Sublingual Tablets",
+    "strength": "1500 µg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Iron Sucrose Injection",
+    "strength": "20 mg/ ml",
+    "pack_size": "5 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Menadione Sodium Bisulphite Injection",
+    "strength": "10 mg/ ml",
+    "pack_size": "1 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Vitamin B Complex Injection",
+    "strength": null,
+    "pack_size": "3 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Methylcobalamin Injection",
+    "strength": "500 µg / 1000 µg",
+    "pack_size": "1 ml Ampoule / 2 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Magnesium Sulphate Injection",
+    "strength": "50% w/v",
+    "pack_size": "2 ml & 10 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Ferrous Sulphate + Folic Acid Syrup",
+    "strength": "100 mg + 0.5 mg/ 5ml",
+    "pack_size": "60 ml, 100 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Multivitamin and Multimineral Syrup",
+    "strength": null,
+    "pack_size": "100 ml, 200 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Sodium Feredetate Oral Solution",
+    "strength": "231 mg/ 5 ml (Syrup)",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Sodium Feredetate Oral Solution",
+    "strength": "56 mg / ml (Drop)",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Multivitamin Multimineral and Lysine Drop",
+    "strength": null,
+    "pack_size": "30 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Vitamins, Minerals & Nutritional Supplements",
+    "name": "Multiple Micronutrient Sachet",
+    "strength": null,
+    "pack_size": "1 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Analgesics, Antihistamines & Cough and Cold Preparations",
+    "name": "Diclofenac Potassium Tablets",
+    "strength": "50 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Analgesics, Antihistamines & Cough and Cold Preparations",
+    "name": "Cetirizine Dihydrochloride Tablets",
+    "strength": "10 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Analgesics, Antihistamines & Cough and Cold Preparations",
+    "name": "Diclofenac Sodium Injection",
+    "strength": "25 mg / ml",
+    "pack_size": "3 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Analgesics, Antihistamines & Cough and Cold Preparations",
+    "name": "Loratadine Syrup",
+    "strength": "1 mg / ml",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Analgesics, Antihistamines & Cough and Cold Preparations",
+    "name": "Dextromethorphan hydrobromide, Phenylephrine Hydrochloride and Chlorpheniramine Maleate Syrup",
+    "strength": "10 mg + 5 mg + 2 mg per 5 ml",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Gastrointestinal & Anti-Ulcer Medicines",
+    "name": "Esomeprazole Magnesium Trihydrate Tablets",
+    "strength": "40 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Gastrointestinal & Anti-Ulcer Medicines",
+    "name": "Famotidine Tablets",
+    "strength": "20 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Gastrointestinal & Anti-Ulcer Medicines",
+    "name": "Rabeprazole Sodium Tablets",
+    "strength": "20 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Gastrointestinal & Anti-Ulcer Medicines",
+    "name": "Aluminium Hydroxide + Magnesium Trisilicate Tablets",
+    "strength": "250 mg + 500 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Gastrointestinal & Anti-Ulcer Medicines",
+    "name": "Cimetidine Tablets",
+    "strength": "200 mg / 400 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Gastrointestinal & Anti-Ulcer Medicines",
+    "name": "Enteric Coated Rabeprazole and Domperidone SR Capsules",
+    "strength": "20 mg + 30 mg",
+    "pack_size": "10 Capsules",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Gastrointestinal & Anti-Ulcer Medicines",
+    "name": "Omeprazole Capsules",
+    "strength": "20 mg",
+    "pack_size": "10 Capsules",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Gastrointestinal & Anti-Ulcer Medicines",
+    "name": "Domperidone and Omeprazole Capsules",
+    "strength": "10 mg + 20 mg",
+    "pack_size": "10 Capsules",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Gastrointestinal & Anti-Ulcer Medicines",
+    "name": "Ranitidine Injection",
+    "strength": "25 mg / ml",
+    "pack_size": "2 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiemetic Medicines",
+    "name": "Metoclopramide Tablets",
+    "strength": "10 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiemetic Medicines",
+    "name": "Metoclopramide Hydrochloride Injection",
+    "strength": "5 mg/ml",
+    "pack_size": "2 ml Ampoule / 10 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiemetic Medicines",
+    "name": "Promethazine Hydrochloride Injection",
+    "strength": "25 mg/ml",
+    "pack_size": "2 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiemetic Medicines",
+    "name": "Ondansetron Injection",
+    "strength": "2 mg / ml",
+    "pack_size": "4 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiemetic Medicines",
+    "name": "Ondansetron Hydrochloride Tablets",
+    "strength": "4 mg / 8 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefuroxime Axetil Tablets",
+    "strength": "125 mg / 250 mg / 500 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefadroxil Dispersible Tablets",
+    "strength": "250 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefadroxil Tablets",
+    "strength": "500 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefixime Dispersible Tablets",
+    "strength": "50 mg / 100 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefixime Tablets",
+    "strength": "200 mg / 400 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefpodoxime Proxetil Dispersible Tablets",
+    "strength": "200 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cephalexin Capsules",
+    "strength": "250 mg / 500 mg",
+    "pack_size": "10 Capsules",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefazolin Sodium for Injection",
+    "strength": "500 mg / 1000 mg",
+    "pack_size": "15 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefepime for Injection",
+    "strength": "1 gm / 2 gm",
+    "pack_size": "20 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefoperazone Injection",
+    "strength": "500 mg",
+    "pack_size": "10 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefotaxime Sodium for Injection",
+    "strength": "250 mg / 500 mg / 1000 mg",
+    "pack_size": "15 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Ceftazidime for Injection",
+    "strength": "500 mg / 1000 mg",
+    "pack_size": "10 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Ceftriaxone for Injection",
+    "strength": "500 mg / 1000 mg",
+    "pack_size": "15 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Ceftriaxone and Sulbactam for Injection",
+    "strength": "1000 mg + 500 mg",
+    "pack_size": "20 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefoperazone and Sulbactam for Injection",
+    "strength": "500 mg + 500 mg / 1 g + 1 g",
+    "pack_size": "20 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefuroxime Sodium for Injection",
+    "strength": "250 mg / 750 mg / 1000 mg",
+    "pack_size": "8 ml / 15 ml / 25 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefixime & Potassium Clavulanate Tablets",
+    "strength": "162.5 mg / 325 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefixime & Potassium Clavulanate Dispersible Tablets",
+    "strength": "81.25 mg / 162.5 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefpodoxime & Potassium Clavulanate Tablets",
+    "strength": "325 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefpodoxime & Potassium Clavulanate Dispersible Tablets",
+    "strength": "162.50 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefadroxil & Potassium Clavulanate Tablets",
+    "strength": "625 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cephalosporins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cefuroxime Axetil & Potassium Clavulanate Tablets",
+    "strength": "312.5 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Penicillins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Amoxicillin Tablets",
+    "strength": "250 mg / 500 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Penicillins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Amoxicillin Capsules",
+    "strength": "250 mg / 500 mg",
+    "pack_size": "10 Capsules",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Penicillins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Ampicillin and Cloxacillin Capsules",
+    "strength": "250 mg + 250 mg",
+    "pack_size": "10 Capsules",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Penicillins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Flucloxacillin Capsules",
+    "strength": "250 mg / 500 mg",
+    "pack_size": "10 Capsules",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Penicillins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Amoxicillin Sodium for Injection",
+    "strength": "500 mg",
+    "pack_size": "10 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Penicillins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Amoxicillin and Potassium Clavulanate for Injection",
+    "strength": "500 mg + 100 mg",
+    "pack_size": "20 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Penicillins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Amoxicillin and Potassium Clavulanate for Injection",
+    "strength": "1000 mg + 200 mg",
+    "pack_size": "20 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Penicillins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Cloxacillin Sodium for Injection",
+    "strength": "500 mg",
+    "pack_size": "7 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Penicillins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Ampicillin for Injection",
+    "strength": "500 mg / 1 gm",
+    "pack_size": "15 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Penicillins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Piperacillin Sodium & Tazobactam Sodium for Injection",
+    "strength": "1.125 gm / 2.25 gm / 4.5 gm",
+    "pack_size": "30 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Penicillins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Amoxicillin and Cloxacillin for Oral Suspension",
+    "strength": "250 mg + 250 mg per 5 ml",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Penicillins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Amoxicillin & Potassium Clavulanate Tablets",
+    "strength": "375 mg / 625 mg / 1000 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Penicillins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Amoxicillin & Potassium Clavulanate Dispersible Tablets",
+    "strength": "228.5 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Penicillins & Beta-Lactamase Inhibitor Combinations",
+    "name": "Amoxicillin & Potassium Clavulanate Oral Suspension",
+    "strength": "228.5 mg / 312.5 mg / 457 mg",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Macrolide Antibiotics",
+    "name": "Azithromycin Tablets",
+    "strength": "250 mg / 500 mg",
+    "pack_size": "6 Tablets / 3 Tablets / 10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Macrolide Antibiotics",
+    "name": "Azithromycin Oral Suspension",
+    "strength": "200 mg/5ml",
+    "pack_size": "15 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Macrolide Antibiotics",
+    "name": "Erythromycin Stearate Tablets",
+    "strength": "250 mg / 500 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Other Antibacterial Agents",
+    "name": "Lincomycin Hydrochloride Capsules",
+    "strength": "500 mg",
+    "pack_size": "10 Capsules",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Other Antibacterial Agents",
+    "name": "Co-trimoxazole Tablets",
+    "strength": "480 mg / 960 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Other Antibacterial Agents",
+    "name": "Doxycycline Capsules",
+    "strength": "100 mg",
+    "pack_size": "10 Capsules",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Other Antibacterial Agents",
+    "name": "Tetracycline Capsules",
+    "strength": "250 mg / 500 mg",
+    "pack_size": "10 Capsules",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Zidovudine + Lamivudine + Nevirapine Combipack",
+    "strength": "300 mg + 150 mg + 200 mg",
+    "pack_size": "1 Tablet + 1 Tablet + 1 Tablet",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Zidovudine Tablets",
+    "strength": "300 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Lamivudine Tablets",
+    "strength": "150 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Nevirapine Tablets",
+    "strength": "200 mg",
+    "pack_size": "60 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Lopinavir and Ritonavir Tablets",
+    "strength": "200 mg / 50 mg",
+    "pack_size": "30 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Raltegravir Tablets",
+    "strength": "400 mg",
+    "pack_size": "60 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Tenofovir Disoproxil Fumarate, Lamivudine and Efavirenz Tablets",
+    "strength": "300 mg + 300 mg + 600 mg",
+    "pack_size": "30 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Lamivudine and Zidovudine Tablets",
+    "strength": "150 mg + 300 mg",
+    "pack_size": "30 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Lamivudine, Nevirapine and Stavudine Tablets",
+    "strength": "150 mg + 200 mg + 30 mg",
+    "pack_size": "30 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Stavudine and Lamivudine Tablets",
+    "strength": "30 mg / 150 mg",
+    "pack_size": "30 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Lamivudine and Tenofovir Disoproxil Fumarate Tablets",
+    "strength": "300 mg + 300 mg",
+    "pack_size": "30 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Darunavir Tablets",
+    "strength": "600 mg",
+    "pack_size": "30 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Nevirapine Dispersible Tablets",
+    "strength": "50 mg",
+    "pack_size": "30 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Lamivudine, Nevirapine and Zidovudine Paediatric Tablets",
+    "strength": "30 mg / 50 mg / 60 mg",
+    "pack_size": "30 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Lamivudine and Zidovudine Dispersible Tablets",
+    "strength": "30 mg + 60 mg",
+    "pack_size": "30 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Ritonavir Tablets",
+    "strength": "100 mg",
+    "pack_size": "30 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiretroviral Medicines (ARVs)",
+    "name": "Atazanavir Capsules",
+    "strength": "300 mg",
+    "pack_size": "30 Capsules",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "General & Local Anaesthetics",
+    "name": "Bupivacaine Hydrochloride in Dextrose Injection",
+    "strength": "5 mg/ml",
+    "pack_size": "4 ml ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "General & Local Anaesthetics",
+    "name": "Bupivacaine Hydrochloride Injection",
+    "strength": "5 mg/ml",
+    "pack_size": "4 ml ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "General & Local Anaesthetics",
+    "name": "Lidocaine Injection",
+    "strength": "2%",
+    "pack_size": "2 ml ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antipsychotic Medicines",
+    "name": "Haloperidol Tablets",
+    "strength": "5 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antipsychotic Medicines",
+    "name": "Haloperidol Injection",
+    "strength": "5 mg/ml",
+    "pack_size": "1 ml ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antipsychotic Medicines",
+    "name": "Chlorpromazine Injection",
+    "strength": "50 mg/ml",
+    "pack_size": "2 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Carbapenem Antibiotics",
+    "name": "Meropenem Injection",
+    "strength": "500 mg / 1 gm",
+    "pack_size": "30 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Carbapenem Antibiotics",
+    "name": "Imipenem and Cilastatin for Injection",
+    "strength": "250 mg + 250 mg / 500 mg + 500 mg",
+    "pack_size": "20 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antidiabetic Medicines",
+    "name": "Glibenclamide Tablets",
+    "strength": "2.5 mg / 5 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antidiabetic Medicines",
+    "name": "Metformin Hydrochloride Tablets",
+    "strength": "500 mg / 850 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antidiabetic Medicines",
+    "name": "Metformin Hydrochloride Extended-Release Tablets",
+    "strength": "500 mg / 1000 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antidiabetic Medicines",
+    "name": "Glimepiride Tablets",
+    "strength": "1 mg / 2 mg / 3 mg / 4 mg",
+    "pack_size": "10 Tablets / 14 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antidiabetic Medicines",
+    "name": "Dapagliflozin and Metformin Hydrochloride Sustained Release Tablets",
+    "strength": "10 mg / 500 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antidiabetic Medicines",
+    "name": "Sitagliptin Phosphate and Metformin Hydrochloride Tablets",
+    "strength": "50 mg/1000 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antidiabetic Medicines",
+    "name": "Metformin Hydrochloride Sustained Release and Glimepiride Tablets",
+    "strength": "1000 mg + 1 mg / 1000 mg + 2 mg / 500 mg + 2 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antidiabetic Medicines",
+    "name": "Dapagliflozin Tablets",
+    "strength": "5 mg / 10 mg",
+    "pack_size": "14 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Erectile Dysfunction Treatments",
+    "name": "Sildenafil Citrate Tablets",
+    "strength": "50 mg / 100 mg",
+    "pack_size": "4 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Erectile Dysfunction Treatments",
+    "name": "Tadalafil Tablets",
+    "strength": "20 mg",
+    "pack_size": "4 Tablets / 10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Quinolone Antibiotics",
+    "name": "Ciprofloxacin Tablets",
+    "strength": "250 mg / 500 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Quinolone Antibiotics",
+    "name": "Ciprofloxacin and Tinidazole Tablets",
+    "strength": "500 + 600 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Quinolone Antibiotics",
+    "name": "Norfloxacin Tablets",
+    "strength": "400 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Quinolone Antibiotics",
+    "name": "Ofloxacin Tablets",
+    "strength": "200 mg / 400 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Quinolone Antibiotics",
+    "name": "Levofloxacin Tablets",
+    "strength": "250 mg / 500 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antidiarrhoeal & Oral Rehydration Products",
+    "name": "Loperamide Hydrochloride Tablets",
+    "strength": "2 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antidiarrhoeal & Oral Rehydration Products",
+    "name": "Oral Rehydration Salt (ORS)",
+    "strength": "10.5 gm /20.5 gm / 21 gm",
+    "pack_size": "Sachet",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Immunosuppressants",
+    "name": "Sirolimus Tablets",
+    "strength": "1 mg / 2 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Anticoagulant Medicines",
+    "name": "Heparin Injection",
+    "strength": "25000 IU/5 ml, 5000 IU/5 ml",
+    "pack_size": "5 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Fertility & Ovulation-Inducing Medicines",
+    "name": "Clomiphene Citrate Tablets",
+    "strength": "50 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antispasmodic Medicines",
+    "name": "Hyoscine Butylbromide Tablets",
+    "strength": "10 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antispasmodic Medicines",
+    "name": "Drotaverine Hydrochloride Tablets",
+    "strength": "40 mg / 80 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antispasmodic Medicines",
+    "name": "Hyoscine Butylbromide Injection",
+    "strength": "20 mg/ml",
+    "pack_size": "1 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antifungal Medicines",
+    "name": "Fluconazole Capsules",
+    "strength": "50 mg / 150 mg / 200 mg",
+    "pack_size": "10 Capsules",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antifungal Medicines",
+    "name": "Fluconazole Tablets",
+    "strength": "150 mg / 200 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antifungal Medicines",
+    "name": "Ketoconazole Tablets",
+    "strength": "200 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Anthelmintic & Antiparasitic Medicines",
+    "name": "Albendazole Tablets",
+    "strength": "400 mg",
+    "pack_size": "1 Tablet / 10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Anthelmintic & Antiparasitic Medicines",
+    "name": "Mebendazole Tablets",
+    "strength": "100 mg / 500 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Anthelmintic & Antiparasitic Medicines",
+    "name": "Diethylcarbamazine Citrate Tablets",
+    "strength": "100 mg / 200 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Anthelmintic & Antiparasitic Medicines",
+    "name": "Mebendazole Oral Suspension",
+    "strength": "100 mg/5 ml",
+    "pack_size": "30 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Anthelmintic & Antiparasitic Medicines",
+    "name": "Pyrantel Pamoate Oral Suspension",
+    "strength": "250 mg / 5 ml",
+    "pack_size": "15 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Anthelmintic & Antiparasitic Medicines",
+    "name": "Albendazole Suspension",
+    "strength": "200 mg / 5 ml",
+    "pack_size": "10 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cardiovascular Medicines",
+    "name": "Amlodipine Besilate Tablets",
+    "strength": "5 mg / 10 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cardiovascular Medicines",
+    "name": "Rosuvastatin Tablets",
+    "strength": "10 mg / 20 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cardiovascular Medicines",
+    "name": "Nifedipine Extended – Release Tablets",
+    "strength": "20 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cardiovascular Medicines",
+    "name": "Atenolol Tablets",
+    "strength": "50 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cardiovascular Medicines",
+    "name": "Furosemide Tablets",
+    "strength": "40 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cardiovascular Medicines",
+    "name": "Furosemide Injection",
+    "strength": "10 mg/ml",
+    "pack_size": "2 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cardiovascular Medicines",
+    "name": "Atorvastatin Calcium Tablets",
+    "strength": "10 mg / 20 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cardiovascular Medicines",
+    "name": "Atropine Sulphate Injection",
+    "strength": "1 mg/ml",
+    "pack_size": "1 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cardiovascular Medicines",
+    "name": "Nitroglycerin Injection",
+    "strength": "5 mg/ml",
+    "pack_size": "5 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cardiovascular Medicines",
+    "name": "Clopidogrel Tablets",
+    "strength": "75 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cardiovascular Medicines",
+    "name": "Amlodipine And Telmisartan Tablets",
+    "strength": "10 mg + 40 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Cardiovascular Medicines",
+    "name": "Amlodipine and Perindopril Arginine Tablets",
+    "strength": "5 mg + 5 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Haemostatic Medicines",
+    "name": "Ethamsylate Tablets",
+    "strength": "250 mg / 500 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Haemostatic Medicines",
+    "name": "Ethamsylate Injection",
+    "strength": "250 mg/2 ml",
+    "pack_size": "2 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Respiratory Medicines & Bronchodilators",
+    "name": "Aminophylline Injection",
+    "strength": "25 mg/ml",
+    "pack_size": "10 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Respiratory Medicines & Bronchodilators",
+    "name": "Salbutamol Tablets",
+    "strength": "2 mg / 4 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Respiratory Medicines & Bronchodilators",
+    "name": "Salbutamol Syrup",
+    "strength": "2 mg / 5 ml",
+    "pack_size": "100 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Respules & Nebulisation Preparations",
+    "name": "Budesonide Respiratory Suspension",
+    "strength": "0.5 mg/2 ml / 1 mg/2 ml",
+    "pack_size": "2 ml Respule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Respules & Nebulisation Preparations",
+    "name": "Ipratropium Bromide Respiratory Solution",
+    "strength": "0.5 mg/ 2.5 ml",
+    "pack_size": "2.5 ml Respule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Respules & Nebulisation Preparations",
+    "name": "Fluticasone Propionate Respiratory Suspension",
+    "strength": "0.5 mg/ 2 ml",
+    "pack_size": "2 ml Respule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Respules & Nebulisation Preparations",
+    "name": "Levosalbutamol Respiratory Solution",
+    "strength": "0.31 mg / 2.5 ml / 0.63 mg / 2.5 ml / 1.25 mg / 2.5 ml",
+    "pack_size": "2.5 ml Respule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Respules & Nebulisation Preparations",
+    "name": "Ipratropium Bromide and Levosalbutamol Respiratory Solution",
+    "strength": "0.5 mg + 2.5 mg / 2.5 ml",
+    "pack_size": "2.5 ml Respule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Respules & Nebulisation Preparations",
+    "name": "Salbutamol Respiratory Solution",
+    "strength": "5 mg / 2.5 ml",
+    "pack_size": "2.5 ml Respule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Respules & Nebulisation Preparations",
+    "name": "Ipratropium Bromide and Fenoterol Respiratory Solution",
+    "strength": "0.5 mg + 1.25 mg / 4 ml",
+    "pack_size": "4 ml Respule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Respules & Nebulisation Preparations",
+    "name": "Budesonide and Formoterol Inhalation Preparation",
+    "strength": "0.5 mg + 20 µg / 2 ml / 1 mg + 20 µg / 2 ml",
+    "pack_size": "2 ml Respule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Corticosteroids & Anti-inflammatory Medicines",
+    "name": "Dexamethasone Sodium Phosphate Injection",
+    "strength": "4 mg/ml",
+    "pack_size": "2 ml Ampoule",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Anxiolytics & Sedatives",
+    "name": "Diazepam Tablets",
+    "strength": "5 mg / 10 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Anxiolytics & Sedatives",
+    "name": "Alprazolam Tablets",
+    "strength": "0.25 mg / 0.5 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Esomeprazole for Injection",
+    "strength": "40 mg",
+    "pack_size": "5 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Rabeprazole for Injection",
+    "strength": "20 mg",
+    "pack_size": "5 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Lansoprazole for Injection",
+    "strength": "30 mg",
+    "pack_size": "10 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Omeprazole for Injection",
+    "strength": "40 mg",
+    "pack_size": "10 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Pantoprazole for Injection",
+    "strength": "40 mg",
+    "pack_size": "10 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Artesunate for Injection",
+    "strength": "30 mg / 60 mg / 120 mg / 150 mg / 180 mg / 210 mg / 240 mg",
+    "pack_size": "Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Teicoplanin for Injection",
+    "strength": "200 mg / 400 mg",
+    "pack_size": "10 ml / 20 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Vancomycin Hydrochloride for Injection",
+    "strength": "500 mg / 1 g",
+    "pack_size": "10 ml / 20 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Clarithromycin for Injection",
+    "strength": "500 mg",
+    "pack_size": "15 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Daptomycin for Injection",
+    "strength": "350 mg / 500 mg",
+    "pack_size": "20 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Voriconazole for Injection",
+    "strength": "200 mg",
+    "pack_size": "15 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Anidulafungin for Injection",
+    "strength": "100 mg",
+    "pack_size": "30 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Azithromycin for Injection",
+    "strength": "500 mg",
+    "pack_size": "12 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Aztreonam for Injection",
+    "strength": "500 mg / 1 g / 2 g",
+    "pack_size": "15 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Sterile Powders for Injection",
+    "name": "Methylprednisolone for Injection",
+    "strength": "500 mg / 1000 mg",
+    "pack_size": "20 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiviral Medicines",
+    "name": "Acyclovir Tablets",
+    "strength": "200 mg / 400 mg / 800 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiviral Medicines",
+    "name": "Aciclovir for Injection",
+    "strength": "250 mg / 500 mg",
+    "pack_size": "10 ml / 20 ml Vial",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiprotozoal Medicines",
+    "name": "Tinidazole Tablets",
+    "strength": "500 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Antiprotozoal Medicines",
+    "name": "Metronidazole Tablets",
+    "strength": "200 mg / 400 mg",
+    "pack_size": "10 Tablets",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Ciprofloxacin Ophthalmic Solution",
+    "strength": "0.3%",
+    "pack_size": "2.5 ml / 5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Moxifloxacin Ophthalmic Solution",
+    "strength": "0.5%",
+    "pack_size": "5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Ofloxacin Ophthalmic Solution",
+    "strength": "0.3%",
+    "pack_size": "5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Tobramycin Ophthalmic Solution",
+    "strength": "0.3%",
+    "pack_size": "5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Olopatadine Hydrochloride Ophthalmic Solution",
+    "strength": "0.1%",
+    "pack_size": "5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Olopatadine Hydrochloride Ophthalmic Solution",
+    "strength": "0.2%",
+    "pack_size": "5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Dexamethasone Sodium Phosphate Ophthalmic Solution",
+    "strength": "0.1%",
+    "pack_size": "10 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Latanoprost Ophthalmic Solution",
+    "strength": "0.005%",
+    "pack_size": "2.5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Timolol Eye Drops",
+    "strength": "0.5%",
+    "pack_size": "5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Travoprost Ophthalmic Solution",
+    "strength": "0.004%",
+    "pack_size": "3 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Dorzolamide Hydrochloride Ophthalmic Solution",
+    "strength": "2%",
+    "pack_size": "5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Brimonidine Tartrate + Timolol Maleate Ophthalmic Solution",
+    "strength": "0.2% + 0.5%",
+    "pack_size": "5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Loteprednol Etabonate Ophthalmic Solution",
+    "strength": "0.5%",
+    "pack_size": "5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Brimonidine Tartrate Ophthalmic Solution",
+    "strength": "0.1%",
+    "pack_size": "5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Ketorolac Tromethamine Ophthalmic Solution",
+    "strength": "0.5%",
+    "pack_size": "5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Diclofenac Sodium Ophthalmic Solution",
+    "strength": "0.1%",
+    "pack_size": "10 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Ofloxacin and Dexamethasone Sodium Phosphate Eye Drops",
+    "strength": "0.3% + 0.1%",
+    "pack_size": "5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Prednisolone Acetate Ophthalmic Suspension",
+    "strength": "0.5%",
+    "pack_size": "5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Dorzolamide and Timolol Eye Drops",
+    "strength": "2% + 0.5%",
+    "pack_size": "5 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Gentamicin Eye Drops",
+    "strength": "0.3%",
+    "pack_size": "10 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Carmellose Sodium Eye Drops",
+    "strength": "0.5%",
+    "pack_size": "10 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "Ophthalmic preparations",
+    "name": "Sodium Carboxymethylcellulose, N-Acetyl Carnosine Eye Drops",
+    "strength": "0.5% + 1%",
+    "pack_size": "10 ml",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Aceclofenac, Linseed Oil, Methyl Salicylate, Menthol and Capsaicin Gel",
+    "strength": "1.5% + 3.0% + 10.0% + 5.0% + 0.01%",
+    "pack_size": "30 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Aciclovir Cream",
+    "strength": "5%",
+    "pack_size": "10 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Adapalene Gel",
+    "strength": "0.1%",
+    "pack_size": "15 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Benzoyl Peroxide Gel",
+    "strength": "5%",
+    "pack_size": "30 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Betamethasone Dipropionate + Clotrimazole + Gentamicin Cream",
+    "strength": "0.05% + 1% + 0.1%",
+    "pack_size": "30 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Clindamycin Gel",
+    "strength": "1%",
+    "pack_size": "30 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Clobetasol Cream",
+    "strength": "0.05%",
+    "pack_size": "30 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Clobetasol Propionate + Gentamicin Sulphate + Miconazole Nitrate Cream",
+    "strength": "0.05% + 0.1% + 2%",
+    "pack_size": "30 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Clobetasol Propionate + Miconazole Nitrate + Neomycin Sulphate Cream",
+    "strength": "0.05% + 2% + 0.5%",
+    "pack_size": "30 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Clotrimazole Cream",
+    "strength": "1%",
+    "pack_size": "15 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Diclofenac Diethylamine + Linseed Oil + Methyl Salicylate + Menthol Gel",
+    "strength": "1% + 3% + 10% + 5%",
+    "pack_size": "30 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Hydrocortisone Cream",
+    "strength": "1%",
+    "pack_size": "15 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Ketoconazole Cream",
+    "strength": "2%",
+    "pack_size": "30 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Ketoconazole + Clobetasol Propionate + Neomycin Sulphate Cream",
+    "strength": "10 mg + 0.25 mg + 5000 IU",
+    "pack_size": "30 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Mometasone Furoate Cream",
+    "strength": "0.1%",
+    "pack_size": "15 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Mometasone Furoate Ointment",
+    "strength": "0.1%",
+    "pack_size": "15 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Fluticasone Propionate and Mupirocin Ointment",
+    "strength": "0.005% + 2%",
+    "pack_size": "10 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Miconazole Cream",
+    "strength": "2%",
+    "pack_size": "15 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Mupirocin Ointment",
+    "strength": "2%",
+    "pack_size": "15 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Permethrin Cream",
+    "strength": "1%",
+    "pack_size": "15 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Tacrolimus Ointment",
+    "strength": "0.1%",
+    "pack_size": "15 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Terbinafine Hydrochloride Cream",
+    "strength": "1%",
+    "pack_size": "15 g",
+    "specimen": null
+  },
+  {
+    "category": "finished-formulations",
+    "group": "External Preparation",
+    "name": "Sertaconazole Nitrate Cream",
+    "strength": "2%",
+    "pack_size": "10 g",
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Syringes & Needles",
+    "name": "Disposable Syringes with Needle",
+    "strength": null,
+    "pack_size": "2 ml, 2.5 ml, 3 ml, 5 ml, 10 ml, 20 ml",
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Syringes & Needles",
+    "name": "Disposable Syringes without Needle",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Syringes & Needles",
+    "name": "Insulin Syringes with Needle – U-40 / U-100",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Syringes & Needles",
+    "name": "Sterile Hypodermic Needles",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Syringes & Needles",
+    "name": "Pen Needles",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Syringes & Needles",
+    "name": "Disposable Spinal Needles",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Syringes & Needles",
+    "name": "A.V. Fistula Needles",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Syringes & Needles",
+    "name": "Scalp Vein Sets",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "IV Cannula with Wings & Injection Port",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "IV Cannula with Wings & Injection Valve",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "Safety IV Cannula / Catheter",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "Flashback IV Cannula / Catheter",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "Neonatal IV Cannula",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "Infusion Set (Standard)",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "Infusion Set with Flow Regulator",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "Micro Drip Infusion Set",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "Blood Transfusion Set",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "Measured Volume Administration Set",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "3-Way Stopcock",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "3-Way Stopcock with Extension Tube",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "Low Pressure / High Pressure IV Extension Tube",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "Extension Tube with T-Connector",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "Extension Tube with Needle-Free Y-Site",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "Flow Regulator with Extension Tube",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "IV Access & Infusion",
+    "name": "Multi-Way Extension Tubes / Connectors",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Patient Care & Urology",
+    "name": "Foley Balloon Catheter – 2 Way",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Patient Care & Urology",
+    "name": "Urethral Catheter",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Patient Care & Urology",
+    "name": "Suction Catheter",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Patient Care & Urology",
+    "name": "Nasogastric Tube (NG Tube)",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Patient Care & Urology",
+    "name": "Urine Collection Bag – 2000 ml",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Patient Care & Urology",
+    "name": "Oxygen Mask",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Patient Care & Urology",
+    "name": "Surgical Face Mask",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Patient Care & Urology",
+    "name": "Vacuum Blood Collection Tubes",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Patient Care & Urology",
+    "name": "Blood Collection Tubes",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Patient Care & Urology",
+    "name": "Umbilical Cord Clamp",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Surgical & Wound Care",
+    "name": "Absorbable Surgical Sutures",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Surgical & Wound Care",
+    "name": "Latex Sterile Surgical Gloves",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Surgical & Wound Care",
+    "name": "Latex Examination Gloves – Powdered",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Surgical & Wound Care",
+    "name": "Latex Examination Gloves – Powder-Free",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Surgical & Wound Care",
+    "name": "Zinc Oxide Adhesive Tape",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Surgical & Wound Care",
+    "name": "Absorbent Cotton Wool",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Surgical & Wound Care",
+    "name": "Absorbent Gauze Roll",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Surgical & Wound Care",
+    "name": "Absorbent Gauze Bandage",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Surgical & Wound Care",
+    "name": "Absorbent Gauze Swabs",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Surgical & Wound Care",
+    "name": "Sterile Gauze Swabs",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "medical-devices-and-disposables",
+    "group": "Surgical & Wound Care",
+    "name": "Elastic Crepe Bandage",
+    "strength": null,
+    "pack_size": null,
+    "specimen": null
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "HIV 1 & 2 Antibody Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood / Serum / Plasma"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "HIV 1 & 2 Antigen/Antibody (4th Generation) Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood / Serum / Plasma"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "HBsAg Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood / Serum / Plasma"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "HCV Antibody Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood / Serum / Plasma"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "Syphilis Antibody Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Serum / Plasma"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "Pregnancy (hCG) Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Urine"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "LH (Ovulation) Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Urine"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "Malaria Pf/Pv Antigen Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "Malaria Pf/Pan Antigen Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "Typhoid IgG/IgM Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood / Serum / Plasma"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "Chikungunya IgG/IgM Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood / Serum / Plasma"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "Leptospira IgM/IgG Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood / Serum / Plasma"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "H. pylori Antibody Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood / Serum / Plasma"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "Toxoplasma IgG/IgM Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood / Serum / Plasma"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "Troponin I Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood / Serum / Plasma"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "Scrub Typhus Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood / Serum / Plasma"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "Leishmania Antibody Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood / Serum / Plasma"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "Dengue Rapid Test",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Whole Blood / Serum / Plasma"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "Urine Reagent Strips (10 Parameter)",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Urine"
+  },
+  {
+    "category": "rapid-diagnostic-kits",
+    "group": "Rapid Tests",
+    "name": "Urinalysis Reagent Strips",
+    "strength": null,
+    "pack_size": null,
+    "specimen": "Urine"
+  }
+]

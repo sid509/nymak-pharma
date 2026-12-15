@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Product;
+use App\Models\ProductCategory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -102,8 +104,8 @@ class SeoTest extends TestCase
         $this->assertStringContainsString('/product/iv-fluids', $llms);
         $this->assertStringContainsString('/global-presence', $llms);
         $this->assertStringContainsString('/blog/', $llms);
-        // Product detail and member pages are part of the deep index.
-        $this->assertMatchesRegularExpression('/\/product\/[a-z0-9-]+\/[a-z0-9-]+/', $llms);
+        // Member pages are part of the deep index. The approved catalogue is
+        // table-only until a detail-enabled product is deliberately created.
         $this->assertStringContainsString('/team/', $llms);
     }
 
@@ -123,8 +125,16 @@ class SeoTest extends TestCase
             }
         }
 
-        // A product page must emit a Product node with a real @context.
-        $html = $this->get('/product/finished-formulations/alumak-20-120-tablets-liberia')->assertOk()->getContent();
+        // A detail-enabled product page must emit a Product node with a real @context.
+        $product = Product::create([
+            'product_category_id' => ProductCategory::where('slug', 'finished-formulations')->firstOrFail()->id,
+            'name' => 'SEO Detail Product',
+            'slug' => 'seo-detail-product',
+            'description' => 'Detail-enabled product used to exercise product schema.',
+            'image' => 'images/products/seo-detail-product.webp',
+            'has_detail_page' => true,
+        ]);
+        $html = $this->get("/product/finished-formulations/{$product->slug}")->assertOk()->getContent();
         preg_match_all('#<script type="application/ld\+json"[^>]*>(.*?)</script>#s', $html, $m);
         $types = collect($m[1])->flatMap(fn ($j) => collect(data_get(json_decode($j, true), '@type', []))->flatten()->merge(data_get(json_decode($j, true), '@graph.*.@type', [])));
         $this->assertContains('Product', $types);

@@ -69,7 +69,8 @@ class LocaleTest extends TestCase
     #[Test]
     public function translated_model_content_renders_and_english_falls_back(): void
     {
-        $product = Product::where('has_detail_page', true)->firstOrFail();
+        $product = Product::firstOrFail();
+        $product->update(['has_detail_page' => true]);
         $product->setTranslations('fr', ['name' => 'Nom français']);
         $product->setTranslations('es', ['name' => 'Nombre español']);
         $product->save();

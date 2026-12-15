@@ -6,6 +6,7 @@ use App\Http\Middleware\NormalizeUrls;
 use App\Models\PageContent;
 use App\Models\Post;
 use App\Models\Product;
+use App\Models\ProductCategory;
 use App\Models\TeamMember;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
@@ -19,6 +20,18 @@ class PagesTest extends TestCase
     use RefreshDatabase;
 
     protected $seed = true;
+
+    private function detailProduct(array $attributes = []): Product
+    {
+        return Product::create(array_merge([
+            'product_category_id' => ProductCategory::where('slug', 'finished-formulations')->firstOrFail()->id,
+            'name' => 'Test Detail Product',
+            'slug' => 'test-detail-product',
+            'description' => 'Detail-enabled product used to exercise the product page workflow.',
+            'image' => 'images/products/test-detail-product.webp',
+            'has_detail_page' => true,
+        ], $attributes));
+    }
 
     #[Test]
     public function all_public_pages_render(): void
@@ -133,7 +146,9 @@ class PagesTest extends TestCase
     #[Test]
     public function homepage_branded_grid_follows_the_admin_toggle(): void
     {
-        // Seeded plan ships the branded range enabled; the toggle still controls it.
+        $this->detailProduct();
+
+        // The toggle controls whether detail-enabled products are exposed.
         $this->get('/')->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Home')
@@ -172,17 +187,16 @@ class PagesTest extends TestCase
     }
 
     #[Test]
-    public function branded_product_detail_pages_render(): void
+    public function detail_enabled_product_pages_render(): void
     {
-        $this->get('/product/finished-formulations/alumak-20-120-tablets-liberia')
+        $product = $this->detailProduct(['name' => 'Testmak 20/120 Tablets', 'slug' => 'testmak-20-120-tablets']);
+
+        $this->get("/product/finished-formulations/{$product->slug}")
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Products/Show')
                 ->has('seo.schema')
             );
-
-        // Slug must be readable - "20/120" → "20-120", not "20120".
-        $this->assertDatabaseHas('products', ['slug' => 'alumak-20-120-tablets-liberia']);
     }
 
     #[Test]
@@ -190,7 +204,9 @@ class PagesTest extends TestCase
     {
         // Scoped bindings must prevent a branded FF product resolving under
         // the iv-fluids category URL.
-        $this->get('/product/iv-fluids/alumak-20-120-tablets-liberia')->assertNotFound();
+        $product = $this->detailProduct();
+
+        $this->get("/product/iv-fluids/{$product->slug}")->assertNotFound();
     }
 
     #[Test]
@@ -205,7 +221,9 @@ class PagesTest extends TestCase
     #[Test]
     public function product_detail_offers_contact_cta_not_quote(): void
     {
-        $this->get('/product/finished-formulations/alumak-20-120-tablets-liberia')
+        $product = $this->detailProduct();
+
+        $this->get("/product/finished-formulations/{$product->slug}")
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Products/Show')
@@ -222,6 +240,13 @@ class PagesTest extends TestCase
     #[Test]
     public function related_products_link_under_their_own_category(): void
     {
+        $this->detailProduct(['slug' => 'detail-product-one']);
+        $this->detailProduct([
+            'product_category_id' => ProductCategory::where('slug', 'iv-fluids')->firstOrFail()->id,
+            'name' => 'Detail Product Two',
+            'slug' => 'detail-product-two',
+        ]);
+
         // Browser UAT caught related links built with the *current* page's
         // category slug - a cross-category match 404'd under scoped bindings.
         // Every emitted related URL must resolve on its own.

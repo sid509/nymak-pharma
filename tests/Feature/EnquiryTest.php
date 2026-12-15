@@ -169,7 +169,8 @@ class EnquiryTest extends TestCase
     #[Test]
     public function product_query_param_preselects_the_product(): void
     {
-        $product = Product::where('has_detail_page', true)->firstOrFail();
+        $product = Product::firstOrFail();
+        $product->update(['has_detail_page' => true]);
 
         $this->get("/contact?product={$product->slug}")
             ->assertOk()
