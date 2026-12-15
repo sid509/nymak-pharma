@@ -14,9 +14,9 @@
  * 2. Language switcher preserves the current path across locales.
  * 3. Contact form posts from /fr/contact and lands back on /fr/contact with
  *    the localized success message.
- * 4. Admin saves a French product name → it renders on the live /fr page,
- *    English stays canonical - then the translation is cleared again so the
- *    run is non-destructive.
+ * 4. Admin saves a French product name → it renders on the live French
+ *    catalogue, English stays canonical - then the translation is cleared
+ *    again so the run is non-destructive.
  */
 import { browserPageOptions, launchBrowser } from './support.mjs';
 
@@ -134,21 +134,19 @@ await step('admin saves a French product name (restored after)', async () => {
     await page.getByRole('button', { name: /sign in|log in/i }).click();
     await page.waitForURL(/\/admin\/dashboard/);
 
-    // The index paginates at 25 - walk the pages via the shared session
-    // until a detail-page product turns up (page 1 may have none).
+    // The approved catalogue is table-only, so verify the translation where
+    // visitors actually see product names: the localized full catalogue.
     let live = null, editHref = null;
-    for (let pg = 1; pg <= 20 && !live; pg++) {
-        const res = await page.context().request.get(`${BASE}/admin/products?page=${pg}`);
-        const html = await res.text();
-        const m = html.match(/data-page="app"[^>]*>([\s\S]*?)<\/script>/);
-        const d = JSON.parse(m[1]);
-        const p = (d.props.products?.data ?? []).find((x) => x.has_detail_page && x.category?.slug && x.slug);
-        if (p) {
-            live = `/product/${p.category.slug}/${p.slug}`;
-            editHref = `/admin/products/${p.slug}/edit`;
-        }
+    const res = await page.context().request.get(`${BASE}/admin/products?page=1`);
+    const html = await res.text();
+    const m = html.match(/data-page="app"[^>]*>([\s\S]*?)<\/script>/);
+    const d = JSON.parse(m[1]);
+    const p = (d.props.products?.data ?? []).find((x) => x.category?.slug && x.slug);
+    if (p) {
+        live = `/product/${p.category.slug}/products`;
+        editHref = `/admin/products/${p.slug}/edit`;
     }
-    expect(live, 'no detail-page product found');
+    expect(live, 'no editable catalogue product found');
     productPath = `/fr${live}`;
 
     await page.goto(`${BASE}${editHref}`);
