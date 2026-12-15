@@ -161,9 +161,12 @@ Before relying on a package's API, confirm its installed version:
 
 === git & deployment rules ===
 
-# Git-Synced Deployment (nymak.hitee.ai)
+# Git-Synced Deployment (nymakpharma.com + beta.nymakpharma.com)
 
 - Git is the single source of truth: never leave work uncommitted. Commit and push every change.
-- Deploy flow: commit locally → `git push origin 27th-Oct` → run `ssh sudip@103.56.210.90 sudo nymak-deploy` (pulls, installs, builds, migrates, caches, restarts the queue worker).
-- Never edit source files on the server and never deploy via rsync/scp — the server working tree must always equal `origin/27th-Oct`. Server-only files are gitignored: `.env`, `vendor/`, `node_modules/`, `storage/`, `bootstrap/cache`, `public/build`.
+- Branch model: `main` deploys to production `https://nymakpharma.com`; `develop` deploys to staging `https://beta.nymakpharma.com`. `27th-Oct` is a legacy migration branch and must not be used for new work.
+- Production deploy flow: commit/merge to `main` → `git push origin main` → run `ssh sudip@103.56.210.90 sudo nymak-deploy`.
+- Staging deploy flow: commit/merge to `develop` → `git push origin develop` → run `ssh sudip@103.56.210.90 sudo nymak-beta-deploy`.
+- Never edit source files on the server and never deploy via rsync/scp — the server working trees must always equal the corresponding remote branch. Server-only files are gitignored: `.env`, `vendor/`, `node_modules/`, `storage/`, `bootstrap/cache`, `public/build`.
+- Server docroots are `/var/www/nymakpharma.com` (production) and `/var/www/beta.nymakpharma.com` (staging). Both environments are isolated with separate databases and queue workers on `103.56.210.90`.
 - `php artisan route:cache` must not be run (duplicate route names are intentional - see routes/web.php).
