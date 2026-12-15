@@ -47,6 +47,30 @@ class ClientProductCatalogTest extends TestCase
     }
 
     #[Test]
+    public function seeded_products_have_french_and_spanish_names_and_groups(): void
+    {
+        foreach (Product::all() as $product) {
+            foreach (['fr', 'es'] as $locale) {
+                $this->assertNotEmpty(data_get($product->i18n, "{$locale}.name"), "missing {$locale} name for {$product->name}");
+                $this->assertNotEmpty(data_get($product->i18n, "{$locale}.therapeutic_group"), "missing {$locale} group for {$product->therapeutic_group}");
+            }
+        }
+    }
+
+    #[Test]
+    public function representative_product_translations_are_localized(): void
+    {
+        $iv = Product::where('name', 'Multiple electrolytes ‘P’ & Dextrose Intravenous Infusion')->firstOrFail();
+        $device = Product::where('name', 'Disposable Syringes with Needle')->firstOrFail();
+        $kit = Product::where('name', 'HIV 1 & 2 Antibody Rapid Test')->firstOrFail();
+
+        $this->assertSame('Perfusion intraveineuse de multi-électrolytes « P » et glucose', data_get($iv->i18n, 'fr.name'));
+        $this->assertSame('Seringues à usage unique avec aiguille', data_get($device->i18n, 'fr.name'));
+        $this->assertSame('Test rapide anticorps VIH 1 & 2', data_get($kit->i18n, 'fr.name'));
+        $this->assertSame('Jeringas desechables con aguja', data_get($device->i18n, 'es.name'));
+    }
+
+    #[Test]
     public function sync_removes_products_absent_from_the_client_list(): void
     {
         $category = ProductCategory::where('slug', 'finished-formulations')->firstOrFail();
