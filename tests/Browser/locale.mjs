@@ -127,6 +127,7 @@ await step('contact form posts to the French thank-you page', async () => {
 // ── Admin edits a translation → live render ─────────────────────────
 let productEditUrl = null;
 let productPath = null;
+let originalFrenchName = '';
 await step('admin saves a French product name (restored after)', async () => {
     await page.goto(`${BASE}/admin/login`);
     await page.getByLabel(/email/i).fill(EMAIL);
@@ -155,6 +156,7 @@ await step('admin saves a French product name (restored after)', async () => {
 
     const fr = page.locator('[id="f-i18n.fr.name"]').first();
     await fr.waitFor({ timeout: 5000 });
+    originalFrenchName = await fr.inputValue();
     await fr.fill(marker);
     await page.getByRole('button', { name: /save|update/i }).first().click();
     await until(async () => (await page.locator('body').innerText()).match(/saved|success|updated/i), 'no save confirmation');
@@ -171,11 +173,11 @@ await step('English page still shows the canonical name', async () => {
     expect(!body.includes(marker), 'English page leaked the French name');
 });
 
-await step('restored: clearing the French name reverts to English', async () => {
+await step('restored: the original French name is put back', async () => {
     if (!productEditUrl) throw new Error('no edit url');
     await page.goto(productEditUrl);
     const fr = page.locator('[id="f-i18n.fr.name"]').first();
-    await fr.fill('');
+    await fr.fill(originalFrenchName);
     await page.getByRole('button', { name: /save|update/i }).first().click();
     await until(async () => (await page.locator('body').innerText()).match(/saved|success|updated/i), 'no save confirmation');
     await page.goto(`${BASE}${productPath}`);
