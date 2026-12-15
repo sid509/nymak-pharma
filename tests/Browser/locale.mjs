@@ -18,8 +18,7 @@
  *    English stays canonical - then the translation is cleared again so the
  *    run is non-destructive.
  */
-import { chromium } from 'playwright';
-import { browserPageOptions } from './support.mjs';
+import { browserPageOptions, launchBrowser } from './support.mjs';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:8000';
 const EMAIL = process.env.NYMAK_ADMIN_EMAIL ?? 'admin@nymakpharma.com';
@@ -46,7 +45,7 @@ const until = async (fn, msg) => {
     throw new Error(msg);
 };
 
-const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'chrome', headless: !process.env.HEADED });
+const browser = await launchBrowser();
 const page = await browser.newPage(browserPageOptions({ viewport: { width: 1360, height: 900 } }));
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
@@ -82,11 +81,12 @@ await step('hreflang alternates exist for all locales + x-default', async () => 
 
 await step('nav links stay inside the current locale', async () => {
     await page.goto(`${BASE}/fr/products`);
+    await page.locator('header a[href^="/fr"]').first().waitFor();
     const hrefs = await page.locator('header a[href]').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
     const internal = hrefs.filter((h) => h && h.startsWith('/') && !h.startsWith('//'));
     expect(internal.length > 3, 'not enough internal links to verify');
-    const bad = internal.filter((h) => !h.startsWith('/fr'));
-    expect(bad.length === 0, `links escaped /fr: ${bad.join(', ')}`);
+    const bad = internal.filter((h) => !h.startsWith('/fr') || h.startsWith('/fr/fr'));
+    expect(bad.length === 0, `links escaped or duplicated /fr: ${bad.join(', ')}`);
 });
 
 // ── Language switcher ───────────────────────────────────────────────

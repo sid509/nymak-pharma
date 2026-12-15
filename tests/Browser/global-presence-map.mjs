@@ -11,8 +11,7 @@
  *    that content; keyboard + list + deep-link paths are checked too.
  * 3. Admin deletes the market again so the live catalogue is left untouched.
  */
-import { chromium } from 'playwright';
-import { browserPageOptions } from './support.mjs';
+import { browserPageOptions, launchBrowser } from './support.mjs';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:8000';
 const EMAIL = process.env.NYMAK_ADMIN_EMAIL ?? 'admin@nymakpharma.com';
@@ -33,7 +32,7 @@ const step = async (name, fn) => {
 const expect = (cond, msg) => { if (!cond) throw new Error(msg); };
 
 // Real Chrome (not the bundled headless shell) - what users actually run.
-const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'chrome', headless: !process.env.HEADED });
+const browser = await launchBrowser();
 // reducedMotion keeps decorative animations off so hover/focus checks see a
 // still, deterministic target - the same experience users with
 // prefers-reduced-motion get.

@@ -148,3 +148,18 @@ Journeys: `tests/Browser/global-presence-map.mjs`, `tests/Browser/product-hierar
   Inside, Market and Product controllers.
 - **Regression:** verified via Inertia props (`Comprimés` under /fr,
   `IV Fluids` under /) + real-browser screenshots.
+
+## UAT-12 - LocaleLink double-prefixed localized category URLs
+
+- **Severity:** high (FR/ES header category links 404'd as `/fr/fr/product/…`)
+- **Workflow:** visitor opens a French page and uses the Products dropdown or
+  mobile category navigation
+- **Found by:** post-cutover real-browser verification of
+  `beta.nymakpharma.com`; inspecting header hrefs showed `/fr/fr/product/…`
+- **Root cause:** shared `nav.categories[].href` was already locale-aware, but
+  `LocaleLink` blindly prepended the current locale again.
+- **Fix:** `localizedHref()` now leaves already-localized paths unchanged and
+  only prefixes internal unlocalized paths.
+- **Regression:** `LocaleLink.test.jsx` covers double-prefix prevention;
+  `locale.mjs` now waits for hydration and rejects `/fr/fr` header links.
+

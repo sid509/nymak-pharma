@@ -11,8 +11,7 @@
  *    node dots, image cards and icon fallbacks.
  * 3. Admin deletes the entry again so the seeded story is left untouched.
  */
-import { chromium } from 'playwright';
-import { browserPageOptions } from './support.mjs';
+import { browserPageOptions, launchBrowser } from './support.mjs';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:8000';
 const EMAIL = process.env.NYMAK_ADMIN_EMAIL ?? 'admin@nymakpharma.com';
@@ -30,7 +29,7 @@ const step = async (name, fn) => {
 };
 const expect = (cond, msg) => { if (!cond) throw new Error(msg); };
 
-const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'chrome', headless: !process.env.HEADED });
+const browser = await launchBrowser();
 const page = await browser.newPage(browserPageOptions({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' }));
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
