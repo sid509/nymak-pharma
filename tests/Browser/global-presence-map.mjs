@@ -12,6 +12,7 @@
  * 3. Admin deletes the market again so the live catalogue is left untouched.
  */
 import { chromium } from 'playwright';
+import { browserPageOptions } from './support.mjs';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:8000';
 const EMAIL = process.env.NYMAK_ADMIN_EMAIL ?? 'admin@nymakpharma.com';
@@ -36,7 +37,7 @@ const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 
 // reducedMotion keeps decorative animations off so hover/focus checks see a
 // still, deterministic target - the same experience users with
 // prefers-reduced-motion get.
-const page = await browser.newPage({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' });
+const page = await browser.newPage(browserPageOptions({ viewport: { width: 1360, height: 900 }, reducedMotion: 'reduce' }));
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 

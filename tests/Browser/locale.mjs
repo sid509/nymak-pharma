@@ -19,6 +19,7 @@
  *    run is non-destructive.
  */
 import { chromium } from 'playwright';
+import { browserPageOptions } from './support.mjs';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:8000';
 const EMAIL = process.env.NYMAK_ADMIN_EMAIL ?? 'admin@nymakpharma.com';
@@ -46,7 +47,7 @@ const until = async (fn, msg) => {
 };
 
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'chrome', headless: !process.env.HEADED });
-const page = await browser.newPage({ viewport: { width: 1360, height: 900 } });
+const page = await browser.newPage(browserPageOptions({ viewport: { width: 1360, height: 900 } }));
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 
@@ -104,7 +105,7 @@ await step('language switcher preserves the current path', async () => {
 });
 
 // ── Contact form under a locale ─────────────────────────────────────
-await step('contact form posts and returns in French', async () => {
+await step('contact form posts to the French thank-you page', async () => {
     await page.goto(`${BASE}/fr/contact`);
     await page.locator('#f-name').fill('Jean UAT');
     await page.locator('#f-company').fill('Distrib Test');
@@ -115,9 +116,12 @@ await step('contact form posts and returns in French', async () => {
     await page.locator('#f-message').fill('Bonjour, ceci est un test UAT depuis la page française.');
     const cb = page.locator('form input[type="checkbox"]').first();
     if (await cb.count()) await cb.check();
+    // The app intentionally discards submissions completed in under three
+    // seconds as bot-like; behave like a human filling the form.
+    await page.waitForTimeout(3200);
     await page.getByRole('button', { name: /envoyer|send|soumettre/i }).first().click();
-    await until(async () => page.url().includes('/fr/contact') &&
-        (await page.locator('body').innerText()).includes('Merci'), 'no French success flash');
+    await until(async () => page.url().includes('/fr/thank-you') &&
+        (await page.locator('body').innerText()).includes('Merci'), 'did not reach the French thank-you page');
 });
 
 // ── Admin edits a translation → live render ─────────────────────────

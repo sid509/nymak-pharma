@@ -14,6 +14,7 @@
  * non-destructive.
  */
 import { chromium } from 'playwright';
+import { browserPageOptions } from './support.mjs';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:8000';
 const EMAIL = process.env.NYMAK_ADMIN_EMAIL ?? 'admin@nymakpharma.com';
@@ -39,7 +40,7 @@ const until = async (fn, msg) => {
 };
 
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'chrome', headless: !process.env.HEADED });
-const page = await browser.newPage({ viewport: { width: 1360, height: 900 } });
+const page = await browser.newPage(browserPageOptions({ viewport: { width: 1360, height: 900 } }));
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 
