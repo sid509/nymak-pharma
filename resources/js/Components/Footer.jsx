@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEnvelope, faLocationDot, faPhone } from '@fortawesome/free-solid-svg-icons';
+import { faArrowUpRightFromSquare, faEnvelope, faLocationDot, faPhone } from '@fortawesome/free-solid-svg-icons';
 import { usePage } from '@inertiajs/react';
 import Link from '../i18n/LocaleLink';
 
@@ -86,7 +86,15 @@ export default function Footer() {
                                     <FontAwesomeIcon style={{ fontSize: 16 }} icon={faLocationDot} className="mt-0.5 shrink-0 text-gold-400" aria-hidden />
                                     <span>
                                         <span className="block font-semibold text-ink-100">{t('Corporate Office')}</span>
-                                        {corporateOffice.address}
+                                        {corporateOffice.map_url ? (
+                                            <a href={corporateOffice.map_url} target="_blank" rel="noopener noreferrer"
+                                               className="group inline-block transition-colors hover:text-white">
+                                                {corporateOffice.address}
+                                                <span className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-gold-300 transition-colors group-hover:text-gold-200">
+                                                    <FontAwesomeIcon style={{ fontSize: 11 }} icon={faArrowUpRightFromSquare} aria-hidden />{t('Get directions')}
+                                                </span>
+                                            </a>
+                                        ) : corporateOffice.address}
                                     </span>
                                 </p>
                             )}

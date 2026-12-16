@@ -169,6 +169,28 @@ class PagesTest extends TestCase
     }
 
     #[Test]
+    public function corporate_office_directions_and_coral_logo_are_exposed(): void
+    {
+        $mapUrl = 'https://share.google/emY5dbTXBFce9oq2f';
+
+        $this->get('/ahmedabad')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Ahmedabad')
+                ->where('offices', fn ($offices) => collect($offices)->contains(fn ($office) => ($office['name'] ?? null) === 'Nymak Pharma - Corporate Office'
+                    && ($office['map_url'] ?? null) === $mapUrl
+                ))
+            );
+
+        $this->get('/about')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('About')
+                ->where('content.journey_partners', fn ($partners) => collect($partners)->contains(fn ($partner) => ($partner['name'] ?? null) === 'Coral Marketing'
+                    && ($partner['image'] ?? null) === 'images/clients/coral-marketing.webp'
+                ))
+            );
+    }
+
+    #[Test]
     public function global_presence_is_a_portfolio_not_per_country_pages(): void
     {
         // No thin/duplicate country pages - markets live as portfolio entries.

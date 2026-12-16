@@ -110,6 +110,7 @@ class AdminCmsTest extends TestCase
 
         $this->assertEquals('+91 00000 00000', SiteSetting::get('phone'));
         $this->assertEquals('https://instagram.com/new', SiteSetting::get('socials.instagram'));
+        $this->assertEquals(config('nymak.socials.x'), SiteSetting::get('socials.x'));
 
         // Propagates to public pages via shared props
         $this->get('/contact')->assertSee('+91 00000 00000');
@@ -121,6 +122,26 @@ class AdminCmsTest extends TestCase
         $this->actingAs($this->admin())->put('/admin/settings', ['phone' => '']);
 
         $this->assertEquals(config('nymak.phone'), SiteSetting::get('phone'));
+    }
+
+    public function test_blank_social_settings_hide_public_icons(): void
+    {
+        $this->actingAs($this->admin())->put('/admin/settings', [
+            'socials_linkedin' => '',
+            'socials_instagram' => '',
+            'socials_x' => '',
+            'socials_facebook' => '',
+            'socials_youtube' => '',
+        ])->assertRedirect();
+
+        foreach (['linkedin', 'instagram', 'x', 'facebook', 'youtube'] as $network) {
+            $this->assertSame('', SiteSetting::where('key', "socials.{$network}")->value('value'));
+        }
+        $this->assertSame([], array_filter(SiteSetting::get('socials', [])));
+
+        $this->get('/contact')->assertInertia(fn ($p) => $p
+            ->where('site.socials', [])
+        );
     }
 
     public function test_office_logo_can_be_uploaded_and_removed_from_site_settings(): void

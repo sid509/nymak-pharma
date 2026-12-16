@@ -83,6 +83,12 @@ export default function Contact({ seo, offices, products, selectedProduct, formS
                                 </h3>
                                 {o.image && <img src={`/${o.image}`} alt={`${o.name} logo`} className="mt-3 h-8 w-auto object-contain" loading="lazy" decoding="async" />}
                                 <p className="mt-2 text-sm leading-relaxed text-ink-600">{o.address}</p>
+                                {o.map_url && (
+                                    <a href={o.map_url} target="_blank" rel="noopener noreferrer"
+                                       className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline">
+                                        <FontAwesomeIcon style={{ fontSize: 13 }} icon={faLocationDot} aria-hidden />{t('Get directions')}
+                                    </a>
+                                )}
                                 {(o.phone || o.phone_alt) && (
                                     <p className="mt-2 text-sm font-semibold text-ink-800">{[o.phone, o.phone_alt].filter(Boolean).join(' · ')}</p>
                                 )}

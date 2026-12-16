@@ -81,9 +81,16 @@ class SiteSettingsController extends Controller
             if (in_array($type, ['image', 'file'])) {
                 continue;
             }
-            $value = $data[str_replace('.', '_', $key)] ?? null;
+            $input = str_replace('.', '_', $key);
+            $value = $data[$input] ?? null;
             if ($value === null || $value === '') {
-                SiteSetting::where('key', $key)->delete();
+                if (str_starts_with($key, 'socials.')) {
+                    if (array_key_exists($input, $data)) {
+                        SiteSetting::updateOrCreate(['key' => $key], ['value' => '']);
+                    }
+                } else {
+                    SiteSetting::where('key', $key)->delete();
+                }
             } else {
                 SiteSetting::updateOrCreate(['key' => $key], ['value' => $value]);
             }

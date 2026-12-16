@@ -1,9 +1,10 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight, faBuilding, faEnvelope, faIndustry, faPhone } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRight, faBuilding, faEnvelope, faIndustry, faLocationDot, faPhone } from '@fortawesome/free-solid-svg-icons';
 
 import { Reveal } from '../Components/Motion';
 import { ButtonLink, Container, PageHero, SectionHeading } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
+import { useT } from '../i18n/useT';
 
 /**
  * Ahmedabad / Gujarat landing page - the corporate office, the Gujarat pharma
@@ -11,6 +12,8 @@ import SiteLayout from '../Layouts/SiteLayout';
  * admin-managed via the 'ahmedabad' content page (editable in admin content).
  */
 export default function Ahmedabad({ seo, offices, content: c }) {
+    const { t } = useT();
+
     return (
         <SiteLayout>
             <PageHero eyebrow={c.hero_eyebrow} breadcrumbs={[['Home', '/'], ['Ahmedabad, Gujarat']]}
@@ -35,6 +38,12 @@ export default function Ahmedabad({ seo, offices, content: c }) {
                                             <FontAwesomeIcon style={{ fontSize: 15 }} icon={faBuilding} className="text-brand-700" aria-hidden />{o.name}
                                         </h4>
                                         <p className="mt-2 text-sm leading-relaxed text-ink-600">{o.address}</p>
+                                        {o.map_url && (
+                                            <a href={o.map_url} target="_blank" rel="noopener noreferrer"
+                                               className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline">
+                                                <FontAwesomeIcon style={{ fontSize: 13 }} icon={faLocationDot} aria-hidden />{t('Get directions')}
+                                            </a>
+                                        )}
                                         {(o.phone || o.phone_alt) && (
                                             <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-ink-800">
                                                 <FontAwesomeIcon style={{ fontSize: 13 }} icon={faPhone} className="text-brand-600" aria-hidden />{[o.phone, o.phone_alt].filter(Boolean).join(' · ')}

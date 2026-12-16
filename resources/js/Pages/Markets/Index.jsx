@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight, faBuilding, faEnvelope, faGlobe, faHandshake, faPhone, faRoute, faStar } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRight, faBuilding, faEnvelope, faGlobe, faHandshake, faLocationDot, faPhone, faRoute, faStar } from '@fortawesome/free-solid-svg-icons';
 import { usePage } from "@inertiajs/react";
 import { Reveal } from '../../Components/Motion';
 import { ButtonLink, Container, CountryFlag, PageHero, SectionHeading, Stat, WhatsAppIcon } from '../../Components/Ui';
@@ -124,6 +124,12 @@ export default function MarketsIndex({ seo, markets, offices, content }) {
                                 </h3>
                                 {o.image && <img src={`/${o.image}`} alt={`${o.name} logo`} className="mt-4 h-9 w-auto object-contain" loading="lazy" decoding="async" />}
                                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-600">{o.address}</p>
+                                {o.map_url && (
+                                    <a href={o.map_url} target="_blank" rel="noopener noreferrer"
+                                       className="mt-2 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-brand-700 hover:underline">
+                                        <FontAwesomeIcon style={{ fontSize: 13 }} icon={faLocationDot} aria-hidden />{t('Get directions')}
+                                    </a>
+                                )}
                                 {(o.phone || o.phone_alt) && (
                                     <p className="mt-3 flex items-center gap-2 text-[0.9375rem] font-semibold text-ink-800">
                                         <FontAwesomeIcon style={{ fontSize: 14 }} icon={faPhone} className="text-brand-600" aria-hidden />{[o.phone, o.phone_alt].filter(Boolean).join(' · ')}

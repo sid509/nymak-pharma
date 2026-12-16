@@ -64,6 +64,7 @@ return [
             'phone' => null,
             'email' => 'info@nymakpharma.com',
             'country_code' => 'IN',
+            'map_url' => 'https://share.google/emY5dbTXBFce9oq2f',
             'latitude' => 23.072927,
             'longitude' => 72.524733,
         ],
