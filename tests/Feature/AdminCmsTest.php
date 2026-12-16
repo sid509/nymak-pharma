@@ -123,6 +123,51 @@ class AdminCmsTest extends TestCase
         $this->assertEquals(config('nymak.phone'), SiteSetting::get('phone'));
     }
 
+    public function test_office_logo_can_be_uploaded_and_removed_from_site_settings(): void
+    {
+        $admin = $this->admin();
+        $offices = config('nymak.offices');
+        $pwIndex = collect($offices)->search(fn ($office) => $office['name'] === 'PW Consultancy');
+        $this->assertNotFalse($pwIndex);
+
+        $logoFiles = array_fill(0, count($offices), null);
+        $removeLogos = array_fill(0, count($offices), false);
+        $logoNames = array_column($offices, 'name');
+        $logoFiles[$pwIndex] = UploadedFile::fake()->image('pw-logo.png', 400, 100);
+
+        $this->actingAs($admin)->post('/admin/settings', [
+            '_method' => 'PUT',
+            'offices' => json_encode($offices),
+            'office_logos' => $logoFiles,
+            'remove_office_logos' => $removeLogos,
+            'office_logo_names' => $logoNames,
+        ])->assertRedirect();
+
+        $storedOffices = json_decode(SiteSetting::where('key', 'offices')->value('value'), true);
+        $path = $storedOffices[$pwIndex]['image'] ?? null;
+        $this->assertStringStartsWith('images/offices/pw-consultancy-logo-', $path);
+        $this->assertStringEndsWith('.webp', $path);
+        $this->assertFileExists(public_path($path));
+
+        $this->get('/contact')->assertInertia(fn ($p) => $p->component('Contact')
+            ->where('offices', fn ($items) => collect($items)->contains('image', $path)));
+
+        $logoFiles = array_fill(0, count($offices), null);
+        $removeLogos[$pwIndex] = true;
+
+        $this->actingAs($admin)->post('/admin/settings', [
+            '_method' => 'PUT',
+            'offices' => json_encode($storedOffices),
+            'office_logos' => $logoFiles,
+            'remove_office_logos' => $removeLogos,
+            'office_logo_names' => $logoNames,
+        ])->assertRedirect();
+
+        $storedOffices = json_decode(SiteSetting::where('key', 'offices')->value('value'), true);
+        $this->assertNull($storedOffices[$pwIndex]['image'] ?? null);
+        $this->assertFileDoesNotExist(public_path($path));
+    }
+
     public function test_client_logo_crud_with_image_upload(): void
     {
         $admin = $this->admin();

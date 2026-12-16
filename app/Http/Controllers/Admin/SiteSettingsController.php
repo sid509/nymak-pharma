@@ -7,6 +7,7 @@ use App\Models\SiteSetting;
 use App\Support\ImageUpload;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -32,6 +33,7 @@ class SiteSettingsController extends Controller
                     ? json_encode(Arr::get($merged, $key), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)
                     : Arr::get($merged, $key),
             ])->values(),
+            'offices' => Arr::get($merged, 'offices', []),
         ]);
     }
 
@@ -48,7 +50,17 @@ class SiteSettingsController extends Controller
                 default => ['nullable', 'string', 'max:300'],
             };
         }
-        $data = $request->validate($rules);
+        $data = $request->validate([
+            ...$rules,
+            'office_logos' => ['nullable', 'array'],
+            'office_logos.*' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.ImageUpload::MAX_UPLOAD_KB],
+            'remove_office_logos' => ['nullable', 'array'],
+            'remove_office_logos.*' => ['nullable', 'boolean'],
+            'office_logo_names' => ['nullable', 'array'],
+            'office_logo_names.*' => ['nullable', 'string', 'max:200'],
+        ]);
+
+        $data['offices'] = $this->applyOfficeLogoChanges($request, $data['offices'] ?? null);
 
         // File-type settings (logo image, brochure PDF) upload and store a path.
         foreach (SiteSetting::FIELDS as $key => [$label, $type]) {
@@ -78,5 +90,73 @@ class SiteSettingsController extends Controller
         }
 
         return back()->with('success', 'Site settings saved.');
+    }
+
+    /** Apply per-office logo uploads/removals to the submitted offices JSON. */
+    private function applyOfficeLogoChanges(Request $request, ?string $officesJson): ?string
+    {
+        $uploads = $request->file('office_logos', []) ?: [];
+        $removals = $request->input('remove_office_logos', []) ?: [];
+        $names = $request->input('office_logo_names', []) ?: [];
+        $indexes = array_unique(array_merge(array_keys($uploads), array_keys($removals), array_keys($names)));
+        $operations = [];
+
+        foreach ($indexes as $index) {
+            $file = $uploads[$index] ?? null;
+            $remove = filter_var($removals[$index] ?? false, FILTER_VALIDATE_BOOLEAN);
+            if ($file instanceof UploadedFile || $remove) {
+                $operations[$index] = [$file instanceof UploadedFile ? $file : null, $remove];
+            }
+        }
+
+        if ($operations === []) {
+            return $officesJson;
+        }
+
+        $source = $officesJson ?: json_encode(config('nymak.offices', []), JSON_UNESCAPED_SLASHES);
+        $offices = json_decode((string) $source, true);
+        if (! is_array($offices)) {
+            return $officesJson;
+        }
+
+        foreach ($operations as $index => [$file, $remove]) {
+            $name = isset($names[$index]) && is_string($names[$index]) ? $names[$index] : null;
+            $targetIndex = $this->officeIndex($offices, $name, (int) $index);
+            if ($targetIndex === null || ! is_array($offices[$targetIndex])) {
+                continue;
+            }
+
+            $oldPath = $offices[$targetIndex]['image'] ?? null;
+            if ($file) {
+                $path = ImageUpload::store($file, 'offices', ($offices[$targetIndex]['name'] ?? 'office').'-logo');
+                $this->deleteOfficeLogo($oldPath);
+                $offices[$targetIndex]['image'] = $path;
+            } elseif ($remove) {
+                unset($offices[$targetIndex]['image']);
+                $this->deleteOfficeLogo($oldPath);
+            }
+        }
+
+        return json_encode(array_values($offices), JSON_UNESCAPED_SLASHES) ?: $officesJson;
+    }
+
+    private function deleteOfficeLogo(mixed $path): void
+    {
+        if (is_string($path) && str_starts_with($path, 'images/offices/')) {
+            ImageUpload::delete($path);
+        }
+    }
+
+    private function officeIndex(array $offices, ?string $name, int $fallback): ?int
+    {
+        if ($name) {
+            foreach ($offices as $index => $office) {
+                if (is_array($office) && ($office['name'] ?? null) === $name) {
+                    return (int) $index;
+                }
+            }
+        }
+
+        return array_key_exists($fallback, $offices) ? $fallback : null;
     }
 }
