@@ -160,6 +160,21 @@ await step('full list shows grouped spec tables without detail links', async () 
     }, 'search should narrow the table to dextrose rows');
 });
 
+await step('medical devices show sizes below names without strength/pack columns', async () => {
+    await page.goto(`${BASE}/product/medical-devices-and-disposables/products`);
+    await page.getByRole('heading', { name: /medical devices.*product list/i, level: 1 }).waitFor();
+    expect((await page.getByRole('columnheader', { name: 'Strength' }).count()) === 0, 'strength column still renders');
+    expect((await page.getByRole('columnheader', { name: 'Pack Size' }).count()) === 0, 'pack-size column still renders');
+
+    const name = page.getByText('Disposable Syringes with Needle', { exact: true }).first();
+    const sizes = page.getByText('2 ml, 2.5 ml, 3 ml, 5 ml, 10 ml, 20 ml', { exact: true }).first();
+    await name.waitFor();
+    await sizes.waitFor();
+    const [nameBox, sizeBox] = await Promise.all([name.boundingBox(), sizes.boundingBox()]);
+    expect(nameBox && sizeBox && sizeBox.y > nameBox.y && Math.abs(sizeBox.x - nameBox.x) < 8,
+        'sizes are not positioned directly below the product name');
+});
+
 await step('every catalogue row matches the client-approved document exactly', async () => {
     const canonical = JSON.parse(fs.readFileSync(new URL('../../database/seeders/client-product-catalog.json', import.meta.url), 'utf8'));
     const categories = ['iv-fluids', 'finished-formulations', 'medical-devices-and-disposables', 'rapid-diagnostic-kits'];
@@ -171,7 +186,7 @@ await step('every catalogue row matches the client-approved document exactly', a
             const section = table.closest('section');
             return {
                 group: section?.querySelector('h2')?.textContent.trim(),
-                rows: [...table.querySelectorAll('tbody tr')].map((tr) => [...tr.cells].map((td) => td.textContent.trim())),
+                rows: [...table.querySelectorAll('tbody tr')].map((tr) => [...tr.cells].map((td) => td.innerText.trim())),
             };
         }));
 
@@ -185,11 +200,15 @@ await step('every catalogue row matches the client-approved document exactly', a
             `${category} row count ${actualRows.length}, expected ${expectedRows.length}`);
 
         const isKit = category === 'rapid-diagnostic-kits';
+        const isCompact = category === 'medical-devices-and-disposables';
         for (const [index, expected] of expectedRows.entries()) {
             const actual = actualRows[index];
+            const compactName = [expected.name, expected.pack_size].filter(Boolean).join('\n');
             const wanted = isKit
                 ? [expected.name, expected.specimen || '-', '']
-                : [expected.name, expected.strength || '-', expected.pack_size || '-', ''];
+                : isCompact
+                    ? [compactName, '']
+                    : [expected.name, expected.strength || '-', expected.pack_size || '-', ''];
             const got = actual.slice(0, wanted.length);
             expect(JSON.stringify(got) === JSON.stringify(wanted),
                 `${category} row ${index + 1} differs: got ${JSON.stringify(got)}, expected ${JSON.stringify(wanted)}`);

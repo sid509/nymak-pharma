@@ -17,6 +17,7 @@ export default function Footer() {
     const { site = {}, nav } = usePage().props;
     const { t } = useT();
     const year = new Date().getFullYear();
+    const corporateOffice = (site.offices || []).find((office) => office.name?.toLowerCase().includes('corporate office'));
 
     return (
         <footer className="bg-ink-950 text-ink-200">
@@ -75,8 +76,20 @@ export default function Footer() {
                         <address className="mt-4 space-y-3 text-sm not-italic">
                             <p className="flex gap-2">
                                 <FontAwesomeIcon style={{ fontSize: 16 }} icon={faLocationDot} className="mt-0.5 shrink-0 text-gold-400" aria-hidden />
-                                <span>{site.address.street}, {site.address.city}, {site.address.region}, {site.address.country}</span>
+                                <span>
+                                    <span className="block font-semibold text-ink-100">{t('Head Office & Works')}</span>
+                                    {site.address.street}, {site.address.city}, {site.address.region}, {site.address.country}
+                                </span>
                             </p>
+                            {corporateOffice?.address && (
+                                <p className="flex gap-2">
+                                    <FontAwesomeIcon style={{ fontSize: 16 }} icon={faLocationDot} className="mt-0.5 shrink-0 text-gold-400" aria-hidden />
+                                    <span>
+                                        <span className="block font-semibold text-ink-100">{t('Corporate Office')}</span>
+                                        {corporateOffice.address}
+                                    </span>
+                                </p>
+                            )}
                             <p>
                                 <a href={`tel:${site.phone_href}`} onClick={() => track('phone')}
                                    className="flex gap-2 transition-colors hover:text-white">

@@ -161,13 +161,19 @@ class AdminCrudTest extends TestCase
         $this->actingAs($this->admin)->post('/admin/posts', [
             'title' => 'New export milestone',
             'body' => 'Some body text',
+            'linkedin_url' => 'https://www.linkedin.com/pulse/new-export-milestone',
+            'medium_url' => 'https://medium.com/@nymakpharma/new-export-milestone',
             'published_at' => now()->toDateTimeString(),
         ])->assertRedirect('/admin/posts');
         $post = Post::where('slug', 'new-export-milestone')->firstOrFail();
         $this->assertNotNull($post->published_at);
+        $this->assertSame('https://www.linkedin.com/pulse/new-export-milestone', $post->linkedin_url);
+        $this->assertSame('https://medium.com/@nymakpharma/new-export-milestone', $post->medium_url);
 
-        // Published post is now publicly reachable.
-        $this->get("/blog/{$post->slug}")->assertOk();
+        // Published post is now publicly reachable with its syndicated versions linked.
+        $this->get("/blog/{$post->slug}")->assertOk()
+            ->assertSee('https://www.linkedin.com/pulse/new-export-milestone', false)
+            ->assertSee('https://medium.com/@nymakpharma/new-export-milestone', false);
     }
 
     #[Test]
@@ -311,7 +317,7 @@ class AdminCrudTest extends TestCase
         ])->assertRedirect('/admin/team-members');
         $this->assertDatabaseHas('team_members', [
             'name' => 'Test Person', 'is_leadership' => false,
-            'social_linkedin' => 'https://www.linkedin.com/in/test-person',
+            'social_linkedin' => null,
         ]);
     }
 

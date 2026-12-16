@@ -51,7 +51,7 @@ class PostController extends Controller
                     ['Blog', SetLocale::absolute('/blog')],
                     [$post->title, SetLocale::absolute("/blog/{$post->slug}")],
                 ])->toArray(),
-            'post' => $post->only('title', 'category', 'excerpt', 'body', 'cover_image', 'published_at'),
+            'post' => $post->only('title', 'category', 'excerpt', 'body', 'cover_image', 'linkedin_url', 'medium_url', 'published_at'),
             'related' => Post::published()->where('id', '!=', $post->id)
                 ->latest('published_at')->limit(3)
                 ->get(['title', 'slug', 'category', 'excerpt', 'published_at', 'i18n']),

@@ -24,6 +24,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
     const [segment, setSegment] = useState(0);
     const [activeCert, setActiveCert] = useState(null);
     const activeCat = categories[segment] || categories[0];
+    const whoGmpCertification = certifications.find((certification) => /who[-\s]?gmp/i.test(certification.name));
 
     useEffect(() => {
         if (!activeCert) return undefined;
@@ -56,9 +57,21 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
 
                 <Container className="relative flex min-h-[30rem] items-center py-24 sm:min-h-[34rem] sm:py-28 lg:min-h-[38rem] lg:py-32">
                     <div className="enter max-w-2xl">
-                        <p className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-1.5 t-eyebrow text-white backdrop-blur-sm">
-                            <FontAwesomeIcon style={{ fontSize: 14 }} icon={faCircleCheck} className="text-white" aria-hidden /> {c.hero_badge}
-                        </p>
+                        {whoGmpCertification?.image ? (
+                            <button type="button" onClick={() => setActiveCert(whoGmpCertification)} aria-label={t('View WHO-GMP certificate')}
+                                    className="group inline-flex items-center gap-3 rounded-xl border border-white/30 bg-white/95 p-2 pr-4 text-left shadow-card backdrop-blur-sm transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                <img src={`/${whoGmpCertification.image}`} alt="" width="96" height="128"
+                                     className="h-14 w-11 rounded-md border border-ink-100 object-cover object-top" />
+                                <span>
+                                    <span className="block text-[0.65rem] font-bold uppercase tracking-[0.08em] text-brand-700">{t('WHO-GMP certified')}</span>
+                                    <span className="mt-0.5 block text-xs font-semibold text-ink-600 transition-colors group-hover:text-ink-900">{t('View certificate')}</span>
+                                </span>
+                            </button>
+                        ) : (
+                            <p className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-1.5 t-eyebrow text-white backdrop-blur-sm">
+                                <FontAwesomeIcon style={{ fontSize: 14 }} icon={faCircleCheck} className="text-white" aria-hidden /> {c.hero_badge}
+                            </p>
+                        )}
                         <h1 className="mt-6 t-hero text-balance text-white">
                             {c.hero_title}
                         </h1>

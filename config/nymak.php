@@ -60,7 +60,7 @@ return [
         [
             'name' => 'Nymak Pharma - Corporate Office',
             'city' => 'Ahmedabad',
-            'address' => '507, The Empire, Sola, S G Highway, Ahmedabad, Gujarat, India',
+            'address' => '507, The Empire, Sola, Ahmedabad, Gujarat, India',
             'phone' => null,
             'email' => 'info@nymakpharma.com',
             'country_code' => 'IN',

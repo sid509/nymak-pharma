@@ -25,6 +25,8 @@ class PostRequest extends FormRequest
             'excerpt' => ['nullable', 'string', 'max:400'],
             'body' => ['nullable', 'string', 'max:60000'],
             'cover_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.ImageUpload::MAX_UPLOAD_KB],
+            'linkedin_url' => ['nullable', 'url', 'max:500'],
+            'medium_url' => ['nullable', 'url', 'max:500'],
             'published_at' => ['nullable', 'date'],
             'meta_title' => ['nullable', 'string', 'max:70'],
             'meta_description' => ['nullable', 'string', 'max:200'],

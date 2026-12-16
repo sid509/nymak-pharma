@@ -1,15 +1,10 @@
 import Link from '../i18n/LocaleLink';
-import SocialIcon from './SocialIcons';
 
 const initials = (name) => name.replace('Mr. ', '').replace('Ms. ', '').split(' ').map((w) => w[0]).slice(0, 2).join('');
 
-/** Team card: centered circular portrait, bio excerpt, role, and member-specific social links. */
+/** Team card: centered circular portrait, name, designation and bio excerpt. */
 export default function TeamMemberCard({ m }) {
     const member = { ...m, initials: m.initials || initials(m.name) };
-    const networks = ['facebook', 'x', 'instagram', 'linkedin', 'youtube'];
-    const socialOrder = networks.filter((name) => member.socials?.[name]);
-    const socialUrl = (name) => member.socials?.[name];
-
     const portrait = member.photo ? (
         <img src={`/${member.photo}`} alt={member.name} width="224" height="224" loading="lazy"
              className="h-28 w-28 rounded-full object-cover object-top" />
@@ -25,18 +20,8 @@ export default function TeamMemberCard({ m }) {
             <h3 className="mt-5 text-lg font-semibold text-ink-900">
                 {m.has_page ? <Link href={`/team/${m.slug}`} className="hover:text-brand-700">{m.name}</Link> : m.name}
             </h3>
+            <p className="mt-1 text-xs font-extrabold tracking-[0.02em] text-ink-900">{m.role}</p>
             {m.excerpt && <p className="mt-3 flex-1 text-[0.875rem] italic leading-relaxed text-ink-500">{m.excerpt}</p>}
-            <p className="mt-3 text-xs font-extrabold tracking-[0.02em] text-ink-900">{m.role}</p>
-            {socialOrder.length > 0 && (
-                <div className="mt-4 flex items-center justify-center gap-3 text-ink-900">
-                    {socialOrder.map((name) => (
-                        <a key={name} href={socialUrl(name)} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on ${name}`}
-                           className="transition-colors hover:text-brand-700">
-                            <SocialIcon name={name} size={15} />
-                        </a>
-                    ))}
-                </div>
-            )}
         </div>
     );
 }

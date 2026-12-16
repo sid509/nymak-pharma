@@ -268,8 +268,8 @@ return [
         3 => [
             'question' => ['fr' => 'Où se trouve Nymak Pharma ?', 'es' => '¿Dónde está ubicada Nymak Pharma?'],
             'answer' => [
-                'fr' => 'Le siège et l’usine se trouvent au Plot No. 22, Phase 3, Port Biz Industrial Park, Kandla-Mundra Highway, Mundra (Kutch), Gujarat, avec des bureaux à Ahmedabad, au Royaume-Uni, en Sierra Leone et au Liberia.',
-                'es' => 'La sede y la planta de fabricación se encuentran en Plot No. 22, Phase 3, Port Biz Industrial Park, Kandla-Mundra Highway, Mundra (Kutch), Gujarat, con oficinas en Ahmedabad, el Reino Unido, Sierra Leona y Liberia.',
+                'fr' => 'Le siège et l’usine se trouvent au Plot No. 22, Phase 3, Port Biz Industrial Park, Kandla-Mundra Highway, Mundra (Kutch), Gujarat. Le bureau corporate est situé au 507, The Empire, Sola, Ahmedabad, Gujarat, India, avec des bureaux internationaux au Royaume-Uni, en Sierra Leone et au Liberia.',
+                'es' => 'La sede y la planta de fabricación se encuentran en Plot No. 22, Phase 3, Port Biz Industrial Park, Kandla-Mundra Highway, Mundra (Kutch), Gujarat. La oficina corporativa está ubicada en 507, The Empire, Sola, Ahmedabad, Gujarat, India, con oficinas internacionales en el Reino Unido, Sierra Leona y Liberia.',
             ],
             'category' => ['fr' => 'Général', 'es' => 'General'],
         ],

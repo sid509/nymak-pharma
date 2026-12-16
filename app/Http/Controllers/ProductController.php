@@ -85,11 +85,16 @@ class ProductController extends Controller
             ->select('id', 'product_category_id', 'name', 'slug', 'therapeutic_group', 'strength', 'pack_size', 'specimen', 'image', 'has_detail_page', 'i18n')]);
 
         $products = $category->products->groupBy('therapeutic_group');
+        $usesCompactSpecifications = $category->slug === 'medical-devices-and-disposables';
 
         return Inertia::render('Products/Catalogue', [
             'seo' => Seo::make(
-                "{$category->name} Product List: Strengths & Pack Sizes",
-                "Complete list of {$category->name} manufactured and exported by Nymak Pharma: {$category->products->count()} products with strengths and pack sizes."
+                $usesCompactSpecifications
+                    ? "{$category->name} Product List: Sizes & Specifications"
+                    : "{$category->name} Product List: Strengths & Pack Sizes",
+                $usesCompactSpecifications
+                    ? "Complete list of {$category->name} manufactured and exported by Nymak Pharma: {$category->products->count()} products with sizes and key specifications."
+                    : "Complete list of {$category->name} manufactured and exported by Nymak Pharma: {$category->products->count()} products with strengths and pack sizes."
             )->image($this->categoryImage($category))
                 ->breadcrumbs([
                     ['Home', SetLocale::absolute('/')],

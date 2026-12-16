@@ -23,6 +23,15 @@ describe('SpecTable', () => {
         expect(screen.getByText('Serum')).toBeInTheDocument();
     });
 
+    it('places specifications below product names in compact mode', () => {
+        render(<SpecTable mode="compact" products={[{ name: 'Disposable Syringes with Needle', pack_size: '2 ml, 5 ml, 10 ml' }]} />);
+
+        expect(screen.queryByText('Strength')).not.toBeInTheDocument();
+        expect(screen.queryByText('Pack Size')).not.toBeInTheDocument();
+        expect(screen.getByText('Disposable Syringes with Needle')).toBeInTheDocument();
+        expect(screen.getByText('2 ml, 5 ml, 10 ml')).toBeInTheDocument();
+    });
+
     it('links only rows that have a detail page', () => {
         render(<SpecTable products={products} />);
         const linked = screen.getByRole('link', { name: 'Testmak Tablets' });

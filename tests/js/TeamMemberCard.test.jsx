@@ -9,20 +9,23 @@ const member = {
     photo: null,
     excerpt: null,
     has_page: false,
-    socials: {},
 };
 
-describe('TeamMemberCard social links', () => {
-    it('renders member-specific social profile links', () => {
+describe('TeamMemberCard', () => {
+    it('does not render social links even when legacy member data contains URLs', () => {
         render(<TeamMemberCard m={{ ...member, socials: { linkedin: 'https://www.linkedin.com/in/maya-shah' } }} />);
 
-        expect(screen.getByRole('link', { name: 'Maya Shah on linkedin' }))
-            .toHaveAttribute('href', 'https://www.linkedin.com/in/maya-shah');
+        expect(screen.queryByRole('link', { name: /Maya Shah on/ })).not.toBeInTheDocument();
     });
 
-    it('hides social icons when the member has no profile URLs', () => {
-        render(<TeamMemberCard m={member} />);
+    it('renders the designation directly under the member name', () => {
+        render(<TeamMemberCard m={{ ...member, excerpt: 'Leads export operations across regulated markets.' }} />);
 
-        expect(screen.queryByRole('link', { name: /Maya Shah on/ })).not.toBeInTheDocument();
+        const name = screen.getByText('Maya Shah');
+        const role = screen.getByText('Director');
+        const excerpt = screen.getByText('Leads export operations across regulated markets.');
+
+        expect(name.compareDocumentPosition(role) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(role.compareDocumentPosition(excerpt) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 });

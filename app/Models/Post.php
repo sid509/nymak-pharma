@@ -12,7 +12,7 @@ class Post extends Model
 
     protected $fillable = [
         'title', 'slug', 'category', 'excerpt', 'body', 'cover_image',
-        'meta_title', 'meta_description', 'published_at', 'i18n',
+        'linkedin_url', 'medium_url', 'meta_title', 'meta_description', 'published_at', 'i18n',
     ];
 
     protected $translatable = [

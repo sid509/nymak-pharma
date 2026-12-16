@@ -21,6 +21,8 @@ export default function ProductsCatalogue({ seo, category, groups, siblings, con
     const { t } = useT();
     const [query, setQuery] = useState('');
     const isKitCategory = category.slug === 'rapid-diagnostic-kits';
+    const isMedicalDeviceCategory = category.slug === 'medical-devices-and-disposables';
+    const tableMode = isKitCategory ? 'specimen' : isMedicalDeviceCategory ? 'compact' : 'strength';
     const vars = { category: category.name, count: category.products_count, query };
 
     // Client-side filter across all groups - keeps the table usable at 200+ rows.
@@ -31,7 +33,7 @@ export default function ProductsCatalogue({ seo, category, groups, siblings, con
             .map((g) => ({
                 ...g,
                 products: g.products.filter((p) =>
-                    [p.name, p.strength, p.therapeutic_group].filter(Boolean).join(' ').toLowerCase().includes(q)),
+                    [p.name, p.strength, p.pack_size, p.specimen, p.therapeutic_group].filter(Boolean).join(' ').toLowerCase().includes(q)),
             }))
             .filter((g) => g.products.length > 0);
     }, [groups, query]);
@@ -88,7 +90,7 @@ export default function ProductsCatalogue({ seo, category, groups, siblings, con
                                             <h2 id={`${groupId(g.name)}-h`} className="t-h3 text-ink-950">{g.name}</h2>
                                             <span className="t-caption tabular-nums text-ink-400">{t('{n} products', { n: g.products.length })}</span>
                                         </div>
-                                        <SpecTable products={g.products} mode={isKitCategory ? 'specimen' : 'strength'} />
+                                        <SpecTable products={g.products} mode={tableMode} />
                                     </section>
                                 ))}
                             </div>

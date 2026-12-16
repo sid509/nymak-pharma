@@ -15,6 +15,8 @@ export default function PostForm({ post = null }) {
         excerpt: post?.excerpt || '',
         body: post?.body || '',
         cover_image: null,
+        linkedin_url: post?.linkedin_url || '',
+        medium_url: post?.medium_url || '',
         published_at: post?.published_at ? post.published_at.slice(0, 16) : '',
         meta_title: post?.meta_title || '',
         meta_description: post?.meta_description || '',
@@ -57,6 +59,17 @@ export default function PostForm({ post = null }) {
                                className={`${inputCls} file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-ink-800`} />
                         <p className="mt-1.5 text-xs text-ink-400">Used for cards, OG share image and Article schema. JPEG/PNG/WebP up to 20 MB.</p>
                         {form.errors.cover_image && <p className="mt-1.5 text-xs font-semibold text-red-600" role="alert">{form.errors.cover_image}</p>}
+                    </div>
+                </section>
+
+                <section className="space-y-5 rounded-2xl border border-ink-200 bg-white p-6 sm:p-8">
+                    <div>
+                        <h2 className="text-sm font-bold uppercase tracking-wider text-ink-500">Distribution</h2>
+                        <p className="mt-1 text-xs text-ink-400">Paste the published LinkedIn or Medium article URL after syndicating this post. Public article pages link to any URLs present.</p>
+                    </div>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                        <Field field={{ name: 'linkedin_url', label: 'LinkedIn article URL', help: 'Optional. Must be a full URL.' }} value={form.data.linkedin_url} error={form.errors.linkedin_url} onChange={set} />
+                        <Field field={{ name: 'medium_url', label: 'Medium article URL', help: 'Optional. Must be a full URL.' }} value={form.data.medium_url} error={form.errors.medium_url} onChange={set} />
                     </div>
                 </section>
 

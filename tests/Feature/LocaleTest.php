@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\Faq;
 use App\Models\Product;
+use App\Models\SiteSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use PHPUnit\Framework\Attributes\Test;
@@ -142,6 +144,23 @@ class LocaleTest extends TestCase
         $this->assertStringContainsString('<loc>'.url('/es/about').'</loc>', $xml);
         $this->assertStringContainsString('hreflang="x-default"', $xml);
         $this->assertStringContainsString('hreflang="fr"', $xml);
+    }
+
+    #[Test]
+    public function corporate_office_address_is_seeded_and_translated(): void
+    {
+        $address = '507, The Empire, Sola, Ahmedabad, Gujarat, India';
+        $offices = collect(SiteSetting::get('offices', []));
+
+        $this->assertTrue($offices->contains(fn ($office) => ($office['name'] ?? null) === 'Nymak Pharma - Corporate Office'
+            && ($office['address'] ?? null) === $address));
+
+        $faq = Faq::where('question', 'Where is Nymak Pharma located?')->firstOrFail();
+        $this->assertStringContainsString($address, $faq->getRawOriginal('answer'));
+        $this->assertStringContainsString($address, $faq->trans('answer', 'fr'));
+        $this->assertStringContainsString('bureau corporate', $faq->trans('answer', 'fr'));
+        $this->assertStringContainsString($address, $faq->trans('answer', 'es'));
+        $this->assertStringContainsString('oficina corporativa', $faq->trans('answer', 'es'));
     }
 
     #[Test]

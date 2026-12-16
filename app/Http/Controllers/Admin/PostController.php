@@ -53,7 +53,7 @@ class PostController extends Controller
     {
         return Inertia::render('Admin/Posts/Form', [
             'post' => $post->only('id', 'title', 'slug', 'category', 'excerpt', 'body',
-                'cover_image', 'meta_title', 'meta_description', 'published_at', 'i18n'),
+                'cover_image', 'linkedin_url', 'medium_url', 'meta_title', 'meta_description', 'published_at', 'i18n'),
         ]);
     }
 
