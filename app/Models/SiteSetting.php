@@ -42,7 +42,7 @@ class SiteSetting extends Model
         'socials.youtube' => ['YouTube URL', 'text', 'Blank hides the icon.'],
         'logo' => ['Logo image', 'image', 'PNG/JPG. Replaces the built-in SVG wordmark in header/footer and feeds schema.org. Blank keeps the SVG.'],
         'brochure' => ['Product brochure', 'file', 'PDF up to 10 MB, linked from Home, Contact and footer.'],
-        'offices' => ['Overseas offices (JSON)', 'json', 'Array of {name, address, phone, phone_alt?, email?, country_code, latitude?, longitude?, map_url?}. Use the office logo controls below for images.'],
+        'offices' => ['Overseas offices (JSON)', 'json', 'Array of {name, address, phone, phone_alt?, email?, country_code, latitude?, longitude?, map_url?}. Contact embeds a small Google map when map_url and coordinates are present. Use the office logo controls below for images.'],
     ];
 
     /** config('nymak') merged with stored overrides. */

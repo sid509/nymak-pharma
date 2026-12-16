@@ -11,6 +11,14 @@ export default function Contact({ seo, offices, products, selectedProduct, formS
     const { site, flash } = usePage().props;
     const { t } = useT();
     const officeName = (name) => name.replace(/^Nymak Pharma\b/, 'Nymak Pharma Pvt. Ltd.');
+    const mapEmbedUrl = (office) => {
+        if (!office.map_url || office.latitude == null || office.longitude == null) {
+            return null;
+        }
+        const params = new URLSearchParams({ q: `${office.latitude},${office.longitude}`, z: '16', output: 'embed' });
+
+        return `https://www.google.com/maps?${params.toString()}`;
+    };
 
     return (
         <SiteLayout>
@@ -76,25 +84,36 @@ export default function Contact({ seo, offices, products, selectedProduct, formS
                             </div>
                         </div>
 
-                        {offices.map((o) => (
-                            <address key={o.name} className="card-hover rounded-2xl border border-ink-100 bg-white p-5 not-italic shadow-card">
-                                <h3 className="flex items-center gap-2 text-sm font-semibold text-ink-900">
-                                    <FontAwesomeIcon style={{ fontSize: 15 }} icon={faBuilding} className="text-brand-700" aria-hidden />{officeName(o.name)}
-                                </h3>
-                                {o.image && <img src={`/${o.image}`} alt={`${o.name} logo`} className="mt-3 h-8 w-auto object-contain" loading="lazy" decoding="async" />}
-                                <p className="mt-2 text-sm leading-relaxed text-ink-600">{o.address}</p>
-                                {o.map_url && (
-                                    <a href={o.map_url} target="_blank" rel="noopener noreferrer"
-                                       className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline">
-                                        <FontAwesomeIcon style={{ fontSize: 13 }} icon={faLocationDot} aria-hidden />{t('Get directions')}
-                                    </a>
-                                )}
-                                {(o.phone || o.phone_alt) && (
-                                    <p className="mt-2 text-sm font-semibold text-ink-800">{[o.phone, o.phone_alt].filter(Boolean).join(' · ')}</p>
-                                )}
-                                {o.email && <a href={`mailto:${o.email}`} className="text-sm font-semibold text-brand-700 hover:underline">{o.email}</a>}
-                            </address>
-                        ))}
+                        {offices.map((o) => {
+                            const embedUrl = mapEmbedUrl(o);
+
+                            return (
+                                <address key={o.name} className="card-hover rounded-2xl border border-ink-100 bg-white p-5 not-italic shadow-card">
+                                    <h3 className="flex items-center gap-2 text-sm font-semibold text-ink-900">
+                                        <FontAwesomeIcon style={{ fontSize: 15 }} icon={faBuilding} className="text-brand-700" aria-hidden />{officeName(o.name)}
+                                    </h3>
+                                    {o.image && <img src={`/${o.image}`} alt={`${o.name} logo`} className="mt-3 h-8 w-auto object-contain" loading="lazy" decoding="async" />}
+                                    <p className="mt-2 text-sm leading-relaxed text-ink-600">{o.address}</p>
+                                    {embedUrl && (
+                                        <div className="mt-3 overflow-hidden rounded-xl border border-ink-200 bg-ink-50">
+                                            <iframe src={embedUrl} title={`${officeName(o.name)} ${t('Map')}`}
+                                                    className="h-44 w-full border-0" loading="lazy"
+                                                    referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+                                        </div>
+                                    )}
+                                    {o.map_url && (
+                                        <a href={o.map_url} target="_blank" rel="noopener noreferrer"
+                                           className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline">
+                                            <FontAwesomeIcon style={{ fontSize: 13 }} icon={faLocationDot} aria-hidden />{t('Get directions')}
+                                        </a>
+                                    )}
+                                    {(o.phone || o.phone_alt) && (
+                                        <p className="mt-2 text-sm font-semibold text-ink-800">{[o.phone, o.phone_alt].filter(Boolean).join(' · ')}</p>
+                                    )}
+                                    {o.email && <a href={`mailto:${o.email}`} className="mt-1 block text-sm font-semibold text-brand-700 hover:underline">{o.email}</a>}
+                                </address>
+                            );
+                        })}
                     </aside>
                 </Container>
             </section>
