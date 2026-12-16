@@ -8,6 +8,7 @@ use App\Support\Html;
 use App\Support\ImageUpload;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -65,7 +66,17 @@ class PageContentController extends Controller
         $rules['i18n'] = ['sometimes', 'array'];
         $rules['i18n.*'] = ['array'];
         $rules['i18n.*.*'] = ['nullable', 'string', 'max:100000'];
+        $rules['journey_partner_logos'] = ['nullable', 'array'];
+        $rules['journey_partner_logos.*'] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.ImageUpload::MAX_UPLOAD_KB];
+        $rules['remove_journey_partner_logos'] = ['nullable', 'array'];
+        $rules['remove_journey_partner_logos.*'] = ['nullable', 'boolean'];
+        $rules['journey_partner_logo_names'] = ['nullable', 'array'];
+        $rules['journey_partner_logo_names.*'] = ['nullable', 'string', 'max:200'];
         $data = $request->validate($rules);
+
+        if ($page === 'about') {
+            $data['journey_partners'] = $this->applyJourneyPartnerLogoChanges($request, $data['journey_partners'] ?? null);
+        }
 
         foreach (PageContent::SCHEMA[$page] as [$key, , $type]) {
             if ($type === 'image') {
@@ -102,5 +113,73 @@ class PageContentController extends Controller
         }
 
         return redirect()->route('admin.pages.edit', $page)->with('success', 'Page content saved.');
+    }
+
+    /** Apply per-partner logo uploads/removals to the submitted journey JSON. */
+    private function applyJourneyPartnerLogoChanges(Request $request, ?string $partnersJson): ?string
+    {
+        $uploads = $request->file('journey_partner_logos', []) ?: [];
+        $removals = $request->input('remove_journey_partner_logos', []) ?: [];
+        $names = $request->input('journey_partner_logo_names', []) ?: [];
+        $indexes = array_unique(array_merge(array_keys($uploads), array_keys($removals), array_keys($names)));
+        $operations = [];
+
+        foreach ($indexes as $index) {
+            $file = $uploads[$index] ?? null;
+            $remove = filter_var($removals[$index] ?? false, FILTER_VALIDATE_BOOLEAN);
+            if ($file instanceof UploadedFile || $remove) {
+                $operations[$index] = [$file instanceof UploadedFile ? $file : null, $remove];
+            }
+        }
+
+        if ($operations === []) {
+            return $partnersJson;
+        }
+
+        $source = $partnersJson ?: json_encode(PageContent::for('about')['journey_partners'] ?? [], JSON_UNESCAPED_SLASHES);
+        $partners = json_decode((string) $source, true);
+        if (! is_array($partners)) {
+            return $partnersJson;
+        }
+
+        foreach ($operations as $index => [$file, $remove]) {
+            $name = isset($names[$index]) && is_string($names[$index]) ? $names[$index] : null;
+            $targetIndex = $this->journeyPartnerIndex($partners, $name, (int) $index);
+            if ($targetIndex === null || ! is_array($partners[$targetIndex])) {
+                continue;
+            }
+
+            $oldPath = $partners[$targetIndex]['image'] ?? null;
+            if ($file) {
+                $path = ImageUpload::store($file, 'partners', ($partners[$targetIndex]['name'] ?? 'partner').'-logo');
+                $this->deleteJourneyPartnerLogo($oldPath);
+                $partners[$targetIndex]['image'] = $path;
+            } elseif ($remove) {
+                unset($partners[$targetIndex]['image']);
+                $this->deleteJourneyPartnerLogo($oldPath);
+            }
+        }
+
+        return json_encode(array_values($partners), JSON_UNESCAPED_SLASHES) ?: $partnersJson;
+    }
+
+    private function deleteJourneyPartnerLogo(mixed $path): void
+    {
+        if (is_string($path) && str_starts_with($path, 'images/partners/')) {
+            ImageUpload::delete($path);
+        }
+    }
+
+    private function journeyPartnerIndex(array $partners, ?string $name, int $fallback): ?int
+    {
+        if ($name) {
+            foreach ($partners as $index => $partner) {
+                if (is_array($partner) && ($partner['name'] ?? null) === $name) {
+                    return (int) $index;
+                }
+            }
+        }
+
+        return array_key_exists($fallback, $partners) ? $fallback : null;
     }
 }

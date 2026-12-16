@@ -96,6 +96,51 @@ class AdminCmsTest extends TestCase
         unlink(public_path($path));
     }
 
+    public function test_journey_partner_logo_can_be_uploaded_and_removed_from_about_content(): void
+    {
+        $admin = $this->admin();
+        $partners = PageContent::for('about')['journey_partners'];
+        $coralIndex = collect($partners)->search(fn ($partner) => $partner['name'] === 'Coral Marketing');
+        $this->assertNotFalse($coralIndex);
+
+        $logoFiles = array_fill(0, count($partners), null);
+        $removeLogos = array_fill(0, count($partners), false);
+        $logoNames = array_column($partners, 'name');
+        $logoFiles[$coralIndex] = UploadedFile::fake()->image('replacement.png', 500, 160);
+
+        $this->actingAs($admin)->post('/admin/pages/about', [
+            '_method' => 'PUT',
+            'journey_partners' => json_encode($partners),
+            'journey_partner_logos' => $logoFiles,
+            'remove_journey_partner_logos' => $removeLogos,
+            'journey_partner_logo_names' => $logoNames,
+        ])->assertRedirect();
+
+        $storedPartners = json_decode(PageContent::where('page', 'about')->where('key', 'journey_partners')->value('value'), true);
+        $path = $storedPartners[$coralIndex]['image'] ?? null;
+        $this->assertStringStartsWith('images/partners/coral-marketing-logo-', $path);
+        $this->assertStringEndsWith('.webp', $path);
+        $this->assertFileExists(public_path($path));
+
+        $this->get('/about')->assertInertia(fn ($p) => $p->component('About')
+            ->where('content.journey_partners', fn ($items) => collect($items)->contains('image', $path)));
+
+        $logoFiles = array_fill(0, count($partners), null);
+        $removeLogos[$coralIndex] = true;
+
+        $this->actingAs($admin)->post('/admin/pages/about', [
+            '_method' => 'PUT',
+            'journey_partners' => json_encode($storedPartners),
+            'journey_partner_logos' => $logoFiles,
+            'remove_journey_partner_logos' => $removeLogos,
+            'journey_partner_logo_names' => $logoNames,
+        ])->assertRedirect();
+
+        $storedPartners = json_decode(PageContent::where('page', 'about')->where('key', 'journey_partners')->value('value'), true);
+        $this->assertNull($storedPartners[$coralIndex]['image'] ?? null);
+        $this->assertFileDoesNotExist(public_path($path));
+    }
+
     public function test_site_settings_edit_and_override_propagate(): void
     {
         $admin = $this->admin();
