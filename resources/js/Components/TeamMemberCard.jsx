@@ -1,18 +1,14 @@
-import { usePage } from '@inertiajs/react';
-
 import Link from '../i18n/LocaleLink';
 import SocialIcon from './SocialIcons';
 
 const initials = (name) => name.replace('Mr. ', '').replace('Ms. ', '').split(' ').map((w) => w[0]).slice(0, 2).join('');
 
-/** Team card: centered circular portrait, bio excerpt, role, and social links. */
+/** Team card: centered circular portrait, bio excerpt, role, and member-specific social links. */
 export default function TeamMemberCard({ m }) {
-    const { site = {} } = usePage().props;
-    const companySocials = site.socials || {};
     const member = { ...m, initials: m.initials || initials(m.name) };
     const networks = ['facebook', 'x', 'instagram', 'linkedin', 'youtube'];
-    const socialOrder = networks.filter((name) => member.socials?.[name] || companySocials[name]);
-    const socialUrl = (name) => member.socials?.[name] || companySocials[name];
+    const socialOrder = networks.filter((name) => member.socials?.[name]);
+    const socialUrl = (name) => member.socials?.[name];
 
     const portrait = member.photo ? (
         <img src={`/${member.photo}`} alt={member.name} width="224" height="224" loading="lazy"

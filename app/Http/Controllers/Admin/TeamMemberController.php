@@ -38,7 +38,7 @@ class TeamMemberController extends CrudController
                     'help' => 'Optional; initials shown when empty.'],
                 ['name' => 'bio', 'label' => 'Bio (detail page body)', 'type' => 'textarea', 'rows' => 6,
                     'help' => 'Public profile page exists only when a bio is set.'],
-                ['name' => 'social_facebook', 'label' => 'Facebook URL', 'type' => 'url', 'help' => 'Optional member-specific profile. Blank falls back to the company social link.'],
+                ['name' => 'social_facebook', 'label' => 'Facebook URL', 'type' => 'url', 'help' => 'Optional member-specific profile. Blank hides this social icon.'],
                 ['name' => 'social_x', 'label' => 'X (Twitter) URL', 'type' => 'url'],
                 ['name' => 'social_instagram', 'label' => 'Instagram URL', 'type' => 'url'],
                 ['name' => 'social_linkedin', 'label' => 'LinkedIn URL', 'type' => 'url'],

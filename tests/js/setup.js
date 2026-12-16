@@ -24,7 +24,11 @@ vi.mock('@inertiajs/react', async (importOriginal) => {
                     email: 'info@nymakpharma.com',
                     address: { street: 'Plot No. 22, Phase 3, Port Biz Industrial Park', city: 'Mundra (Kutch)', region: 'Gujarat', postal_code: '370421', country: 'India' },
                     offices: [],
-                    socials: {},
+                    socials: {
+                        linkedin: 'https://www.linkedin.com/in/nymak/',
+                        instagram: 'https://www.instagram.com/nymakpharma',
+                        x: 'https://x.com/nymakpharma',
+                    },
                 },
                 nav: { categories: [] },
                 flash: {},
