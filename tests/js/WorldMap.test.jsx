@@ -45,66 +45,53 @@ describe('placeMarkets', () => {
 });
 
 describe('WorldMap pinboard', () => {
-    it('renders a pin button for every market, wherever it sits on the board', () => {
-        render(<WorldMap markets={markets} selected="nigeria" onSelect={() => {}} />);
-        // Flat board - no hemisphere hiding: every pinned market is a button,
-        // including coordinate-only regions like the South Pacific.
-        expect(screen.getByRole('button', { name: /Nigeria/ })).toHaveAttribute('aria-pressed', 'true');
-        expect(screen.getByRole('button', { name: /Sierra Leone/ })).toHaveAttribute('aria-pressed', 'false');
-        expect(screen.getByRole('button', { name: /Kenya/ })).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: /South Pacific Islands/ })).toBeInTheDocument();
+    const pinByName = (container, name) => [...container.querySelectorAll('.map-pins .ppin')]
+        .find((pin) => pin.querySelector('title')?.textContent === name);
+
+    it('renders a static pin for every market, wherever it sits on the board', () => {
+        const { container } = render(<WorldMap markets={markets} />);
+        // Flat board - no hemisphere hiding: every pinned market is present,
+        // including coordinate-only regions like the South Pacific. The wall-map
+        // pins are intentionally non-interactive; the region list below the map
+        // is the accessible market list.
+        expect(container.querySelectorAll('.map-pins .ppin')).toHaveLength(4);
+        expect(pinByName(container, 'Nigeria')).not.toBeUndefined();
+        expect(pinByName(container, 'Sierra Leone')).not.toBeUndefined();
+        expect(pinByName(container, 'Kenya')).not.toBeUndefined();
+        expect(pinByName(container, 'South Pacific Islands')).not.toBeUndefined();
+        expect(screen.queryByRole('button', { name: /Nigeria/ })).toBeNull();
     });
 
-    it('colours each pin by its pin_type and marks the selected one', () => {
-        const { container } = render(<WorldMap markets={markets} selected="kenya" onSelect={() => {}} />);
-        expect(container.querySelector('.ppin-presence')).not.toBeNull(); // Sierra Leone + HQ
-        expect(container.querySelector('.ppin-partner')).not.toBeNull();
-        expect(container.querySelector('.ppin-ethical')).not.toBeNull();
-        const kenya = screen.getByRole('button', { name: /Kenya/ });
-        expect(kenya.closest('.ppin').classList.contains('ppin-ethical')).toBe(true);
-        expect(kenya.closest('.ppin')).toHaveAttribute('data-selected', 'true');
+    it('colours each pin by its pin_type', () => {
+        const { container } = render(<WorldMap markets={markets} />);
+        expect(pinByName(container, 'Sierra Leone').classList.contains('ppin-presence')).toBe(true);
+        expect(pinByName(container, 'Nigeria').classList.contains('ppin-partner')).toBe(true);
+        expect(pinByName(container, 'Kenya').classList.contains('ppin-ethical')).toBe(true);
     });
 
     it('falls back to a partner pin when pin_type is missing or unknown', () => {
-        const { container } = render(<WorldMap markets={[{ ...markets[1], pin_type: undefined }, { ...markets[2], pin_type: 'bogus' }]} selected={null} onSelect={() => {}} />);
+        const { container } = render(<WorldMap markets={[{ ...markets[1], pin_type: undefined }, { ...markets[2], pin_type: 'bogus' }]} />);
         expect(container.querySelectorAll('.map-pins .ppin-partner').length).toBe(2);
     });
 
-    it('draws the Mundra HQ pin as a non-interactive presence marker', () => {
-        const { container } = render(<WorldMap markets={markets} selected={null} onSelect={() => {}} />);
-        const hq = container.querySelector('.ppin-presence[aria-hidden="true"]');
-        expect(hq).not.toBeNull();
-        expect(hq.querySelector('title').textContent).toContain('Mundra');
+    it('draws office pins without duplicating a market in the same country', () => {
+        const offices = [
+            { name: 'Mundra HQ', city: 'Mundra', country_code: 'IN', latitude: 22.74, longitude: 69.72 },
+            { name: 'Freetown Office', city: 'Freetown', country_code: 'SL', latitude: 8.49, longitude: -13.23 },
+        ];
+        const { container } = render(<WorldMap markets={markets} offices={offices} />);
+        const titles = [...container.querySelectorAll('.ppin title')].map((title) => title.textContent);
+        expect(titles).toContain('Mundra HQ');
+        expect(titles).not.toContain('Freetown Office');
     });
 
-    it('selects on pin click and deselects when the active pin is clicked again', () => {
-        const onSelect = vi.fn();
-        const { rerender } = render(<WorldMap markets={markets} selected={null} onSelect={onSelect} />);
-        fireEvent.click(screen.getByRole('button', { name: /Kenya/ }));
-        expect(onSelect).toHaveBeenLastCalledWith('kenya');
-
-        rerender(<WorldMap markets={markets} selected="kenya" onSelect={onSelect} />);
-        fireEvent.click(screen.getByRole('button', { name: /Kenya/ }));
-        expect(onSelect).toHaveBeenLastCalledWith(null);
-    });
-
-    it('is keyboard operable', () => {
-        const onSelect = vi.fn();
-        render(<WorldMap markets={markets} selected={null} onSelect={onSelect} />);
-        const sl = screen.getByRole('button', { name: /Sierra Leone/ });
-        expect(sl).toHaveAttribute('tabindex', '0');
-        fireEvent.keyDown(sl, { key: 'Enter' });
-        expect(onSelect).toHaveBeenCalledWith('sierra-leone');
-    });
-
-    it('shows a hover card with the market summary on focus', () => {
-        render(<WorldMap markets={markets} selected={null} onSelect={() => {}} />);
+    it('names the hovered market in a tooltip', () => {
+        const { container } = render(<WorldMap markets={markets} />);
+        const pin = pinByName(container, 'Sierra Leone');
         expect(screen.queryByRole('tooltip')).toBeNull();
-        fireEvent.focus(screen.getByRole('button', { name: /Sierra Leone/ }));
-        const tip = screen.getByRole('tooltip');
-        expect(tip).toHaveTextContent('Sierra Leone');
-        expect(tip).toHaveTextContent('Freetown office.');
-        fireEvent.blur(screen.getByRole('button', { name: /Sierra Leone/ }));
+        fireEvent.mouseEnter(pin.querySelector('.ppin-hit'), { clientX: 100, clientY: 100 });
+        expect(screen.getByRole('tooltip')).toHaveTextContent('Sierra Leone');
+        fireEvent.mouseLeave(pin.querySelector('.ppin-hit'));
         expect(screen.queryByRole('tooltip')).toBeNull();
     });
 });
