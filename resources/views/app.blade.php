@@ -2,7 +2,8 @@
 <html lang="{{ app()->getLocale() }}">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+        <meta name="theme-color" content="#ffffff">
 
         @php($seo = $page['props']['seo'] ?? [])
         @php($siteName = \App\Models\SiteSetting::get('short_name'))
@@ -58,6 +59,7 @@
         @endif
 
         <link rel="icon" type="image/png" href="/favicon.png">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
         {{-- Site-wide schema.org: Organization + WebSite, always present in HTML --}}
         <script type="application/ld+json">{!! \App\Support\Seo::globalSchemaJson() !!}</script>

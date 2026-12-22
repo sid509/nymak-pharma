@@ -68,9 +68,9 @@ export function Breadcrumbs({ items, className = 'mb-6', dark = false, center = 
                     <li key={i} className="flex items-center gap-1.5">
                         {i > 0 && <FontAwesomeIcon style={{ fontSize: 13 }} icon={faChevronRight} aria-hidden className={dark ? 'text-white/25' : 'text-ink-300'} />}
                         {href ? (
-                            <Link href={href} className={`underline-offset-4 transition-colors hover:underline ${dark ? 'hover:text-brand-300' : 'hover:text-brand-700'}`}>{t(name)}</Link>
+                            <Link href={href} className={`py-2 underline-offset-4 transition-colors hover:underline ${dark ? 'hover:text-brand-300' : 'hover:text-brand-700'}`}>{t(name)}</Link>
                         ) : (
-                            <span aria-current="page" className={`font-semibold ${dark ? 'text-white' : 'text-ink-800'}`}>{t(name)}</span>
+                            <span aria-current="page" className={`py-2 font-semibold ${dark ? 'text-white' : 'text-ink-800'}`}>{t(name)}</span>
                         )}
                     </li>
                 ))}

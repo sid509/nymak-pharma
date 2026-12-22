@@ -59,6 +59,32 @@ html {
     /* Sticky topbar + nav sit over the page top - keep scrollIntoView
        targets (focus rings, deep links, keyboard scroll) clear of it. */
     scroll-padding-top: 8.5rem;
+    /* Kill the translucent tap flash on iOS/Android - press feedback is
+       designed into :active states instead. */
+    -webkit-tap-highlight-color: transparent;
+    /* No font inflation when a phone rotates to landscape. */
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Taps fire click without the double-tap-zoom wait; controls don't
+   select their label on long-press. Links inside reading copy keep
+   native behavior (they are content, not controls). */
+button, [role="button"], select, summary {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+nav a, .t-button, .card-hover {
+    touch-action: manipulation;
+}
+
+/* iOS Safari zooms the page into any input under 16px and never zooms
+   back out. Floor form text at 16px on touch devices only - desktop
+   keeps the designed density. */
+@media (pointer: coarse) {
+    input, textarea, select {
+        font-size: 16px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -163,10 +189,17 @@ body {
                 background-color .2s ease,
                 color .2s ease;
 }
-.card-hover:hover, .card-hover:focus-visible {
+.card-hover:focus-visible {
     transform: translateY(-3px);
     border-color: var(--color-brand-200);
     box-shadow: var(--shadow-card-hover);
+}
+@media (hover: hover) and (pointer: fine) {
+    .card-hover:hover {
+        transform: translateY(-3px);
+        border-color: var(--color-brand-200);
+        box-shadow: var(--shadow-card-hover);
+    }
 }
 
 /* Section label rendered as oversized hollow-outline backdrop text
@@ -330,7 +363,9 @@ body {
     28% { transform: translateY(2.5px); }
 }
 /* On hover the file icon does a quick download dip — reinforces the action. */
-.fab-brochure:hover .fab-file { animation: fab-dip .5s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+    .fab-brochure:hover .fab-file { animation: fab-dip .5s var(--ease-out); }
+}
 @keyframes fab-dip {
     0%   { transform: translateY(0); }
     45%  { transform: translateY(4px); }
@@ -356,14 +391,26 @@ body {
     transform: translateX(-110%);
     transition: transform .6s cubic-bezier(.16, 1, .3, 1);
 }
-.btn-cta:hover::after, .btn-cta:focus-visible::after { transform: translateX(110%); }
-.btn-cta:hover, .btn-cta:focus-visible {
+.btn-cta:focus-visible::after { transform: translateX(110%); }
+@media (hover: hover) and (pointer: fine) {
+    .btn-cta:hover::after { transform: translateX(110%); }
+}
+.btn-cta:focus-visible {
     transform: translateY(-1px);
     box-shadow: 0 10px 24px -10px rgb(4 64 44 / .55);
 }
+@media (hover: hover) and (pointer: fine) {
+    .btn-cta:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px -10px rgb(4 64 44 / .55);
+    }
+}
 .btn-cta:active { transform: translateY(0); box-shadow: none; }
 .btn-cta .btn-arrow { transition: transform .18s cubic-bezier(.16, 1, .3, 1); }
-.btn-cta:hover .btn-arrow, .btn-cta:focus-visible .btn-arrow { transform: translateX(3px); }
+.btn-cta:focus-visible .btn-arrow { transform: translateX(3px); }
+@media (hover: hover) and (pointer: fine) {
+    .btn-cta:hover .btn-arrow { transform: translateX(3px); }
+}
 
 
 /* Explorer chips */
@@ -372,13 +419,15 @@ body {
                 background-color .15s ease, color .15s ease,
                 border-color .15s ease, box-shadow .15s ease;
 }
-.market-chip:hover { transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) {
+    .market-chip:hover { transform: translateY(-2px); }
+}
 .market-chip[data-active="true"] { transform: translateY(-2px); }
 
 @media (prefers-reduced-motion: reduce) {
     .reveal, .reveal-clip, .reveal-media { opacity: 1; transform: none; clip-path: none; transition: none; }
     .btn-cta, .btn-cta::after, .btn-cta .btn-arrow, .market-chip { transition: none; }
-    .btn-cta:hover { transform: none; }
+    .btn-cta:hover, .btn-cta:focus-visible { transform: none; }
     .page-enter, .nav-drop, .nav-mobile { animation: none; }
     .fab-brochure::before, .fab-brochure svg { animation: none; }
     .reveal-media img { transform: none; transition: none; }
@@ -422,7 +471,10 @@ body {
 
 /* Card imagery breathes on hover — bounded transform only. */
 .card-media img { transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
-.card-media:hover img, a.card-media:focus-visible img { transform: scale(1.04); }
+a.card-media:focus-visible img { transform: scale(1.04); }
+@media (hover: hover) and (pointer: fine) {
+    .card-media:hover img { transform: scale(1.04); }
+}
 
 /* Explorer panel swap — fade+rise on market change. */
 .explorer-panel { animation: panel-in .32s cubic-bezier(.16, 1, .3, 1); }
@@ -486,7 +538,9 @@ body {
     cursor: pointer;
     transition: fill .2s ease;
 }
-.pin-land-active path:hover { fill: rgb(120 95 52 / .28); }
+@media (hover: hover) and (pointer: fine) {
+    .pin-land-active path:hover { fill: rgb(120 95 52 / .28); }
+}
 .pin-land-active path[data-selected="true"] { fill: rgb(140 108 55 / .24); }
 
 /* Matte metal push pins - head, needle, cast shadow. Only the invisible
@@ -500,8 +554,10 @@ body {
 .ppin-shadow { fill: rgb(50 38 16 / .28); }
 .ppin-head, .ppin-needle, .ppin-shadow, .ppin-glow { pointer-events: none; }
 .ppin-hit { fill: transparent; cursor: default; outline: none; }
-.ppin:hover .ppin-head,
 .ppin-hit:focus-visible + .ppin-head { stroke: rgb(0 0 0 / .5); }
+@media (hover: hover) and (pointer: fine) {
+    .ppin:hover .ppin-head { stroke: rgb(0 0 0 / .5); }
+}
 .ppin-hit:focus-visible + .ppin-head {
     stroke: var(--color-ink-900);
     stroke-width: 1.6;
@@ -523,7 +579,9 @@ body {
 
 /* Market list under the map — mirrors the selection state. */
 .map-list-btn { transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .15s cubic-bezier(.16, 1, .3, 1); }
-.map-list-btn:hover { transform: translateY(-1px); }
+@media (hover: hover) and (pointer: fine) {
+    .map-list-btn:hover { transform: translateY(-1px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
     .pin-land-active path, .ppin-head, .map-list-btn { transition: none; }
@@ -579,8 +637,8 @@ body {
     z-index: 5;
     display: grid;
     place-items: center;
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border-radius: 999px;
     border: 1px solid rgb(160 140 100 / .4);
     background: #f4efe6;
@@ -588,7 +646,9 @@ body {
     box-shadow: 0 2px 8px rgb(60 45 20 / .18);
     transition: transform .15s ease, opacity .15s ease;
 }
-.journey-nav:hover { transform: scale(1.06); }
+@media (hover: hover) and (pointer: fine) {
+    .journey-nav:hover { transform: scale(1.06); }
+}
 .journey-nav:disabled { opacity: 0; pointer-events: none; }
 .journey-nav--prev { left: .35rem; }
 .journey-nav--next { right: .35rem; }

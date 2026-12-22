@@ -56,12 +56,12 @@ export default function Contact({ seo, offices, products, selectedProduct, formS
                                     </span>
                                 </p>
                                 <p>
-                                    <a href={`tel:${site.phone_href}`} className="flex gap-2.5 font-semibold transition-colors hover:text-white">
+                                    <a href={`tel:${site.phone_href}`} className="flex gap-2.5 py-2 font-semibold transition-colors hover:text-white">
                                         <FontAwesomeIcon style={{ fontSize: 16 }} icon={faPhone} className="mt-0.5 shrink-0 text-brand-400" aria-hidden />{site.phone}
                                     </a>
                                 </p>
                                 <p>
-                                    <a href={`mailto:${site.email}`} className="flex gap-2.5 font-semibold transition-colors hover:text-white">
+                                    <a href={`mailto:${site.email}`} className="flex gap-2.5 py-2 font-semibold transition-colors hover:text-white">
                                         <FontAwesomeIcon style={{ fontSize: 16 }} icon={faEnvelope} className="mt-0.5 shrink-0 text-brand-400" aria-hidden />{site.email}
                                     </a>
                                 </p>
@@ -73,12 +73,12 @@ export default function Contact({ seo, offices, products, selectedProduct, formS
                             <div className="mt-5 flex flex-col gap-2.5 border-t border-ink-800 pt-5">
                                 <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer"
                                    onClick={() => window.nymakTrack && window.nymakTrack('contact_click', { method: 'whatsapp' })}
-                                   className="inline-flex items-center gap-2 text-sm font-semibold text-brand-300 transition-colors hover:text-white">
+                                   className="inline-flex items-center gap-2 py-1.5 text-sm font-semibold text-brand-300 transition-colors hover:text-white">
                                     <WhatsAppIcon size={16} /> {t('Chat on WhatsApp')}
                                 </a>
                                 <a href={`/${site.brochure}`} target="_blank" rel="noopener noreferrer"
                                    onClick={() => window.nymakTrack && window.nymakTrack('brochure_download')}
-                                   className="inline-flex items-center gap-2 text-sm font-semibold text-brand-300 transition-colors hover:text-white">
+                                   className="inline-flex items-center gap-2 py-1.5 text-sm font-semibold text-brand-300 transition-colors hover:text-white">
                                     <FontAwesomeIcon style={{ fontSize: 16 }} icon={faDownload} aria-hidden /> {t('Download product brochure (PDF)')}
                                 </a>
                             </div>
@@ -110,7 +110,7 @@ export default function Contact({ seo, offices, products, selectedProduct, formS
                                     {(o.phone || o.phone_alt) && (
                                         <p className="mt-2 text-sm font-semibold text-ink-800">{[o.phone, o.phone_alt].filter(Boolean).join(' · ')}</p>
                                     )}
-                                    {o.email && <a href={`mailto:${o.email}`} className="mt-1 block text-sm font-semibold text-brand-700 hover:underline">{o.email}</a>}
+                                    {o.email && <a href={`mailto:${o.email}`} className="mt-1 block py-1.5 text-sm font-semibold text-brand-700 hover:underline">{o.email}</a>}
                                 </address>
                             );
                         })}

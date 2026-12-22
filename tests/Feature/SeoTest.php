@@ -45,6 +45,25 @@ class SeoTest extends TestCase
     }
 
     #[Test]
+    public function homepage_html_has_mobile_and_touch_icon_essentials(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        // Mobile audit findings: viewport must paint edge-to-edge under the
+        // notch, the browser chrome takes the header color, and iOS gets a
+        // real home-screen icon instead of a page screenshot.
+        $this->assertStringContainsString('viewport-fit=cover', $html);
+        $this->assertStringContainsString('name="theme-color"', $html);
+        $this->assertMatchesRegularExpression('/<link rel="apple-touch-icon" href="\/apple-touch-icon\.png"/', $html);
+
+        // The shipped icon files must exist and be non-empty - favicon.ico
+        // was a zero-byte placeholder, which browsers and audit tools request
+        // directly regardless of the declared png icon.
+        $this->assertGreaterThan(0, filesize(public_path('apple-touch-icon.png')));
+        $this->assertGreaterThan(0, filesize(public_path('favicon.ico')));
+    }
+
+    #[Test]
     public function category_pages_have_unique_titles_and_descriptions(): void
     {
         $titles = [];

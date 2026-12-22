@@ -33,7 +33,7 @@ export default function Footer() {
                             {Object.entries(site.socials || {}).map(([key, href]) => (
                                 <a key={key} href={href} target="_blank" rel="noopener noreferrer"
                                    aria-label={`Nymak Pharma on ${key}`}
-                                   className="rounded-lg bg-ink-800 p-2 text-ink-200 transition-colors hover:bg-brand-700 hover:text-white">
+                                   className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-ink-800 text-ink-200 transition-colors hover:bg-brand-700 hover:text-white">
                                     <SocialIcon name={key} size={16} />
                                 </a>
                             ))}
@@ -43,7 +43,7 @@ export default function Footer() {
                     {/* Quick links */}
                     <nav aria-label="Footer">
                         <p className="t-eyebrow text-gold-400">{t('Company')}</p>
-                        <ul className="mt-4 space-y-2 text-sm">
+                        <ul className="mt-4 text-sm">
                             {[
                                 ['About Us', '/about'],
                                 ['Manufacturing', '/manufacturing'],
@@ -54,7 +54,7 @@ export default function Footer() {
                                 ['FAQs', '/faqs'],
                                 ['Contact Us', '/contact'],
                             ].map(([name, href]) => (
-                                <li key={href}><Link href={href} className="transition-colors hover:text-white">{t(name)}</Link></li>
+                                <li key={href}><Link href={href} className="block py-2 transition-colors hover:text-white">{t(name)}</Link></li>
                             ))}
                         </ul>
                     </nav>
@@ -62,10 +62,10 @@ export default function Footer() {
                     {/* Products */}
                     <nav aria-label="Product categories">
                         <p className="t-eyebrow text-gold-400">{t('Products')}</p>
-                        <ul className="mt-4 space-y-2 text-sm">
-                            <li><Link href="/products" className="transition-colors hover:text-white">{t('All Products')}</Link></li>
+                        <ul className="mt-4 text-sm">
+                            <li><Link href="/products" className="block py-2 transition-colors hover:text-white">{t('All Products')}</Link></li>
                             {(nav?.categories || []).map((c) => (
-                                <li key={c.href}><Link href={c.href} className="transition-colors hover:text-white">{c.name}</Link></li>
+                                <li key={c.href}><Link href={c.href} className="block py-2 transition-colors hover:text-white">{c.name}</Link></li>
                             ))}
                         </ul>
                     </nav>
@@ -100,13 +100,13 @@ export default function Footer() {
                             )}
                             <p>
                                 <a href={`tel:${site.phone_href}`} onClick={() => track('phone')}
-                                   className="flex gap-2 transition-colors hover:text-white">
+                                   className="flex gap-2 py-1.5 transition-colors hover:text-white">
                                     <FontAwesomeIcon style={{ fontSize: 16 }} icon={faPhone} className="mt-0.5 shrink-0 text-gold-400" aria-hidden /> {site.phone}
                                 </a>
                             </p>
                             <p>
                                 <a href={`mailto:${site.email}`} onClick={() => track('email')}
-                                   className="flex gap-2 transition-colors hover:text-white">
+                                   className="flex gap-2 py-1.5 transition-colors hover:text-white">
                                     <FontAwesomeIcon style={{ fontSize: 16 }} icon={faEnvelope} className="mt-0.5 shrink-0 text-gold-400" aria-hidden /> {site.email}
                                 </a>
                             </p>
@@ -116,12 +116,12 @@ export default function Footer() {
 
                 <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-ink-800 pt-6 text-xs text-ink-400 sm:flex-row">
                     <p>{t('© {year} {name}. All rights reserved.', { year, name: site.legal_name })}</p>
-                    <p className="flex gap-4">
-                        <Link href="/privacy-policy" className="transition-colors hover:text-white">{t('Privacy Policy')}</Link>
-                        <Link href="/terms" className="transition-colors hover:text-white">{t('Terms of Use')}</Link>
+                    <p className="flex flex-wrap gap-x-4">
+                        <Link href="/privacy-policy" className="py-2 transition-colors hover:text-white">{t('Privacy Policy')}</Link>
+                        <Link href="/terms" className="py-2 transition-colors hover:text-white">{t('Terms of Use')}</Link>
                         <a href={`/${site.brochure}`} target="_blank" rel="noopener noreferrer"
-                           onClick={() => track('brochure_download')} className="transition-colors hover:text-white">{t('Brochure')}</a>
-                        <a href="/sitemap.xml" className="transition-colors hover:text-white">{t('Sitemap')}</a>
+                           onClick={() => track('brochure_download')} className="py-2 transition-colors hover:text-white">{t('Brochure')}</a>
+                        <a href="/sitemap.xml" className="py-2 transition-colors hover:text-white">{t('Sitemap')}</a>
                     </p>
                 </div>
             </div>

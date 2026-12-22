@@ -72,19 +72,19 @@ export default function Header() {
             {/* Utility bar - folds away once the page scrolls */}
             <div className="topbar bg-ink-950 text-white/70">
                 <div>
-                    <div className="mx-auto flex w-full max-w-[90rem] items-center justify-between gap-4 px-4 py-1.5 text-xs sm:px-6 lg:px-10">
-                        <p className="hidden font-medium tracking-wide md:block">
+                    <div className="mx-auto flex w-full max-w-[90rem] items-center justify-between gap-4 px-4 text-xs sm:px-6 lg:px-10">
+                        <p className="hidden py-1.5 font-medium tracking-wide md:block">
                             <span className="text-brand-300">{t('WHO-GMP Certified')}</span>
                             <span className="mx-2 text-white/25">·</span>{t('Star Export House')}
                             <span className="mx-2 text-white/25">·</span>{t('Exporting to 24+ Countries')}
                         </p>
                         <div className="flex items-center gap-4">
                             <a href={`tel:${site.phone_href}`} onClick={() => track('phone')}
-                               className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+                               className="inline-flex items-center gap-1.5 py-3 transition-colors hover:text-white md:py-1.5">
                                 <FontAwesomeIcon style={{ fontSize: 12 }} icon={faPhone} aria-hidden /> <span className="hidden sm:inline">{site.phone}</span><span className="sm:hidden">{t('Call')}</span>
                             </a>
                             <a href={`mailto:${site.email}`} onClick={() => track('email')}
-                               className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+                               className="inline-flex items-center gap-1.5 py-3 transition-colors hover:text-white md:py-1.5">
                                 <FontAwesomeIcon style={{ fontSize: 12 }} icon={faEnvelope} aria-hidden /> {site.email}
                             </a>
                         </div>
@@ -197,7 +197,7 @@ export default function Header() {
                         </Link>
                     </nav>
 
-                    <button type="button" className="rounded-lg p-2 text-ink-800 hover:bg-ink-50 xl:hidden"
+                    <button type="button" className="rounded-lg p-3 text-ink-800 hover:bg-ink-50 xl:hidden"
                             aria-expanded={mobileOpen} aria-controls="mobile-nav"
                             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
                             onClick={() => setMobileOpen((v) => !v)}>

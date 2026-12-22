@@ -75,7 +75,7 @@ export default function SiteLayout({ children }) {
                    className="fab-brochure group fixed bottom-[77px] left-5 z-40 flex h-12 items-center rounded-xl bg-brand-600 text-white shadow-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-card-hover">
                     <span className="relative grid h-12 w-12 shrink-0 place-items-center">
                         <FontAwesomeIcon style={{ fontSize: 20 }} icon={faFileArrowDown} aria-hidden className="fab-file" />
-                        <span className="absolute -right-1 -top-1 rounded-full bg-red-600 px-1 py-px text-[7px] font-extrabold uppercase leading-none tracking-wide text-white ring-2 ring-white/90 transition-transform duration-200 group-hover:scale-110" aria-hidden>PDF</span>
+                        <span className="absolute -right-1 -top-1 rounded-full bg-red-600 px-1 py-px text-[9px] font-extrabold uppercase leading-none tracking-wide text-white ring-2 ring-white/90 transition-transform duration-200 group-hover:scale-110" aria-hidden>PDF</span>
                     </span>
                     <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold opacity-0 transition-[max-width,opacity,padding] duration-300 ease-out group-hover:max-w-32 group-hover:pr-4 group-hover:opacity-100">
                         {t('Brochure')} <span className="text-white/70">· PDF</span>
