@@ -1,5 +1,11 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight, faBars, faBorderAll, faChevronDown, faEnvelope, faPhone, faXmark } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from './FontAwesomeIcon';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight';
+import { faBars } from '@fortawesome/free-solid-svg-icons/faBars';
+import { faBorderAll } from '@fortawesome/free-solid-svg-icons/faBorderAll';
+import { faChevronDown } from '@fortawesome/free-solid-svg-icons/faChevronDown';
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons/faEnvelope';
+import { faPhone } from '@fortawesome/free-solid-svg-icons/faPhone';
+import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import { usePage } from '@inertiajs/react';
 import Link from '../i18n/LocaleLink';
 import LanguageSwitcher from '../i18n/LanguageSwitcher';
@@ -95,7 +101,7 @@ export default function Header() {
             {/* Main nav */}
             <div className="border-b border-ink-100 bg-white/95 backdrop-blur">
                 <div className="mx-auto flex max-w-[90rem] items-center justify-between px-4 py-2 sm:px-6 lg:px-10">
-                    <Link href="/" aria-label="Nymak Pharma home"><Logo /></Link>
+                    <Link href="/"><Logo />{' '}<span className="sr-only">{t('Home')}</span></Link>
 
                     <nav aria-label="Primary" className="hidden items-center gap-0.5 xl:flex">
                         {links.map((link) =>
@@ -105,7 +111,7 @@ export default function Header() {
                                         isActive(link.href) ? 'bg-brand-50 text-ink-900' : 'text-ink-600 hover:bg-ink-50 hover:text-ink-950'
                                     }`}>
                                         {/* "Products" navigates; the chevron toggles the menu */}
-                                        <Link href={link.href}
+                                        <Link href={link.href} prefetch="hover"
                                               className="t-nav rounded-l-lg py-2 pl-3.5 pr-1">
                                             {t(link.name)}
                                         </Link>
@@ -126,7 +132,7 @@ export default function Header() {
                                     }`}>
                                         <div className="flex items-center justify-between gap-4 px-5 pb-3 pt-1">
                                             <p className="t-eyebrow text-gold-700">{t('Product portfolio')}</p>
-                                            <span className="t-caption tabular-nums text-ink-400">{(nav?.categories || []).length} {t('segments')}</span>
+                                            <span className="t-caption tabular-nums text-ink-500">{(nav?.categories || []).length} {t('segments')}</span>
                                         </div>
                                         <div className="grid grid-cols-2 gap-1.5 px-3">
                                             {(nav?.categories || []).map((c) => (
@@ -137,7 +143,7 @@ export default function Header() {
                                                     </span>
                                                     <span className="min-w-0 flex-1">
                                                         <span className="block t-nav leading-snug text-ink-800 transition-colors group-hover/item:text-brand-800">{c.name}</span>
-                                                        {c.count > 0 && <span className="t-caption tabular-nums text-ink-400">{t('{n} products', { n: c.count })}</span>}
+                                                        {c.count > 0 && <span className="t-caption tabular-nums text-ink-500">{t('{n} products', { n: c.count })}</span>}
                                                     </span>
                                                     <FontAwesomeIcon style={{ fontSize: 11 }} icon={faArrowRight} aria-hidden
                                                         className="shrink-0 -translate-x-1 text-brand-500 opacity-0 transition-[opacity,transform] duration-200 group-hover/item:translate-x-0 group-hover/item:opacity-100" />
@@ -155,7 +161,7 @@ export default function Header() {
                                     </div>
                                 </div>
                             ) : (
-                                <Link key={link.name} href={link.href}
+                                <Link key={link.name} href={link.href} prefetch="hover"
                                       className={`t-nav ${pill(isActive(link.href))}`}>
                                     {t(link.name)}
                                 </Link>
@@ -179,7 +185,7 @@ export default function Header() {
                                 openMenu === 'company' ? 'block' : 'hidden group-hover:block group-focus-within:block'
                             }`}>
                                 {companyLinks.map((c) => (
-                                    <Link key={c.href} href={c.href}
+                                    <Link key={c.href} href={c.href} prefetch="hover"
                                           className={`block rounded-xl px-3.5 py-2.5 t-nav transition-colors ${
                                               isActive(c.href) ? 'bg-brand-50 text-ink-900' : 'text-ink-700 hover:bg-ink-50 hover:text-ink-950'
                                           }`}>
@@ -191,7 +197,7 @@ export default function Header() {
 
                         <LanguageSwitcher dark={false} className="ml-3" />
 
-                        <Link href="/contact"
+                        <Link href="/contact" prefetch="hover"
                               className="t-button btn-cta ml-3 rounded-xl bg-gradient-to-b from-brand-500 via-brand-600 to-brand-700 px-5 py-2.5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_10px_22px_-8px_rgba(28,138,42,.5)] transition-colors hover:from-brand-400 hover:via-brand-500 hover:to-brand-600">
                             {t('Contact Us')}
                         </Link>
@@ -222,7 +228,7 @@ export default function Header() {
                                                       className="t-nav flex items-center gap-2.5 rounded-lg px-3 py-2 text-ink-600 hover:bg-ink-50">
                                                     <CategoryIcon name={c.icon} size={15} className="shrink-0 text-brand-600" />
                                                     <span className="min-w-0 flex-1 truncate">{c.name}</span>
-                                                    {c.count > 0 && <span className="t-caption tabular-nums text-ink-400">{c.count}</span>}
+                                                    {c.count > 0 && <span className="t-caption tabular-nums text-ink-500">{c.count}</span>}
                                                 </Link>
                                             ))}
                                         </div>
@@ -236,7 +242,7 @@ export default function Header() {
                             )}
 
                             <div className="pt-2">
-                                <p className="t-eyebrow px-3 pb-1 text-ink-400">{t('Company')}</p>
+                                <p className="t-eyebrow px-3 pb-1 text-ink-500">{t('Company')}</p>
                                 <div className="ml-3 border-l-2 border-ink-100 pl-2">
                                     {companyLinks.map((c) => (
                                         <Link key={c.href} href={c.href}

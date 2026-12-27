@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers;
+use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\SetLocale;
 use App\Models\Market;
 use App\Models\Post;
@@ -8,8 +9,11 @@ use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\SiteSetting;
 use App\Models\TeamMember;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Http\Request;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 // Public site - localised: English unprefixed (canonical), /fr/…, /es/…
 // The same routes register twice. The {locale?} group registers FIRST so
@@ -84,19 +88,24 @@ Route::group([
 ], $public);
 Route::middleware(SetLocale::class)->group($public);
 
-Route::get('/sitemap.xml', Controllers\SitemapController::class)->name('sitemap');
+$crawlerStateless = [StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class, HandleInertiaRequests::class];
+$crawlerCache = 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400';
+
+Route::get('/sitemap.xml', Controllers\SitemapController::class)->name('sitemap')
+    ->withoutMiddleware($crawlerStateless);
 
 // llms.txt - generated from site settings + catalogue so admin edits reach AI crawlers.
-Route::get('/llms.txt', function () {
+Route::get('/llms.txt', function () use ($crawlerCache) {
     return response(view('llms', [
         'c' => SiteSetting::merged(),
         'categories' => ProductCategory::orderBy('sort_order')->get(['name', 'slug', 'intro']),
         'markets' => Market::orderBy('sort_order')->pluck('name'),
-    ]))->header('Content-Type', 'text/plain; charset=utf-8');
-});
+    ]))->header('Content-Type', 'text/plain; charset=utf-8')
+        ->header('Cache-Control', $crawlerCache);
+})->withoutMiddleware($crawlerStateless);
 
 // llms-full.txt - every indexable URL for AI consumers that want the deep index.
-Route::get('/llms-full.txt', function () {
+Route::get('/llms-full.txt', function () use ($crawlerCache) {
     return response(view('llms-full', [
         'c' => SiteSetting::merged(),
         'categories' => ProductCategory::orderBy('sort_order')->get(['name', 'slug']),
@@ -104,8 +113,9 @@ Route::get('/llms-full.txt', function () {
             ->with('category:id,slug')->orderBy('name')->get(['name', 'slug', 'product_category_id']),
         'members' => TeamMember::whereNotNull('bio')->orderBy('sort_order')->get(['name', 'role', 'slug']),
         'posts' => Post::published()->orderBy('title')->get(['title', 'slug']),
-    ]))->header('Content-Type', 'text/plain; charset=utf-8');
-});
+    ]))->header('Content-Type', 'text/plain; charset=utf-8')
+        ->header('Cache-Control', $crawlerCache);
+})->withoutMiddleware($crawlerStateless);
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {

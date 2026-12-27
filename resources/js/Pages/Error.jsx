@@ -1,5 +1,5 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../Components/FontAwesomeIcon';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons/faArrowLeft';
 
 import { ButtonLink, Container } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
@@ -62,7 +62,7 @@ export default function Error({ status, seo }) {
         <SiteLayout seo={seo || { title, robots: 'noindex' }}>
             <section className="flex min-h-[60vh] items-center">
                 <Container className="py-20 text-center">
-                    <p className="text-xs font-bold uppercase tracking-widest text-ink-400">{t('Error')} {status}</p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-ink-500">{t('Error')} {status}</p>
                     <p className="mt-3 text-7xl font-extrabold tracking-tight text-gradient sm:text-8xl">{status}</p>
                     <h1 className="mt-4 t-page text-ink-900">{t(title)}</h1>
                     <p className="mx-auto mt-3 max-w-md text-ink-600">{t(text)}</p>
@@ -76,7 +76,7 @@ export default function Error({ status, seo }) {
                         <ButtonLink href="/contact" variant={actions || catalogue ? 'ghost' : 'outline'}>{t('Contact us')}</ButtonLink>
                     </div>
                     <button type="button" onClick={() => window.history.back()}
-                            className="mx-auto mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-ink-400 transition-colors hover:text-ink-700">
+                            className="mx-auto mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-ink-500 transition-colors hover:text-ink-700">
                         <FontAwesomeIcon style={{ fontSize: 13 }} icon={faArrowLeft} aria-hidden /> {t('Go back to the previous page')}
                     </button>
                 </Container>

@@ -1,5 +1,6 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFloppyDisk, faSpinner } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../Components/FontAwesomeIcon';
+import { faFloppyDisk } from '@fortawesome/free-solid-svg-icons/faFloppyDisk';
+import { faSpinner } from '@fortawesome/free-solid-svg-icons/faSpinner';
 import { useForm, usePage } from '@inertiajs/react';
 
 import Field from '../../Components/Admin/Field';

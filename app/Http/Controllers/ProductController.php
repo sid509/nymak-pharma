@@ -26,9 +26,10 @@ class ProductController extends Controller
                 ['Products', SetLocale::absolute('/products')],
             ])->toArray(),
             'content' => $content,
-            'categories' => ProductCategory::orderBy('sort_order')
+            'categories' => ProductCategory::select(['id', 'name', 'slug', 'icon', 'intro', 'image', 'i18n'])
                 ->withCount('products')
-                ->get(['id', 'name', 'slug', 'icon', 'intro', 'image', 'i18n']),
+                ->orderBy('sort_order')
+                ->get(),
             'branded' => $content['show_brands'] ? Product::where('has_detail_page', true)
                 ->whereNotNull('image')
                 ->with('category:id,name,slug,i18n')

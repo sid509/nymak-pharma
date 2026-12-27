@@ -7,8 +7,9 @@
  * seeded admin user. Drives Chromium exactly like an operator would:
  * 1. Admin logs in, creates a brand-new market (fresh data per run), types
  *    rich content in the editor, picks a pin colour, saves.
- * 2. Visitor opens /global-presence, clicks the pin on the pinboard and sees
- *    that content; keyboard + list + deep-link paths are checked too.
+ * 2. Visitor opens /global-presence and sees the client-approved static
+ *    pinboard: every market pinned, hover naming, legend and region list.
+ *    (The interactive detail panel was deliberately removed in client review.)
  * 3. Admin deletes the market again so the live catalogue is left untouched.
  */
 import { browserPageOptions, launchBrowser } from './support.mjs';
@@ -94,94 +95,43 @@ await step('saved content round-trips into the editor as HTML', async () => {
     expect(/<ul>[\s\S]*<li>[\s\S]*Nairobi distributor/.test(html), 'bullet list survived round-trip');
 });
 
-// ── Visitor: find it on the map ─────────────────────────────────────
-await step('visitor sees the pinboard with a pin per market and an empty-state panel', async () => {
+// ── Visitor: the client-approved static pinboard ────────────────────
+const target = () => page.locator('.map-pins .ppin', { hasText: NAME }).first();
+
+await step('visitor sees the pinboard with a pin per market, legend, and region list', async () => {
     await page.context().clearCookies();
     await page.goto(`${BASE}/global-presence`);
     await page.locator('.world-map svg').waitFor();
-    const pins = page.locator('.map-pins [role="button"]');
-    // Flat board - every seeded market is pinned (no hemisphere hiding), plus
-    // the UAT market the run creates.
-    expect((await pins.count()) >= 10, `expected ≥10 pins, got ${await pins.count()}`);
-    expect(await page.getByRole('link', { name: /Head Office & Works - see our offices/ }).count() === 1, 'Mundra head-office pin shown');
+
+    const pins = page.locator('.map-pins .ppin');
+    expect((await pins.count()) >= 10, `expected ≥10 market pins, got ${await pins.count()}`);
+    await target().waitFor();
+    expect((await target().getAttribute('class')).includes('ppin-ethical'), 'new market carries the admin-picked colour');
+
+    const officeTitles = await page.locator('.world-map svg > g:not(.map-pins) title').evaluateAll((els) => els.map((el) => el.textContent));
+    expect(officeTitles.includes('Nymak Pharma - Head Office & Works'), 'Mundra head-office pin missing');
     for (const label of ['Our Presence', 'Ethical Markets', 'Partner Markets']) {
         expect(await page.getByText(label, { exact: true }).first().isVisible(), `legend shows ${label}`);
     }
-    expect(await page.getByText('Pick a pin, explore a market').isVisible(), 'placeholder panel shown');
+    await page.locator('div', { hasText: 'East Africa' }).last().waitFor();
+    expect((await page.getByText(NAME, { exact: true }).count()) >= 1, 'region list includes the new market');
 });
 
-const target = () => page.getByRole('button', { name: new RegExp(`^${NAME}, view`) });
-
-await step('hovering a pin shows a summary card', async () => {
-    await target().hover();
+await step('hovering a pin names the market', async () => {
+    await target().locator('.ppin-hit').hover();
     const tip = page.getByRole('tooltip');
     await tip.waitFor();
-    expect((await tip.textContent()).includes(`Tanzania summary ${marker}`), 'tooltip shows admin summary');
+    expect((await tip.textContent()).includes(NAME), `tooltip shows ${await tip.textContent()} instead of the market name`);
 });
 
-await step('clicking the pin highlights it and shows the admin-authored content', async () => {
-    await target().click();
-    expect(await target().getAttribute('aria-pressed') === 'true', 'pin is pressed');
-    // the marker classes live on the pin group wrapping the hit-disc button
-    const pinGroup = () => page.locator('.map-pins .ppin:has([role="button"][aria-pressed="true"])');
-    expect(await pinGroup().getAttribute('data-selected') === 'true', 'pin is highlighted');
-    expect((await pinGroup().getAttribute('class')).includes('ppin-ethical'), 'pin carries the admin-picked colour');
-    const panel = page.locator('.explorer-panel');
-    await panel.getByRole('heading', { name: NAME, level: 3 }).waitFor();
-    expect(await panel.getByRole('heading', { name: `What we do here ${marker}` }).isVisible(), 'rich h3 rendered');
-    expect(await panel.locator('strong', { hasText: 'IV fluids' }).isVisible(), 'bold rendered');
-    expect(await panel.locator('li', { hasText: 'PPB registrations' }).isVisible(), 'list rendered');
-    expect(page.url().endsWith(`#${SLUG}`), `URL hash updated, got ${page.url()}`);
-});
-
-await step('key markets show their supplied products and local office', async () => {
-    await page.getByRole('button', { name: /^Sierra Leone, view/ }).click();
-    const panel = page.locator('.explorer-panel');
-    await panel.getByRole('heading', { name: 'Sierra Leone', level: 3 }).waitFor();
-    expect(await panel.getByText('Key market').isVisible(), 'key market badge');
-    expect((await panel.locator('a[href^="/product/"]').count()) > 0, 'product chips link to product pages');
-    expect(await panel.locator('address').isVisible(), 'local office block');
-});
-
-await step('the region list mirrors and drives the same selection', async () => {
-    const nigeria = page.locator('.map-list-btn', { hasText: 'Nigeria' });
-    await nigeria.click();
-    expect(await nigeria.getAttribute('aria-pressed') === 'true', 'list button pressed');
-    expect(await page.getByRole('button', { name: /^Nigeria, view/ }).getAttribute('aria-pressed') === 'true', 'map pin pressed');
-    await page.locator('.explorer-panel').getByRole('heading', { name: 'Nigeria', level: 3 }).waitFor();
-});
-
-await step('a Pacific island market is selectable from the list', async () => {
-    // The founding region ships as individual country pins now - a real user
-    // can reach Papua New Guinea from the list as well as the board.
-    await page.locator('.map-list-btn', { hasText: 'Papua New Guinea' }).click();
-    const pin = page.getByRole('button', { name: /^Papua New Guinea, view/ });
-    await pin.waitFor();
-    await page.locator('.explorer-panel').getByRole('heading', { name: 'Papua New Guinea', level: 3 }).waitFor();
-});
-
-await step('keyboard: Tab to a pin, Enter selects, close button clears', async () => {
-    await page.getByRole('button', { name: 'Clear selection' }).click();
-    await page.getByText('Pick a pin, explore a market').waitFor();
-    await page.getByRole('button', { name: /^Nigeria, view/ }).focus();
-    await page.keyboard.press('Enter');
-    await page.locator('.explorer-panel').getByRole('heading', { name: 'Nigeria', level: 3 }).waitFor();
-});
-
-await step('deep link opens the market directly', async () => {
-    await page.goto(`${BASE}/global-presence#liberia`);
-    await page.locator('.explorer-panel').getByRole('heading', { name: 'Liberia', level: 3 }).waitFor();
-});
-
-await step('mobile: selecting scrolls the panel into view', async () => {
+await step('mobile: pinboard and non-interactive region list render', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${BASE}/global-presence`);
     await page.locator('.world-map svg').waitFor();
-    await page.getByRole('button', { name: /^Nigeria, view/ }).click({ force: true });
-    await page.locator('.explorer-panel').getByRole('heading', { name: 'Nigeria', level: 3 }).waitFor();
-    await page.waitForTimeout(700);
-    const box = await page.locator('.explorer-panel').boundingBox();
-    expect(box && box.y >= 0 && box.y < 400, `panel should be scrolled into view, top=${box?.y}`);
+    expect((await page.locator('.map-pins .ppin').count()) >= 10, 'market pins render on mobile');
+    const png = page.locator('main li div', { hasText: 'Papua New Guinea' }).first();
+    await png.scrollIntoViewIfNeeded();
+    await png.waitFor();
 });
 
 // ── Admin: clean up the run's market ────────────────────────────────

@@ -1,5 +1,5 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../Components/FontAwesomeIcon';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight';
 import Link from '../../i18n/LocaleLink';
 
 import { Reveal } from '../../Components/Motion';

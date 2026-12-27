@@ -1,5 +1,6 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faMagnifyingGlass, faPlus } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../FontAwesomeIcon';
+import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons/faMagnifyingGlass';
+import { faPlus } from '@fortawesome/free-solid-svg-icons/faPlus';
 import { Link, router } from '@inertiajs/react';
 
 import { useState } from 'react';
@@ -27,7 +28,7 @@ export default function DataTable({
                 : <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-ink-50 text-[9px] font-bold uppercase text-ink-300">none</span>;
         }
         if (col.truncate && typeof v === 'string' && v.length > col.truncate) v = `${v.slice(0, col.truncate)}…`;
-        if (col.type === 'bool') return v ? <span className="font-semibold text-brand-700">Yes</span> : <span className="text-ink-400">-</span>;
+        if (col.type === 'bool') return v ? <span className="font-semibold text-brand-700">Yes</span> : <span className="text-ink-500">-</span>;
         if (v == null || v === '') return <span className="text-ink-300">-</span>;
         return String(v);
     };
@@ -36,7 +37,7 @@ export default function DataTable({
         <div>
             <div className="mb-5 flex flex-wrap items-center gap-3">
                 <form onSubmit={(e) => { e.preventDefault(); applyFilters(); }} className="relative flex-1 sm:max-w-xs">
-                    <FontAwesomeIcon style={{ fontSize: 15 }} icon={faMagnifyingGlass} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" aria-hidden />
+                    <FontAwesomeIcon style={{ fontSize: 15 }} icon={faMagnifyingGlass} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-500" aria-hidden />
                     <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={searchPlaceholder}
                            className="w-full rounded-lg border border-ink-200 bg-white py-2 pl-9 pr-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
                 </form>
@@ -60,7 +61,7 @@ export default function DataTable({
                     <tbody className="divide-y divide-ink-100">
                         {rows.data.map((row) => renderRow(row, cell))}
                         {rows.data.length === 0 && (
-                            <tr><td colSpan={columns.length + 1} className="px-4 py-10 text-center text-sm text-ink-400">
+                            <tr><td colSpan={columns.length + 1} className="px-4 py-10 text-center text-sm text-ink-500">
                                 {filters.q ? `Nothing found for “${filters.q}”.` : `No ${title.toLowerCase()} yet.`}
                             </td></tr>
                         )}

@@ -74,9 +74,22 @@ await step('hreflang alternates exist for all locales + x-default', async () => 
         (els) => els.map((el) => [el.getAttribute('hreflang'), el.getAttribute('href')]));
     const langs = Object.fromEntries(links);
     for (const l of ['en', 'fr', 'es', 'x-default']) expect(langs[l], `missing hreflang ${l}`);
+    for (const l of ['en', 'fr', 'es', 'x-default']) expect(/^https?:\/\//.test(langs[l]), `hreflang ${l} is not absolute`);
     expect(langs['en'].endsWith('/products'), 'en alternate wrong');
     expect(langs['fr'].includes('/fr/products'), 'fr alternate wrong');
     expect(langs['es'].includes('/es/products'), 'es alternate wrong');
+});
+
+await step('static-page titles and descriptions are localized', async () => {
+    await page.goto(`${BASE}/fr/blog`);
+    expect((await page.title()).includes('export pharmaceutique'), `French blog title wrong: ${await page.title()}`);
+    const frDesc = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(frDesc.includes('Analyses sur l’export pharmaceutique'), 'French blog description wrong');
+
+    await page.goto(`${BASE}/es/contact`);
+    expect((await page.title()).includes('Compañía farmacéutica'), `Spanish contact title wrong: ${await page.title()}`);
+    const esDesc = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(esDesc.includes('Contacte con una compañía farmacéutica'), 'Spanish contact description wrong');
 });
 
 await step('nav links stay inside the current locale', async () => {

@@ -1,8 +1,15 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight, faAward, faBoxesStacked, faCircleCheck, faFlask, faHandHoldingHeart, faShieldHalved } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../Components/FontAwesomeIcon';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight';
+import { faAward } from '@fortawesome/free-solid-svg-icons/faAward';
+import { faBoxesStacked } from '@fortawesome/free-solid-svg-icons/faBoxesStacked';
+import { faCircleCheck } from '@fortawesome/free-solid-svg-icons/faCircleCheck';
+import { faFlask } from '@fortawesome/free-solid-svg-icons/faFlask';
+import { faHandHoldingHeart } from '@fortawesome/free-solid-svg-icons/faHandHoldingHeart';
+import { faShieldHalved } from '@fortawesome/free-solid-svg-icons/faShieldHalved';
 import Link from '../i18n/LocaleLink';
 
 import JourneyTimeline from '../Components/JourneyTimeline';
+import ResponsiveImage from '../Components/ResponsiveImage';
 import { Reveal } from '../Components/Motion';
 import { ButtonLink, Container, PageHero, SectionHeading } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
@@ -36,8 +43,8 @@ export default function About({ seo, leadership, team, certifications, content, 
                         </div>
                     </div>
                     <Reveal variant="media" className="rounded-2xl shadow-card">
-                        <img src={`/${content.overview_image}`} alt="Nymak Pharma facility, Mundra, among pharmaceutical companies in India since 1998"
-                             width="960" height="640" loading="lazy"
+                        <ResponsiveImage src={content.overview_image} alt="Nymak Pharma facility, Mundra, among pharmaceutical companies in India since 1998"
+                             sizes="(min-width: 1024px) 600px, 100vw" loading="lazy"
                              className="w-full object-cover" />
                     </Reveal>
                     </div>
@@ -71,8 +78,8 @@ export default function About({ seo, leadership, team, certifications, content, 
                             <Reveal className="order-2 lg:order-1">
                                 <div className="relative pb-20 sm:pb-24">
                                     <figure className="relative overflow-hidden rounded-2xl shadow-lg shadow-ink-900/10 ring-1 ring-ink-900/5">
-                                        <img src={`/${content.story_image}`} alt={content.story_image_caption}
-                                             width="504" height="473" loading="lazy"
+                                        <ResponsiveImage src={content.story_image} alt={content.story_image_caption}
+                                             sizes="(min-width: 1024px) 530px, 100vw" loading="lazy"
                                              className="aspect-[504/473] w-full object-cover" />
                                         <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/85 via-ink-950/40 to-transparent px-5 pb-4 pt-10 text-xs font-medium text-white/90">
                                             {content.story_image_caption}
@@ -86,16 +93,16 @@ export default function About({ seo, leadership, team, certifications, content, 
                                     {/* Archival pair overlapping bottom-right */}
                                     <div className="absolute -bottom-2 right-0 flex items-end gap-3 sm:right-4">
                                         <figure className="w-32 -rotate-2 rounded-xl bg-white p-1.5 shadow-lg shadow-ink-900/15 ring-1 ring-ink-900/5 sm:w-40">
-                                            <img src={`/${content.story_archive_1}`} alt={content.story_archive_1_caption}
-                                                 width="294" height="208" loading="lazy"
+                                            <ResponsiveImage src={content.story_archive_1} alt={content.story_archive_1_caption}
+                                                 sizes="(min-width: 640px) 160px, 128px" loading="lazy"
                                                  className="aspect-[294/208] w-full rounded-lg object-cover" />
                                             <figcaption className="px-1 pb-0.5 pt-1.5 text-[10px] font-medium leading-snug text-ink-500">
                                                 {content.story_archive_1_caption}
                                             </figcaption>
                                         </figure>
                                         <figure className="w-36 rotate-2 rounded-xl bg-white p-1.5 shadow-lg shadow-ink-900/15 ring-1 ring-ink-900/5 sm:w-44">
-                                            <img src={`/${content.story_archive_2}`} alt={content.story_archive_2_caption}
-                                                 width="294" height="208" loading="lazy"
+                                            <ResponsiveImage src={content.story_archive_2} alt={content.story_archive_2_caption}
+                                                 sizes="(min-width: 640px) 176px, 144px" loading="lazy"
                                                  className="aspect-[294/208] w-full rounded-lg object-cover" />
                                             <figcaption className="px-1 pb-0.5 pt-1.5 text-[10px] font-medium leading-snug text-ink-500">
                                                 {content.story_archive_2_caption}
@@ -113,8 +120,8 @@ export default function About({ seo, leadership, team, certifications, content, 
                                     <p>{content.story_p3}</p>
                                 </div>
                                 <Link href="/team/ranjit-advani" className="card-hover group mt-8 inline-flex items-center gap-4 rounded-2xl border border-ink-100 bg-white py-3 pl-3 pr-6 shadow-card">
-                                    <img src="/images/team/ranjit-advani.webp" alt={content.story_signature_name}
-                                         width="96" height="96" loading="lazy"
+                                    <ResponsiveImage src="/images/team/ranjit-advani.webp" alt={content.story_signature_name}
+                                         sizes="56px" loading="lazy"
                                          className="h-14 w-14 rounded-full object-cover object-top ring-2 ring-brand-100" />
                                     <span>
                                         <span className="block text-base font-bold text-ink-900 group-hover:text-brand-800">{content.story_signature_name}</span>
@@ -190,7 +197,7 @@ export default function About({ seo, leadership, team, certifications, content, 
                                 <div key={c.name} className="card-hover flex flex-col items-center rounded-2xl border border-ink-100 bg-white px-8 py-9 text-center shadow-card">
                                     <span className="flex h-24 items-center justify-center">
                                         {c.image ? (
-                                            <img src={`/${c.image}`} alt={`${c.name} certificate image`} width="160" height="160" loading="lazy" className="max-h-24 w-auto object-contain" />
+                                            <ResponsiveImage src={c.image} alt={`${c.name} certificate image`} sizes="96px" loading="lazy" className="max-h-24 w-auto object-contain" />
                                         ) : (
                                             <FontAwesomeIcon style={{ fontSize: 48 }} icon={faAward} className="text-brand-600" aria-hidden />
                                         )}

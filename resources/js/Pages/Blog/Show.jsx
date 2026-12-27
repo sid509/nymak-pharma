@@ -1,6 +1,7 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faLinkedin, faMedium } from '@fortawesome/free-brands-svg-icons';
-import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../Components/FontAwesomeIcon';
+import { faLinkedin } from '@fortawesome/free-brands-svg-icons/faLinkedin';
+import { faMedium } from '@fortawesome/free-brands-svg-icons/faMedium';
+import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons/faArrowUpRightFromSquare';
 
 import Markdown from '../../Components/Markdown';
 import { PostCard } from '../../Components/Cards';

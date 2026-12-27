@@ -1,5 +1,7 @@
 import { usePage } from '@inertiajs/react';
 
+import ResponsiveImage from './ResponsiveImage';
+
 export default function Logo({ className = '', light = false, size = 'md' }) {
     const { site } = usePage().props;
     const sm = size === 'sm';
@@ -10,12 +12,12 @@ export default function Logo({ className = '', light = false, size = 'md' }) {
     if (light) {
         return (
             <span className={`inline-flex items-center gap-3 ${className}`}>
-                <img src="/images/brand/nymak-symbol.png" alt={site?.name || 'Nymak Pharma'}
+                <ResponsiveImage src="/images/brand/nymak-symbol.png" alt={site?.name || 'Nymak Pharma'} sizes={sm ? '32px' : '44px'}
                      className={`${sm ? 'h-8' : 'h-11'} w-auto shrink-0`} />
                 <span className="leading-none">
                     <span className={`block ${sm ? 'text-base' : 'text-xl'} font-bold tracking-tight text-white`}>
                         Nymak
-                    </span>
+                    </span>{' '}
                     <span className={`block whitespace-nowrap ${sm ? 'text-[10px]' : 'text-[11px]'} font-semibold uppercase tracking-[0.18em] text-brand-200`}>
                         Pharma Pvt. Ltd.
                     </span>
@@ -26,7 +28,7 @@ export default function Logo({ className = '', light = false, size = 'md' }) {
 
     // Admin-uploaded logo (Site settings) replaces the built-in SVG wordmark.
     if (site?.logo_uploaded) {
-        const img = <img src={`/${site.logo}`} alt={site.name || 'Nymak Pharma'} className={`${sm ? 'h-10' : 'h-14'} w-auto`} />;
+        const img = <ResponsiveImage src={site.logo} alt={site.name || 'Nymak Pharma'} sizes={sm ? '133px' : '186px'} className={`${sm ? 'h-10' : 'h-14'} w-auto`} />;
         return <span className={className}>{img}</span>;
     }
 
@@ -48,7 +50,7 @@ export default function Logo({ className = '', light = false, size = 'md' }) {
             <span className="leading-none">
                 <span className={`block ${sm ? 'text-base' : 'text-xl'} font-bold tracking-tight ${light ? 'text-white' : 'text-ink-900'}`}>
                     NYMAK
-                </span>
+                </span>{' '}
                 <span className={`block text-[10px] font-semibold uppercase tracking-[0.22em] ${light ? 'text-brand-200' : 'text-brand-700'}`}>
                     Pharma
                 </span>

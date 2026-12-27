@@ -1,5 +1,6 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFloppyDisk, faSpinner } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../../Components/FontAwesomeIcon';
+import { faFloppyDisk } from '@fortawesome/free-solid-svg-icons/faFloppyDisk';
+import { faSpinner } from '@fortawesome/free-solid-svg-icons/faSpinner';
 import { Link, useForm } from '@inertiajs/react';
 
 import Field, { inputCls } from '../../../Components/Admin/Field';
@@ -49,7 +50,7 @@ export default function PostForm({ post = null }) {
                     {post?.cover_image && (
                         <div className="flex items-center gap-3">
                             <img src={`/${post.cover_image}`} alt={`${post.title || 'Post'} cover image`} className="h-14 w-24 rounded-lg border border-ink-100 object-cover" />
-                            <p className="text-xs text-ink-400">Current cover. Upload to replace.</p>
+                            <p className="text-xs text-ink-500">Current cover. Upload to replace.</p>
                         </div>
                     )}
                     <div>
@@ -57,7 +58,7 @@ export default function PostForm({ post = null }) {
                         <input id="f-cover" type="file" accept="image/jpeg,image/png,image/webp"
                                onChange={(e) => set('cover_image', e.target.files[0] || null)}
                                className={`${inputCls} file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-ink-800`} />
-                        <p className="mt-1.5 text-xs text-ink-400">Used for cards, OG share image and Article schema. JPEG/PNG/WebP up to 20 MB.</p>
+                        <p className="mt-1.5 text-xs text-ink-500">Used for cards, OG share image and Article schema. JPEG/PNG/WebP up to 20 MB.</p>
                         {form.errors.cover_image && <p className="mt-1.5 text-xs font-semibold text-red-600" role="alert">{form.errors.cover_image}</p>}
                     </div>
                 </section>
@@ -65,7 +66,7 @@ export default function PostForm({ post = null }) {
                 <section className="space-y-5 rounded-2xl border border-ink-200 bg-white p-6 sm:p-8">
                     <div>
                         <h2 className="text-sm font-bold uppercase tracking-wider text-ink-500">Distribution</h2>
-                        <p className="mt-1 text-xs text-ink-400">Paste the published LinkedIn or Medium article URL after syndicating this post. Public article pages link to any URLs present.</p>
+                        <p className="mt-1 text-xs text-ink-500">Paste the published LinkedIn or Medium article URL after syndicating this post. Public article pages link to any URLs present.</p>
                     </div>
                     <div className="grid gap-5 sm:grid-cols-2">
                         <Field field={{ name: 'linkedin_url', label: 'LinkedIn article URL', help: 'Optional. Must be a full URL.' }} value={form.data.linkedin_url} error={form.errors.linkedin_url} onChange={set} />

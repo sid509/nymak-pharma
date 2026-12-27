@@ -39,8 +39,20 @@ trait HasTranslations
     {
         $attributes = parent::attributesToArray();
 
+        // The raw i18n map is an editing concern. Public Inertia props only need
+        // the active-locale values resolved below; admin forms keep the full map.
+        if (! request()?->routeIs('admin.*')) {
+            unset($attributes['i18n']);
+        }
+
         if (app()->getLocale() !== 'en') {
             foreach ($this->translatableFields() as $field) {
+                // Partially-hydrated models must not grow extra columns merely
+                // because translations exist for them in i18n.
+                if (! array_key_exists($field, $this->attributes)) {
+                    continue;
+                }
+
                 $translated = $this->translationFor($field);
                 if ($translated !== null) {
                     $attributes[$field] = $translated;

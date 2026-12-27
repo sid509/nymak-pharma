@@ -29,3 +29,11 @@ Thumbs.db
 # Nymak
 /bootstrap/ssr/
 /database/database.sqlite
+
+# Generated responsive image derivatives (recreated by scripts/generate-responsive-images.php)
+public/images/**/*[0-9]w.webp
+
+# Local project memory/credentials (never commit)
+PROJECT_CREDENTIALS.md
+DIRECTION.md
+PROMPTS.md

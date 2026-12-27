@@ -1,40 +1,48 @@
-import { geoCentroid, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { useMemo, useState } from 'react';
-import { feature, merge } from 'topojson-client';
-import world from 'world-atlas/countries-110m.json';
-import { numericId } from '../data/countries';
+import {
+    NATURAL_EARTH_SCALE,
+    NATURAL_EARTH_TRANSLATE,
+    WORLD_CENTROIDS,
+    WORLD_LAND_PATH,
+    WORLD_MAP_HEIGHT,
+    WORLD_MAP_WIDTH,
+} from '../data/world-map';
 
 /**
  * Pinboard map - the global-presence wall translated to the web. A flat world
  * map cut from warm pin-board sheet, with a matte metal push pin on every
  * market Nymak serves. Pins come in three finishes matching the office-wall
  * legend: gold for our own presence, blue for ethical markets, green for
- * partner markets. Pure SVG + d3-geo: renders on the server, no tiles or API
- * keys. Hovering a pin names the market or office; the map itself stays
- * still like the wall it is drawn from.
+ * partner markets. Pure SVG over build-time geometry: renders on the server
+ * with no tiles, client-side geo runtime, or API keys. Hovering a pin names
+ * the market or office; the map itself stays still like the wall it is drawn from.
  */
 
-const W = 1000;
-const H = 560;
+const W = WORLD_MAP_WIDTH;
+const H = WORLD_MAP_HEIGHT;
 
-// Antarctica (atlas id 010) is off the board - the wall map stops at the
-// southern tips, and the slab would only burn a strip of empty board.
-const features = feature(world, world.objects.countries).features
-    .filter((f) => f.id !== '010');
-const byId = new Map(features.map((f) => [f.id, f]));
-// Continents as single shapes, no country borders - the pinboard wall shows
-// quiet landmasses, not a political map. Borders stay only under the pins.
-const land = merge(world, world.objects.countries.geometries.filter((g) => g.id !== '010'));
+/** Natural Earth forward projection fitted to the fixed board by the generator. */
+export function projectNaturalEarth([longitude, latitude]) {
+    const lambda = longitude * Math.PI / 180;
+    const phi = latitude * Math.PI / 180;
+    const phi2 = phi * phi;
+    const phi4 = phi2 * phi2;
+    const x = lambda * (0.8707 - 0.131979 * phi2 + phi4 * (-0.013791 + phi4 * (0.003971 * phi2 - 0.001529 * phi4)));
+    const y = phi * (1.007226 + phi2 * (0.015085 + phi4 * (-0.044475 + 0.028874 * phi2 - 0.005916 * phi4)));
 
-/** Resolve each market to a country id and a geo [lng, lat] point. */
+    return [
+        NATURAL_EARTH_SCALE * x + NATURAL_EARTH_TRANSLATE[0],
+        NATURAL_EARTH_TRANSLATE[1] - NATURAL_EARTH_SCALE * y,
+    ];
+}
+
+/** Resolve each market to its projected board coordinates. */
 export function placeMarkets(markets) {
     return markets.map((m) => {
-        const id = numericId(m.iso_code);
-        const f = id ? byId.get(id) : null;
         const point = m.latitude != null && m.longitude != null
-            ? [Number(m.longitude), Number(m.latitude)]
-            : f ? geoCentroid(f) : null;
-        return { ...m, countryId: f?.id ?? null, point };
+            ? projectNaturalEarth([Number(m.longitude), Number(m.latitude)])
+            : WORLD_CENTROIDS[String(m.iso_code || '').toUpperCase()] ?? null;
+        return { ...m, point };
     });
 }
 
@@ -52,21 +60,15 @@ export default function WorldMap({ markets, offices = [], className = '' }) {
         const pinnedIsos = new Set(placed.map((m) => m.iso_code));
         return offices
             .filter((o) => o.latitude != null && o.longitude != null && !pinnedIsos.has(o.country_code))
-            .map((o, i) => ({ ...o, slug: `office-${i}`, point: [Number(o.longitude), Number(o.latitude)] }));
+            .map((o, i) => ({ ...o, slug: `office-${i}`, point: projectNaturalEarth([Number(o.longitude), Number(o.latitude)]) }));
     }, [offices, placed]);
 
     const hovered = hover
         ? placed.find((m) => m.slug === hover.slug) ?? officePins.find((o) => o.slug === hover.slug)
         : null;
 
-    const projection = useMemo(() => geoNaturalEarth1()
-        .fitExtent([[26, 18], [W - 26, H - 26]], { type: 'FeatureCollection', features }), []);
-    const path = useMemo(() => geoPath(projection), [projection]);
-
-    const landPath = useMemo(() => path(land), [path]);
-
-    const pins = placed.filter((m) => m.point).map((m) => ({ m, xy: projection(m.point) }));
-    const offPins = officePins.filter((o) => o.point).map((o) => ({ o, xy: projection(o.point) }));
+    const pins = placed.filter((m) => m.point).map((m) => ({ m, xy: m.point }));
+    const offPins = officePins.filter((o) => o.point).map((o) => ({ o, xy: o.point }));
 
     const tip = (m) => (e) => {
         const box = e.currentTarget.ownerSVGElement.getBoundingClientRect();
@@ -124,7 +126,7 @@ export default function WorldMap({ markets, offices = [], className = '' }) {
                 {/* Land - one quiet silhouette pressed on the board, the way the
                     wall piece reads. Market countries keep an invisible shape
                     under the pointer: a faint tint on hover, nothing at rest. */}
-                <path className="pin-land-shape" d={landPath} aria-hidden />
+                <path className="pin-land-shape" d={WORLD_LAND_PATH} aria-hidden />
                 {/* Grain over board + land, under the pins */}
                 <rect x="8" y="8" width={W - 16} height={H - 16} rx="14" filter="url(#board-grain)"
                       pointerEvents="none" aria-hidden />

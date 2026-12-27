@@ -1,5 +1,7 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEnvelope, faEnvelopeOpen, faPhone } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../../Components/FontAwesomeIcon';
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons/faEnvelope';
+import { faEnvelopeOpen } from '@fortawesome/free-solid-svg-icons/faEnvelopeOpen';
+import { faPhone } from '@fortawesome/free-solid-svg-icons/faPhone';
 import { Link, router } from '@inertiajs/react';
 
 import { Fragment, useState } from 'react';
@@ -46,7 +48,7 @@ export default function EnquiriesIndex({ enquiries, filters, unreadCount }) {
                                     {!e.read_at && <span className="h-2 w-2 shrink-0 rounded-full bg-brand-500" aria-label="Unread" />}
                                     <div className="min-w-0">
                                         <p className={`truncate text-sm ${e.read_at ? 'text-ink-700' : 'font-bold text-ink-900'}`}>{e.name}</p>
-                                        <p className="truncate text-xs text-ink-400">{e.email}{e.company ? ` · ${e.company}` : ''}</p>
+                                        <p className="truncate text-xs text-ink-500">{e.email}{e.company ? ` · ${e.company}` : ''}</p>
                                     </div>
                                 </div>
                             </td>
@@ -67,21 +69,21 @@ export default function EnquiriesIndex({ enquiries, filters, unreadCount }) {
                             <tr className="bg-ink-50/40">
                                 <td colSpan={5} className="px-6 py-5">
                                     <dl className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-                                        <div><dt className="text-xs font-bold uppercase text-ink-400">Name</dt><dd className="text-ink-800">{e.name}</dd></div>
-                                        <div><dt className="text-xs font-bold uppercase text-ink-400">Company</dt><dd className="text-ink-800">{e.company || '-'}</dd></div>
-                                        <div><dt className="text-xs font-bold uppercase text-ink-400">Email</dt>
+                                        <div><dt className="text-xs font-bold uppercase text-ink-500">Name</dt><dd className="text-ink-800">{e.name}</dd></div>
+                                        <div><dt className="text-xs font-bold uppercase text-ink-500">Company</dt><dd className="text-ink-800">{e.company || '-'}</dd></div>
+                                        <div><dt className="text-xs font-bold uppercase text-ink-500">Email</dt>
                                             <dd><a href={`mailto:${e.email}?subject=Re: ${e.subject || 'Your enquiry'}`} className="font-semibold text-brand-700 hover:underline">{e.email}</a></dd></div>
-                                        <div><dt className="text-xs font-bold uppercase text-ink-400">Phone</dt>
+                                        <div><dt className="text-xs font-bold uppercase text-ink-500">Phone</dt>
                                             <dd>{e.phone ? <a href={`tel:${e.phone}`} className="inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline"><FontAwesomeIcon style={{ fontSize: 12 }} icon={faPhone} aria-hidden />{e.phone}</a> : '-'}</dd></div>
-                                        <div><dt className="text-xs font-bold uppercase text-ink-400">Country</dt><dd className="text-ink-800">{e.country || '-'}</dd></div>
-                                        <div><dt className="text-xs font-bold uppercase text-ink-400">Product</dt>
+                                        <div><dt className="text-xs font-bold uppercase text-ink-500">Country</dt><dd className="text-ink-800">{e.country || '-'}</dd></div>
+                                        <div><dt className="text-xs font-bold uppercase text-ink-500">Product</dt>
                                             <dd className="text-ink-800">{e.product ? e.product.name : 'General enquiry'}</dd></div>
                                     </dl>
                                     <div className="mt-4">
-                                        <p className="text-xs font-bold uppercase text-ink-400">Message</p>
+                                        <p className="text-xs font-bold uppercase text-ink-500">Message</p>
                                         <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-ink-800">{e.message}</p>
                                     </div>
-                                    <p className="mt-4 text-xs text-ink-400">IP: {e.ip_address || '-'} · {fmt(e.created_at)}</p>
+                                    <p className="mt-4 text-xs text-ink-500">IP: {e.ip_address || '-'} · {fmt(e.created_at)}</p>
                                 </td>
                             </tr>
                         )}

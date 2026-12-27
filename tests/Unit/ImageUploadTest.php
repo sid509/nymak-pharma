@@ -3,6 +3,8 @@
 namespace Tests\Unit;
 
 use App\Support\ImageUpload;
+use App\Support\ResponsiveImages;
+use Illuminate\Http\UploadedFile;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -25,6 +27,28 @@ class ImageUploadTest extends TestCase
         ImageUpload::delete('images/test-upload-Ab12Cd.webp');
 
         $this->assertFileDoesNotExist($path);
+    }
+
+    #[Test]
+    public function store_generates_responsive_derivatives_and_delete_cleans_them(): void
+    {
+        $webPath = ImageUpload::store(UploadedFile::fake()->image('pipeline.jpg', 1200, 800), 'test');
+
+        try {
+            $entry = ResponsiveImages::uploadedManifest()[$webPath] ?? null;
+            $this->assertNotNull($entry, 'upload metadata should be shared with ResponsiveImage');
+            $this->assertSame([1200, 800], array_slice($entry, 0, 2));
+            $this->assertContains(320, $entry[2]);
+            $this->assertContains(640, $entry[2]);
+            $this->assertContains(960, $entry[2]);
+            $this->assertFileExists(public_path(str_replace('.webp', '-320w.webp', $webPath)));
+        } finally {
+            ImageUpload::delete($webPath);
+        }
+
+        $this->assertFileDoesNotExist(public_path($webPath));
+        $this->assertFileDoesNotExist(public_path(str_replace('.webp', '-320w.webp', $webPath)));
+        $this->assertArrayNotHasKey($webPath, ResponsiveImages::uploadedManifest());
     }
 
     #[Test]

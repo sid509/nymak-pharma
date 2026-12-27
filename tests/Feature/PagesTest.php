@@ -191,11 +191,11 @@ class PagesTest extends TestCase
     }
 
     #[Test]
-    public function global_presence_is_a_portfolio_not_per_country_pages(): void
+    public function global_presence_is_a_static_pinboard_not_per_country_pages(): void
     {
-        // No thin/duplicate country pages - markets live as portfolio entries.
+        // No thin/duplicate country pages - markets live as pins/list rows on one page.
         $this->get('/global-presence')->assertOk()
-            ->assertInertia(fn ($p) => $p->component('Markets/Index')->has('portfolio'));
+            ->assertInertia(fn ($p) => $p->component('Markets/Index')->has('markets')->missing('portfolio'));
         $this->get('/global-presence/sierra-leone')->assertNotFound();
 
         // Team index + bio-gated detail pages.

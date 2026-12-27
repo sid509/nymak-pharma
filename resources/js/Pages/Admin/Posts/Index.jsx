@@ -46,7 +46,7 @@ export default function PostsIndex({ posts, filters }) {
                         <td className="px-4 py-3 text-sm text-ink-600">{fmt(p.published_at) || '-'}</td>
                         <td className="px-4 py-3 text-right">
                             <div className="flex justify-end gap-3">
-                                {p.published_at && <Link href={`/blog/${p.slug}`} target="_blank" className="text-xs font-bold text-ink-400 hover:underline">View</Link>}
+                                {p.published_at && <Link href={`/blog/${p.slug}`} target="_blank" className="text-xs font-bold text-ink-500 hover:underline">View</Link>}
                                 <Link href={`/admin/posts/${p.slug}/edit`} className="text-xs font-bold text-brand-700 hover:underline">Edit</Link>
                                 <ConfirmDelete href={`/admin/posts/${p.slug}`} name={p.title} />
                             </div>

@@ -118,6 +118,19 @@ class PageMetaSeeder extends Seeder
             $row->long_tail_keywords = $row->long_tail_keywords ?: $longTail;
             $row->secondary_keywords = $row->secondary_keywords ?: $secondary;
             $row->og_image = $row->og_image ?: 'images/hero/facility-aerial.webp';
+
+            // Baseline FR/ES SEO metadata. Fill only missing translation fields
+            // so admin-maintained localized copy survives reseeds.
+            $translations = require database_path('seeders/i18n/page-metas.php');
+            $i18n = $row->i18n ?? [];
+            foreach (['fr', 'es'] as $locale) {
+                foreach (['meta_title', 'meta_description'] as $field) {
+                    if (empty($i18n[$locale][$field]) && ! empty($translations[$key][$field][$locale])) {
+                        $i18n[$locale][$field] = $translations[$key][$field][$locale];
+                    }
+                }
+            }
+            $row->i18n = $i18n ?: null;
             $row->save();
         }
     }

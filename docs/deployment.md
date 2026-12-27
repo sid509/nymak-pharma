@@ -1,9 +1,10 @@
 # Deployment
 
 Production and staging both run on the hardened VPS `103.56.210.90` with
-nginx, PHP 8.5-FPM, MySQL 8.4, and database-backed queues. Inertia SSR is
-intentionally disabled (`INERTIA_SSR_ENABLED=false`); there is no SSR process
-to supervise.
+nginx, PHP 8.5-FPM, MySQL 8.4, database-backed queues, and a supervised
+Inertia SSR renderer for each environment. SSR is required: public page copy,
+headings, links, tables and schema must be present in the first HTML response
+for search and AI retrieval, not only after client-side JavaScript runs.
 
 ## Branches and environments
 
@@ -34,6 +35,7 @@ php artisan config:cache
 php artisan view:cache
 php artisan event:cache
 systemctl reload php8.5-fpm.service
+systemctl restart <environment-ssr-service>
 systemctl restart <environment-queue-worker>
 ```
 
@@ -56,7 +58,10 @@ DB_CONNECTION=mysql
 QUEUE_CONNECTION=database
 CACHE_STORE=database
 SESSION_DRIVER=database
-INERTIA_SSR_ENABLED=false
+INERTIA_SSR_ENABLED=true
+INERTIA_SSR_URL=http://127.0.0.1:13714       # beta uses port 13715
+INERTIA_SSR_PORT=13714                       # beta uses 13715; consumed by the SSR node process
+INERTIA_SSR_HOST=127.0.0.1
 TRUSTED_PROXIES=*                            # safe only while origin web ports are Cloudflare-only
 MAIL_MAILER=log                              # until authenticated SMTP is deliberately configured
 ```
@@ -64,6 +69,52 @@ MAIL_MAILER=log                              # until authenticated SMTP is delib
 Staging is not a public indexable copy of production: nginx sends noindex
 headers, serves a disallowing robots response, and requires basic auth before any
 app content or admin login can be reached.
+
+## Inertia SSR services
+
+Production uses `nymak-ssr.service` on loopback port 13714. Staging uses
+`nymak-beta-ssr.service` on loopback port 13715 because both applications share
+the VPS. The services execute the built node bundle directly; example unit:
+
+```ini
+[Unit]
+Description=Nymak Pharma production Inertia SSR
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+Restart=always
+RestartSec=3
+Environment=INERTIA_SSR_HOST=127.0.0.1
+Environment=INERTIA_SSR_PORT=13714
+WorkingDirectory=/var/www/nymakpharma.com
+ExecStart=/usr/bin/node /var/www/nymakpharma.com/bootstrap/ssr/ssr.js
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
+```
+
+The beta unit is the same shape with `nymak-beta-ssr.service`, port 13715, and
+`/var/www/beta.nymakpharma.com` paths. `INERTIA_SSR_URL` in each `.env` must
+point at the matching port. The deploy scripts restart the SSR service after
+`npm run build` because the node process cannot pick up a newly hashed/changed
+`bootstrap/ssr` bundle while it is already running. Admin routes are deliberately
+excluded from SSR; they are authenticated tooling and their lazy rich-text
+editor hydrates on the client.
+
+Useful checks:
+
+```bash
+systemctl status nymak-ssr.service nymak-beta-ssr.service
+curl -fsS http://127.0.0.1:13714/health
+curl -fsS http://127.0.0.1:13715/health
+journalctl -u nymak-ssr.service -n 100 --no-pager
+```
 
 ## Web server notes
 
@@ -76,6 +127,11 @@ app content or admin login can be reached.
   ports 80/443 only from published Cloudflare ranges and loopback.
 - Static assets are long-cached. Uploads live under `public/images` and
   `public/files` and are writable by `www-data`.
+- `npm run build` regenerates responsive image derivatives. Tracked assets go
+  into the committed manifest; untracked files already present under
+  `public/images` are treated as admin uploads and written to the runtime
+  manifest in `storage/app/responsive-images.json`. Do not commit generated
+  `*-320w.webp`-style derivatives.
 - Production backups run daily through `nymak-backup.timer` and retain 14 days
   locally under `/var/backups/nymak`. Staging is treated as disposable.
 
@@ -98,11 +154,16 @@ only from the Google Admin console after DNS is stable.
 
 - [ ] `https://nymakpharma.com/`, a product detail page, `/contact`,
       `/sitemap.xml`, `/robots.txt`, and `/admin/login` return 200
+- [ ] Raw production HTML contains `data-server-rendered`, a rendered `<h1>`,
+      the home hero `<img>`, and catalogue table rows on `/product/iv-fluids/products`;
+      `systemctl is-active nymak-ssr.service` is `active`
 - [ ] `https://www.nymakpharma.com` 301s to the apex host
 - [ ] `https://beta.nymakpharma.com` requires staging basic auth, then loads
 - [ ] `https://nymak.hitee.ai` 301s to the corresponding apex production URL
       until the legacy host is decommissioned
 - [ ] Browser-test admin login and a real contact-form submission; confirm the
       queue worker processes the notification job
+- [ ] Raw beta HTML (after basic auth) also contains `data-server-rendered`, and
+      `systemctl is-active nymak-beta-ssr.service` is `active`
 - [ ] Confirm production and beta are on the expected git commits
 - [ ] Confirm Google MX/SPF records remain unchanged

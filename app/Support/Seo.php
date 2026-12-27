@@ -170,10 +170,10 @@ class Seo
     /** Ready-to-print JSON for the site-wide schema graph (used in app.blade.php). */
     public static function globalSchemaJson(): string
     {
-        return json_encode([
+        return json_encode(self::stripEmptySchemaValues([
             '@context' => 'https://schema.org',
             '@graph' => [self::organizationSchema(), self::websiteSchema()],
-        ]);
+        ]));
     }
 
     /**
@@ -183,6 +183,29 @@ class Seo
      */
     public static function schemaNodeJson(array $node): string
     {
-        return json_encode(array_merge(['@context' => 'https://schema.org'], $node));
+        return json_encode(self::stripEmptySchemaValues(array_merge(['@context' => 'https://schema.org'], $node)));
+    }
+
+    /**
+     * Remove null/empty optional schema values recursively. Schema.org parsers
+     * tolerate null less consistently than they tolerate an omitted property.
+     */
+    private static function stripEmptySchemaValues(array $values): array
+    {
+        $stripped = [];
+
+        foreach ($values as $key => $value) {
+            if (is_array($value)) {
+                $value = self::stripEmptySchemaValues($value);
+            }
+
+            if ($value === null || $value === '' || $value === []) {
+                continue;
+            }
+
+            $stripped[$key] = $value;
+        }
+
+        return array_is_list($values) ? array_values($stripped) : $stripped;
     }
 }

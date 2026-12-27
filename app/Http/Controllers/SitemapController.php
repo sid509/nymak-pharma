@@ -80,6 +80,9 @@ class SitemapController extends Controller
                 .'</url>'))->join('')
             .'</urlset>';
 
-        return response($xml, 200, ['Content-Type' => 'application/xml']);
+        return response($xml, 200, [
+            'Content-Type' => 'application/xml',
+            'Cache-Control' => 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
+        ]);
     }
 }

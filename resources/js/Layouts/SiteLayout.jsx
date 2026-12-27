@@ -1,5 +1,6 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCircleCheck, faFileArrowDown } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../Components/FontAwesomeIcon';
+import { faCircleCheck } from '@fortawesome/free-solid-svg-icons/faCircleCheck';
+import { faFileArrowDown } from '@fortawesome/free-solid-svg-icons/faFileArrowDown';
 import { usePage } from '@inertiajs/react';
 
 import { useEffect, useState } from 'react';
@@ -70,7 +71,6 @@ export default function SiteLayout({ children }) {
             {/* Brochure FAB - expands to reveal its label on hover; PDF badge cues the file type */}
             {site.brochure && (
                 <a href={`/${site.brochure}`} target="_blank" rel="noopener noreferrer"
-                   aria-label={t('Download Nymak Pharma product brochure (PDF)')}
                    onClick={() => window.nymakTrack && window.nymakTrack('brochure_download', { placement: 'fab' })}
                    className="fab-brochure group fixed bottom-[77px] left-5 z-40 flex h-12 items-center rounded-xl bg-brand-600 text-white shadow-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-card-hover">
                     <span className="relative grid h-12 w-12 shrink-0 place-items-center">

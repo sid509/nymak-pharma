@@ -24,7 +24,11 @@ class GlobalPresenceMapTest extends TestCase
                 ->component('Markets/Index')
                 ->has('markets', Market::count())
                 ->has('markets.0', fn (Assert $m) => $m
-                    ->hasAll(['name', 'slug', 'iso_code', 'region', 'pin_type', 'description', 'content', 'latitude', 'longitude', 'featured', 'office', 'products']))
+                    ->hasAll(['name', 'slug', 'iso_code', 'region', 'pin_type', 'latitude', 'longitude', 'featured'])
+                    ->missing('description')
+                    ->missing('content')
+                    ->missing('office')
+                    ->missing('products'))
                 ->where('markets.0.slug', 'sierra-leone')
                 ->where('markets.0.iso_code', 'SL')
                 ->where('markets.0.pin_type', 'presence')
@@ -48,16 +52,6 @@ class GlobalPresenceMapTest extends TestCase
                         && abs($sl['longitude'] - -13.23) < 0.0001;
                 })
             );
-    }
-
-    #[Test]
-    public function rich_content_reaches_the_page_as_sanitised_html(): void
-    {
-        $this->get('/global-presence')
-            ->assertInertia(fn (Assert $p) => $p
-                ->where('markets.0.content', fn ($html) => str_contains($html, '<h3>What we do here</h3>')
-                    && str_contains($html, '<strong>Alumak</strong>'))
-                ->where('markets.3.content', null));
     }
 
     #[Test]

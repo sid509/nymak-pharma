@@ -1,0 +1,1009 @@
+{
+    "images/about/early-consignment.jpg": [
+        294,
+        208,
+        []
+    ],
+    "images/about/early-dispatch.jpg": [
+        294,
+        208,
+        []
+    ],
+    "images/about/founder-1998.png": [
+        504,
+        473,
+        [
+            320
+        ]
+    ],
+    "images/brand/hitee-logo-white.png": [
+        480,
+        126,
+        [
+            320
+        ]
+    ],
+    "images/brand/hitee-logo.png": [
+        480,
+        126,
+        [
+            320
+        ]
+    ],
+    "images/brand/nymak-logo.png": [
+        1600,
+        481,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/brand/nymak-symbol.png": [
+        512,
+        512,
+        [
+            320
+        ]
+    ],
+    "images/certifications/fssai-license.webp": [
+        1489,
+        2105,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/certifications/gdp-certificate.webp": [
+        1489,
+        2106,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/certifications/gst-registration-XLp4O8.webp": [
+        1200,
+        960,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/certifications/gst-registration-certificate.webp": [
+        1488,
+        2105,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/certifications/importer-exporter-code-certificate.webp": [
+        1488,
+        2125,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/certifications/importer-exporter-code-iec-GfH5X2.webp": [
+        1200,
+        960,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/certifications/importer-exporter-code-iec-updated-oMNbYJ.webp": [
+        952,
+        1600,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/certifications/iso-13485-2016-certificate.webp": [
+        1489,
+        2105,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/certifications/iso-13485-certificate.webp": [
+        1200,
+        1701,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/certifications/iso.webp": [
+        480,
+        479,
+        [
+            320
+        ]
+    ],
+    "images/certifications/registration-cum-membership-certificate.webp": [
+        1600,
+        1136,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/certifications/rx-india.webp": [
+        480,
+        193,
+        [
+            320
+        ]
+    ],
+    "images/certifications/star-export-house-certificate.webp": [
+        1200,
+        792,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/certifications/star-export-house.webp": [
+        480,
+        479,
+        [
+            320
+        ]
+    ],
+    "images/certifications/udyam-registration-certificate.webp": [
+        1530,
+        1980,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/certifications/who-gmp-certificate.webp": [
+        1490,
+        2105,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/certifications/who-gmp.webp": [
+        480,
+        440,
+        [
+            320
+        ]
+    ],
+    "images/clients/coral-marketing.webp": [
+        1181,
+        295,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/clients/core-africa-liberia-inc.webp": [
+        1600,
+        320,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/clients/core-africa-sl-ltd.webp": [
+        1600,
+        338,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/clients/davimed.webp": [
+        1122,
+        413,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/clients/prince-pharma.webp": [
+        1181,
+        413,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/clients/pw-consultancy.png": [
+        186,
+        38,
+        []
+    ],
+    "images/clients/sam-pharma.webp": [
+        1122,
+        413,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/clients/satguru-group-logo.webp": [
+        1289,
+        671,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/clients/syner-med-logo.webp": [
+        1600,
+        723,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/clients/trucare.webp": [
+        1535,
+        590,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/clients/unique-pharma-logo.webp": [
+        1600,
+        730,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/clients/westgate-pharmaceuticals.webp": [
+        1181,
+        1181,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/clients/xanaano-pharma-logo-2.webp": [
+        1281,
+        411,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/clients/xanaano-pharma-logo.webp": [
+        1224,
+        1229,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/clients/zawadi-logo.webp": [
+        1600,
+        1128,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/clients/zee-pharma.webp": [
+        1600,
+        998,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/hero/facility-aerial.webp": [
+        1920,
+        1280,
+        [
+            320,
+            640,
+            960,
+            1280,
+            1600
+        ]
+    ],
+    "images/journey/ahmedabad-corporate-office.webp": [
+        1600,
+        1600,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/journey/ahmedabad-office-reception.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/journey/building-our-own-brands.webp": [
+        1600,
+        1492,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/journey/diversifying-beyond-pharmaceuticals.webp": [
+        1254,
+        1254,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/journey/expanding-across-markets.webp": [
+        1600,
+        1018,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/journey/expanding-our-portfolio.webp": [
+        1312,
+        1199,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/journey/liberia-office.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/journey/sl-office.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/journey/strengthening-our-infrastructure.webp": [
+        1600,
+        1067,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/journey/vifor-pharma.webp": [
+        1600,
+        1200,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/logo.png": [
+        512,
+        512,
+        [
+            320
+        ]
+    ],
+    "images/products/liberia/alumak-20-120-tab.webp": [
+        1536,
+        1024,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/liberia/alumak-80-480-tab.webp": [
+        1536,
+        1024,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/liberia/alumak-sp.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/liberia/alzolemak-tab.webp": [
+        1536,
+        1024,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/liberia/apetimak.webp": [
+        1086,
+        1448,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/products/liberia/athermak-inj.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/liberia/cefmak-inj.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/liberia/cipromak-500-tab.webp": [
+        1536,
+        1024,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/liberia/clearmak-susp.webp": [
+        1024,
+        1536,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/products/liberia/cloxamak-cap.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/liberia/cold-mak.webp": [
+        1024,
+        1536,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/products/liberia/cotrimak-susp.webp": [
+        1024,
+        1536,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/products/liberia/doxymak-cap.webp": [
+        1086,
+        1448,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/products/liberia/erythromak.webp": [
+        1536,
+        1024,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/liberia/gas-relief-susp.webp": [
+        1086,
+        1448,
+        [
+            320,
+            640,
+            960
+        ]
+    ],
+    "images/products/liberia/ibumak-susp.webp": [
+        1024,
+        1536,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/products/liberia/ketomak-tab.webp": [
+        1536,
+        1024,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/liberia/metromak-susp.webp": [
+        1024,
+        1536,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/products/liberia/metromak-tab.webp": [
+        1536,
+        1024,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/liberia/mzolemak-susp.webp": [
+        1024,
+        1536,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/products/liberia/paramak-suspensions.webp": [
+        1536,
+        1500,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/liberia/silmak-tab.webp": [
+        1536,
+        1024,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/alumak-dp.webp": [
+        1536,
+        1024,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/alumak-forte.webp": [
+        1536,
+        1024,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/alumak-tab.webp": [
+        1536,
+        1024,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/alzolemak-400-tab.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/amclomak-cap.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/amoximak-125-sp.webp": [
+        1448,
+        1500,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/amoximak-250-sp.webp": [
+        1448,
+        1500,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/amoximak-250-tab.webp": [
+        1536,
+        1024,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/ampimak-250-cap.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/artemak-60-inj.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/biomak-syrup.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/cefisimak-400-tab.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/cefmak-inj.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/cipromak-500-tab.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/clavmak-12.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/clavmak-228.webp": [
+        1024,
+        1536,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/products/sierra-leone/corcef-inj.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/cypmak-tab.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/doxymak-cap.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/i-paramak-susp.webp": [
+        1448,
+        1200,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/ibumak-400-tab.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/omemak-inj.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/silmak-100-tab.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/products/sierra-leone/zincomak-syrup.webp": [
+        1448,
+        1086,
+        [
+            320,
+            640,
+            960,
+            1280
+        ]
+    ],
+    "images/team/chintan-patel.webp": [
+        900,
+        900,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/team/dimendra-patel.webp": [
+        900,
+        900,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/team/dolat-pokar.webp": [
+        900,
+        900,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/team/haresh-advani.webp": [
+        900,
+        900,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/team/jobe-john.webp": [
+        636,
+        636,
+        [
+            320
+        ]
+    ],
+    "images/team/mehul-j-vaghela.webp": [
+        900,
+        900,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/team/mr-ranjit-advani-pqRLRv.webp": [
+        952,
+        1600,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/team/murtuza-naqvi.webp": [
+        900,
+        900,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/team/narendra-hirani.webp": [
+        571,
+        571,
+        [
+            320
+        ]
+    ],
+    "images/team/ranjit-advani.webp": [
+        587,
+        587,
+        [
+            320
+        ]
+    ],
+    "images/team/shivaksh-somani.webp": [
+        900,
+        900,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/team/siddharth-pujara-v2.webp": [
+        900,
+        900,
+        [
+            320,
+            640
+        ]
+    ],
+    "images/team/vishal-lalwani.webp": [
+        900,
+        900,
+        [
+            320,
+            640
+        ]
+    ]
+}

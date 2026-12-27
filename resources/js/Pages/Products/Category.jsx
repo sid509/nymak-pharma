@@ -1,9 +1,13 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight, faBorderAll, faChevronRight, faListCheck } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../Components/FontAwesomeIcon';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight';
+import { faBorderAll } from '@fortawesome/free-solid-svg-icons/faBorderAll';
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons/faChevronRight';
+import { faListCheck } from '@fortawesome/free-solid-svg-icons/faListCheck';
 import Link from '../../i18n/LocaleLink';
 
 import { CategoryIcon } from '../../Components/Cards';
 import { Reveal } from '../../Components/Motion';
+import ResponsiveImage from '../../Components/ResponsiveImage';
 import { ButtonLink, Container, PageHero } from '../../Components/Ui';
 import SiteLayout from '../../Layouts/SiteLayout';
 
@@ -75,8 +79,8 @@ export default function ProductsCategory({ seo, category, groups, siblings, cont
                         <div className="min-w-0">
                             {category.image && (
                                 <Reveal variant="media" className="mb-10 rounded-2xl shadow-card">
-                                    <img src={`/${category.image}`} alt={category.focus_keyword ? `${category.name}: ${category.focus_keyword}` : `${category.name}, Nymak Pharma`}
-                                         width="1200" height="600" fetchPriority="high"
+                                    <ResponsiveImage src={category.image} alt={category.focus_keyword ? `${category.name}: ${category.focus_keyword}` : `${category.name}, Nymak Pharma`}
+                                         sizes="(min-width: 1024px) calc(100vw - 300px), 100vw" fetchPriority="high"
                                          className="aspect-[2/1] w-full object-cover" />
                                 </Reveal>
                             )}

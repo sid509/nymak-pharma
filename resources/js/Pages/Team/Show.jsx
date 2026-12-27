@@ -1,9 +1,11 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../Components/FontAwesomeIcon';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons/faArrowLeft';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight';
 import Link from '../../i18n/LocaleLink';
 
 import { Reveal } from '../../Components/Motion';
 import MemberPortrait, { portraitTone } from '../../Components/MemberPortrait';
+import ResponsiveImage from '../../Components/ResponsiveImage';
 import { ButtonLink, Container } from '../../Components/Ui';
 import SiteLayout from '../../Layouts/SiteLayout';
 import { useT } from '../../i18n/useT';
@@ -20,7 +22,7 @@ export default function TeamShow({ seo, member, others }) {
                     <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,20rem)_1fr]">
                         <Reveal>
                             <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl shadow-xl shadow-brand-900/10">
-                                <MemberPortrait member={member} initialClass="text-7xl" photoClass="h-48 w-48 sm:h-60 sm:w-60" />
+                                <MemberPortrait member={member} initialClass="text-7xl" photoClass="h-48 w-48 sm:h-60 sm:w-60" imageSizes="240px" />
                             </div>
                         </Reveal>
                         <Reveal delay={80}>
@@ -51,7 +53,7 @@ export default function TeamShow({ seo, member, others }) {
                                     <Link href={`/team/${m.slug}`}
                                           className="group flex h-full items-center gap-3 rounded-xl border border-ink-100 bg-white p-4 transition-shadow hover:shadow-md">
                                         {m.photo ? (
-                                            <img src={`/${m.photo}`} alt={m.name} loading="lazy"
+                                            <ResponsiveImage src={m.photo} alt={m.name} sizes="48px" loading="lazy"
                                                  className="h-12 w-12 shrink-0 rounded-full object-cover object-top" />
                                         ) : (
                                             <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-sm font-semibold text-white ${portraitTone(m) === 'blue' ? 'from-gold-700 to-gold-500' : 'from-brand-700 to-brand-500'}`}>

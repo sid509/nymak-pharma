@@ -6,11 +6,20 @@ use App\Models\Enquiry;
 use App\Models\ProductCategory;
 use App\Models\SiteSetting;
 use App\Support\I18n;
+use App\Support\ResponsiveImages;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {
+    /**
+     * Admin screens are authenticated tooling, not crawlable content. Their
+     * lazily-loaded rich-text editor intentionally hydrates on the client.
+     *
+     * @var array<int, string>
+     */
+    protected $withoutSsr = ['admin*'];
+
     /**
      * The root template that's loaded on the first page visit.
      *
@@ -50,9 +59,10 @@ class HandleInertiaRequests extends Middleware
                 ->put('logo_uploaded', SiteSetting::where('key', 'logo')->exists())
                 ->all(),
             'nav' => fn () => [
-                'categories' => ProductCategory::orderBy('sort_order')
+                'categories' => ProductCategory::select(['id', 'name', 'slug', 'icon', 'i18n'])
                     ->withCount('products')
-                    ->get(['id', 'name', 'slug', 'icon', 'i18n'])
+                    ->orderBy('sort_order')
+                    ->get()
                     ->map(fn ($c) => [
                         'name' => $c->trans('name'),
                         'href' => SetLocale::url("product/{$c->slug}", app()->getLocale()),
@@ -63,13 +73,15 @@ class HandleInertiaRequests extends Middleware
             // Public-site locale (en/fr/es) - URL prefix via SetLocale.
             'locale' => fn () => app()->getLocale(),
             'i18n' => fn () => I18n::dict(app()->getLocale()),
+            // Metadata for admin images uploaded after this frontend build.
+            'responsiveImages' => fn () => ResponsiveImages::uploadedManifest(),
             // Alternate URLs of this page in every locale (switcher + hreflang).
             'locales' => function () use ($request) {
                 $path = preg_replace('#^(fr|es)(?=/|$)#', '', trim($request->path(), '/')) ?? '';
                 $qs = $request->getQueryString();
 
                 return collect(SetLocale::LOCALES)
-                    ->mapWithKeys(fn ($l) => [$l => SetLocale::url($path, $l).($qs ? "?{$qs}" : '')])
+                    ->mapWithKeys(fn ($l) => [$l => SetLocale::absolute($path, $l).($qs ? "?{$qs}" : '')])
                     ->all();
             },
             'flash' => fn () => [

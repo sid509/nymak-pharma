@@ -1,8 +1,10 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFloppyDisk, faSpinner } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../../Components/FontAwesomeIcon';
+import { faFloppyDisk } from '@fortawesome/free-solid-svg-icons/faFloppyDisk';
+import { faSpinner } from '@fortawesome/free-solid-svg-icons/faSpinner';
 import { Link, useForm } from '@inertiajs/react';
 
 import Field, { inputCls } from '../../../Components/Admin/Field';
+import TranslationFields from '../../../Components/Admin/TranslationFields';
 import AdminLayout from '../../../Layouts/AdminLayout';
 
 export default function SeoForm({ page }) {
@@ -13,6 +15,7 @@ export default function SeoForm({ page }) {
         long_tail_keywords: page.long_tail_keywords || '',
         secondary_keywords: page.secondary_keywords || '',
         og_image: null,
+        i18n: page.i18n ?? {},
         _method: 'PUT',
     });
 
@@ -26,7 +29,7 @@ export default function SeoForm({ page }) {
         <AdminLayout title={`SEO: ${page.label}`}>
             <form onSubmit={submit} className="max-w-2xl space-y-6">
                 <section className="space-y-5 rounded-2xl border border-ink-200 bg-white p-6 sm:p-8">
-                    <p className="text-xs text-ink-400">
+                    <p className="text-xs text-ink-500">
                         Blank fields use the built-in defaults, which are already tuned per page.
                         Titles render as &quot;title | Nymak Pharma&quot;, so keep this field ~35-45
                         chars (full title 50-60). Descriptions: 120-160 chars.
@@ -50,7 +53,7 @@ export default function SeoForm({ page }) {
                     {page.og_image && (
                         <div className="flex items-center gap-3">
                             <img src={`/${page.og_image}`} alt={`${page.title || 'Page'} social share image`} className="h-14 w-24 rounded-lg border border-ink-100 object-cover" />
-                            <p className="text-xs text-ink-400">Current social image. Upload to replace.</p>
+                            <p className="text-xs text-ink-500">Current social image. Upload to replace.</p>
                         </div>
                     )}
                     <div>
@@ -58,10 +61,15 @@ export default function SeoForm({ page }) {
                         <input id="f-og" type="file" accept="image/jpeg,image/png,image/webp"
                                onChange={(e) => set('og_image', e.target.files[0] || null)}
                                className={`${inputCls} file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-brand-800`} />
-                        <p className="mt-1.5 text-xs text-ink-400">1200×630 recommended. Converted to WebP.</p>
+                        <p className="mt-1.5 text-xs text-ink-500">1200×630 recommended. Converted to WebP.</p>
                         {form.errors.og_image && <p className="mt-1.5 text-xs font-semibold text-red-600" role="alert">{form.errors.og_image}</p>}
                     </div>
                 </section>
+
+                <TranslationFields form={form} fields={[
+                    { name: 'meta_title', label: 'Meta title' },
+                    { name: 'meta_description', label: 'Meta description', type: 'textarea', rows: 3 },
+                ]} />
 
                 <div className="flex items-center gap-3">
                     <button type="submit" disabled={form.processing}

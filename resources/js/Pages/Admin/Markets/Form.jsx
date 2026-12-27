@@ -1,5 +1,6 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFloppyDisk, faSpinner } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../../Components/FontAwesomeIcon';
+import { faFloppyDisk } from '@fortawesome/free-solid-svg-icons/faFloppyDisk';
+import { faSpinner } from '@fortawesome/free-solid-svg-icons/faSpinner';
 import { Link, useForm } from '@inertiajs/react';
 
 import Field from '../../../Components/Admin/Field';
@@ -60,7 +61,7 @@ export default function MarketForm({ market = null }) {
                 <section className="space-y-5 rounded-2xl border border-ink-200 bg-white p-6 sm:p-8">
                     <div>
                         <h2 className="text-sm font-bold text-ink-900">Map pin (optional)</h2>
-                        <p className="mt-1 text-xs text-ink-400">
+                        <p className="mt-1 text-xs text-ink-500">
                             Place a pin by coordinates when the market is not a single country (e.g. an island group), or to move the marker off the country centroid.
                         </p>
                     </div>

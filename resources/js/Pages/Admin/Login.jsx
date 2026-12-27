@@ -1,5 +1,6 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faRightToBracket, faSpinner } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../Components/FontAwesomeIcon';
+import { faRightToBracket } from '@fortawesome/free-solid-svg-icons/faRightToBracket';
+import { faSpinner } from '@fortawesome/free-solid-svg-icons/faSpinner';
 import { useForm } from '@inertiajs/react';
 
 import Logo from '../../Components/Logo';
@@ -44,7 +45,7 @@ export default function AdminLogin() {
                         </button>
                     </div>
                 </form>
-                <p className="mt-6 flex items-center justify-center gap-1.5 text-xs font-semibold text-ink-400">
+                <p className="mt-6 flex items-center justify-center gap-1.5 text-xs font-semibold text-ink-500">
                     Crafted by
                     <a href="https://hitee.ai" target="_blank" rel="noopener noreferrer"
                        className="inline-flex items-center transition-opacity hover:opacity-80">

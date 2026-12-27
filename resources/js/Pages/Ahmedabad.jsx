@@ -1,7 +1,13 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight, faBuilding, faEnvelope, faIndustry, faLocationDot, faPhone } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../Components/FontAwesomeIcon';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight';
+import { faBuilding } from '@fortawesome/free-solid-svg-icons/faBuilding';
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons/faEnvelope';
+import { faIndustry } from '@fortawesome/free-solid-svg-icons/faIndustry';
+import { faLocationDot } from '@fortawesome/free-solid-svg-icons/faLocationDot';
+import { faPhone } from '@fortawesome/free-solid-svg-icons/faPhone';
 
 import { Reveal } from '../Components/Motion';
+import ResponsiveImage from '../Components/ResponsiveImage';
 import { ButtonLink, Container, PageHero, SectionHeading } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
 import { useT } from '../i18n/useT';
@@ -79,8 +85,8 @@ export default function Ahmedabad({ seo, offices, content: c }) {
                     <div className="grid items-center gap-10 lg:grid-cols-2">
                         <Reveal>
                             <div className="relative overflow-hidden rounded-2xl shadow-card">
-                                <img src="/images/hero/facility-aerial.webp" alt="Pharma manufacturing company in Ahmedabad: Nymak Pharma works at Mundra, Gujarat"
-                                     width="960" height="640" loading="lazy" className="w-full object-cover" />
+                                <ResponsiveImage src="/images/hero/facility-aerial.webp" alt="Pharma manufacturing company in Ahmedabad: Nymak Pharma works at Mundra, Gujarat"
+                                     sizes="(min-width: 1024px) 600px, 100vw" loading="lazy" className="w-full object-cover" />
                                 <div className="absolute bottom-4 left-4 rounded-xl bg-white/95 px-4 py-2 text-xs font-bold uppercase tracking-wider text-ink-700 shadow-card">
                                     <FontAwesomeIcon style={{ fontSize: 12 }} icon={faIndustry} className="mr-1.5 text-brand-700" aria-hidden />Head Office &amp; Works, Mundra
                                 </div>

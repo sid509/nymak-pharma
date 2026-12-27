@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCircleCheck } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../Components/FontAwesomeIcon';
+import { faCircleCheck } from '@fortawesome/free-solid-svg-icons/faCircleCheck';
 
 import { ButtonLink, Container, PageHero } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';

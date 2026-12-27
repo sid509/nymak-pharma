@@ -1,7 +1,16 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight, faBuilding, faEnvelope, faGlobe, faHandshake, faLocationDot, faPhone, faRoute, faStar } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../Components/FontAwesomeIcon';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight';
+import { faBuilding } from '@fortawesome/free-solid-svg-icons/faBuilding';
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons/faEnvelope';
+import { faGlobe } from '@fortawesome/free-solid-svg-icons/faGlobe';
+import { faHandshake } from '@fortawesome/free-solid-svg-icons/faHandshake';
+import { faLocationDot } from '@fortawesome/free-solid-svg-icons/faLocationDot';
+import { faPhone } from '@fortawesome/free-solid-svg-icons/faPhone';
+import { faRoute } from '@fortawesome/free-solid-svg-icons/faRoute';
+import { faStar } from '@fortawesome/free-solid-svg-icons/faStar';
 import { usePage } from "@inertiajs/react";
 import { Reveal } from '../../Components/Motion';
+import ResponsiveImage from '../../Components/ResponsiveImage';
 import { ButtonLink, Container, CountryFlag, PageHero, SectionHeading, Stat, WhatsAppIcon } from '../../Components/Ui';
 import WorldMap from '../../Components/WorldMap';
 import SiteLayout from '../../Layouts/SiteLayout';
@@ -63,7 +72,7 @@ export default function MarketsIndex({ seo, markets, offices, content }) {
                                         <li key={m.slug}>
                                             <div className={`flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold ${
                                                 m.featured ? 'border-brand-200 bg-brand-50/50 text-ink-800' : 'border-ink-100 bg-white text-ink-700'}`}>
-                                                <CountryFlag iso={m.iso_code} className="h-3.5 w-5 rounded-[2px]" iconClass="h-3.5 w-3.5 text-ink-400" />
+                                                <CountryFlag iso={m.iso_code} className="h-3.5 w-5 rounded-[2px]" iconClass="h-3.5 w-3.5 text-ink-500" />
                                                 {m.name}
                                             </div>
                                         </li>
@@ -122,7 +131,7 @@ export default function MarketsIndex({ seo, markets, offices, content }) {
                                 <h3 className="flex items-start gap-2 t-h4 text-ink-900">
                                     <FontAwesomeIcon style={{ fontSize: 17 }} icon={faBuilding} className="mt-0.5 shrink-0 text-brand-700" aria-hidden />{o.name}
                                 </h3>
-                                {o.image && <img src={`/${o.image}`} alt={`${o.name} logo`} className="mt-4 h-9 w-auto object-contain" loading="lazy" decoding="async" />}
+                                {o.image && <ResponsiveImage src={o.image} alt={`${o.name} logo`} sizes="120px" className="mt-4 h-9 w-auto object-contain" loading="lazy" />}
                                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-600">{o.address}</p>
                                 {o.map_url && (
                                     <a href={o.map_url} target="_blank" rel="noopener noreferrer"

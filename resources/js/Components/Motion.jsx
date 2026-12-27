@@ -46,31 +46,36 @@ export function Reveal({ children, className = '', delay = 0, as: Tag = 'div', v
 }
 
 /**
- * Scroll-progress through an element - 0 at top-of-viewport entry,
- * 1 when the element's bottom reaches the viewport bottom. Used for
- * scroll-driven motion where the scroll relationship carries meaning.
+ * Scroll-linked hero parallax without React re-renders. The scroll handler
+ * writes the transform directly inside a rAF callback, so a wheel event does
+ * not reconcile the rest of the page sixty times per second.
  */
-export function useScrollProgress() {
-    const ref = useRef(null);
-    const [progress, setProgress] = useState(0);
+export function useParallax({ travel = 40, scale = 1.12 } = {}) {
+    const frameRef = useRef(null);
+    const mediaRef = useRef(null);
 
     useEffect(() => {
-        const el = ref.current;
-        if (! el) return;
+        const frame = frameRef.current;
+        const media = mediaRef.current;
+        if (! frame || ! media) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            setProgress(1);
+            media.style.transform = 'none';
             return;
         }
+
         let raf = null;
         const update = () => {
             raf = null;
-            const rect = el.getBoundingClientRect();
+            const rect = frame.getBoundingClientRect();
             const vh = window.innerHeight;
             const total = rect.height + vh * 0.4;
             const done = Math.min(Math.max(vh * 0.9 - rect.top, 0), total);
-            setProgress(done / total);
+            const progress = done / total;
+            const y = Math.round((progress - 0.5) * travel);
+            media.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
         };
         const onScroll = () => { if (! raf) raf = requestAnimationFrame(update); };
+
         update();
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', onScroll);
@@ -79,9 +84,9 @@ export function useScrollProgress() {
             window.removeEventListener('resize', onScroll);
             if (raf) cancelAnimationFrame(raf);
         };
-    }, []);
+    }, [travel, scale]);
 
-    return [ref, progress];
+    return [frameRef, mediaRef];
 }
 
 /** Counts an integer up when scrolled into view. "24+" renders 0→24 then keeps the suffix. */

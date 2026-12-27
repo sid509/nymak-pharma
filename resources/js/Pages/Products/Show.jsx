@@ -1,8 +1,11 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight, faGlobe, faLocationDot } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../Components/FontAwesomeIcon';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight';
+import { faGlobe } from '@fortawesome/free-solid-svg-icons/faGlobe';
+import { faLocationDot } from '@fortawesome/free-solid-svg-icons/faLocationDot';
 import Link from '../../i18n/LocaleLink';
 
 import { ProductCard } from '../../Components/Cards';
+import ResponsiveImage from '../../Components/ResponsiveImage';
 import { Breadcrumbs, ButtonLink, Container } from '../../Components/Ui';
 import SiteLayout from '../../Layouts/SiteLayout';
 import { useT } from '../../i18n/useT';
@@ -29,8 +32,8 @@ export default function ProductsShow({ seo, product, category, related = [], con
                     <div className="grid items-start gap-10 lg:grid-cols-2">
                         <div className="overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-card">
                             {product.image ? (
-                                <img src={`/${product.image}`} alt={`${product.name}, Nymak Pharma ${product.market?.name || ''}`.trim()}
-                                     width="800" height="600" fetchPriority="high"
+                                <ResponsiveImage src={product.image} alt={`${product.name}, Nymak Pharma ${product.market?.name || ''}`.trim()}
+                                     sizes="(min-width: 1024px) 50vw, 100vw" fetchPriority="high"
                                      className="w-full object-contain" />
                             ) : (
                                 <div className="flex aspect-[4/3] items-center justify-center bg-ink-50 text-ink-300">Nymak Pharma</div>

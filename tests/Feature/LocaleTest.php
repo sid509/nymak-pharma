@@ -48,6 +48,12 @@ class LocaleTest extends TestCase
         $this->assertStringContainsString('hreflang="fr"', $html);
         $this->assertStringContainsString('hreflang="es"', $html);
         $this->assertStringContainsString('hreflang="x-default"', $html);
+
+        preg_match_all('#<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">#', $html, $matches);
+        $this->assertNotEmpty($matches[0], 'Expected hreflang alternate links');
+        foreach ($matches[2] as $href) {
+            $this->assertStringStartsWith('http', $href, 'hreflang URLs must be absolute');
+        }
     }
 
     #[Test]
@@ -56,15 +62,15 @@ class LocaleTest extends TestCase
         $this->get('/fr/products')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->where('locale', 'fr')
             ->has('i18n.Contact Us')
-            ->where('locales.en', '/products')
-            ->where('locales.fr', '/fr/products')
-            ->where('locales.es', '/es/products')
+            ->where('locales.en', url('/products'))
+            ->where('locales.fr', url('/fr/products'))
+            ->where('locales.es', url('/es/products'))
         );
 
         $this->get('/products')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->where('locale', 'en')
             ->where('i18n', [])
-            ->where('locales.en', '/products')
+            ->where('locales.en', url('/products'))
         );
     }
 
@@ -97,6 +103,20 @@ class LocaleTest extends TestCase
         $this->get("/es/product/{$product->category->slug}/{$product->slug}")
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->where('product.name', $product->getRawOriginal('name')));
+    }
+
+    #[Test]
+    public function public_props_do_not_serialize_translation_maps_or_unselected_fields(): void
+    {
+        $this->get('/fr')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('categories.0.name', 'Solutés IV')
+            ->missing('categories.0.i18n')
+            ->missing('categories.0.description')
+            ->missing('categories.0.content')
+            ->missing('categories.0.samples.0.i18n')
+            ->missing('posts.0.i18n')
+            ->missing('testimonials.0.i18n')
+        );
     }
 
     #[Test]

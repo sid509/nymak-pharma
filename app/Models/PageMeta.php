@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -10,8 +11,14 @@ use Illuminate\Database\Eloquent\Model;
  */
 class PageMeta extends Model
 {
+    use HasTranslations;
+
     protected $fillable = ['key', 'meta_title', 'meta_description', 'og_image',
-        'focus_keyword', 'long_tail_keywords', 'secondary_keywords'];
+        'focus_keyword', 'long_tail_keywords', 'secondary_keywords', 'i18n'];
+
+    protected $translatable = ['meta_title', 'meta_description'];
+
+    protected $casts = ['i18n' => 'array'];
 
     /** The public pages admins may edit. key => label. */
     public const PAGES = [

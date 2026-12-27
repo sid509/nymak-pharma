@@ -15,9 +15,10 @@ class CategoryController extends Controller
     public function index(): Response
     {
         return Inertia::render('Admin/Categories/Index', [
-            'categories' => ProductCategory::orderBy('sort_order')
+            'categories' => ProductCategory::select(['id', 'name', 'slug', 'icon', 'intro', 'sort_order'])
                 ->withCount('products')
-                ->get(['id', 'name', 'slug', 'icon', 'intro', 'sort_order']),
+                ->orderBy('sort_order')
+                ->get(),
         ]);
     }
 

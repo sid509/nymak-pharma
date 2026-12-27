@@ -1,7 +1,9 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFileLines, faShieldHalved } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../Components/FontAwesomeIcon';
+import { faFileLines } from '@fortawesome/free-solid-svg-icons/faFileLines';
+import { faShieldHalved } from '@fortawesome/free-solid-svg-icons/faShieldHalved';
 
 import Accordion from '../Components/Accordion';
+import ResponsiveImage from '../Components/ResponsiveImage';
 import { useT } from '../i18n/useT';
 import { Container, PageHero, SectionHeading } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
@@ -42,7 +44,7 @@ export default function Quality({ seo, certifications, faqs, content }) {
                             <article key={c.name} className="card-hover flex flex-col rounded-2xl border border-ink-100 bg-white p-7 shadow-card">
                                 <div className="flex h-28 items-center justify-center rounded-xl bg-ink-50 p-4">
                                     {c.image ? (
-                                        <img src={`/${c.image}`} alt={`${c.name} certificate image`} width="160" height="96" loading="lazy"
+                                        <ResponsiveImage src={c.image} alt={`${c.name} certificate image`} sizes="96px" loading="lazy"
                                              className="max-h-24 w-auto object-contain" />
                                     ) : (
                                         <FontAwesomeIcon style={{ fontSize: 44 }} icon={faShieldHalved} className="text-brand-600" aria-hidden />
@@ -60,8 +62,8 @@ export default function Quality({ seo, certifications, faqs, content }) {
                         <div className="mt-12 grid gap-5 sm:grid-cols-2">
                             {certScans.map((c) => (
                                 <figure key={c.label} className="card-hover rounded-2xl border border-ink-100 bg-white p-4 shadow-card">
-                                    <img src={`/${c.image}`} alt={`${c.label}, Nymak Pharma`}
-                                         width="1200" height="1600" loading="lazy"
+                                    <ResponsiveImage src={c.image} alt={`${c.label}, Nymak Pharma`}
+                                         sizes="(min-width: 640px) 50vw, 100vw" loading="lazy"
                                          className="w-full rounded-xl border border-ink-100 object-contain" />
                                     <figcaption className="mt-3 flex items-center gap-2 text-sm font-semibold text-ink-700">
                                         <FontAwesomeIcon style={{ fontSize: 15 }} icon={faFileLines} className="text-brand-600" aria-hidden /> {c.label}

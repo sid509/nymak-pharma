@@ -1,5 +1,9 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight, faBox, faLocationDot, faPills, faShieldHalved } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../Components/FontAwesomeIcon';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight';
+import { faBox } from '@fortawesome/free-solid-svg-icons/faBox';
+import { faLocationDot } from '@fortawesome/free-solid-svg-icons/faLocationDot';
+import { faPills } from '@fortawesome/free-solid-svg-icons/faPills';
+import { faShieldHalved } from '@fortawesome/free-solid-svg-icons/faShieldHalved';
 import Link from '../i18n/LocaleLink';
 
 import { useState } from 'react';
@@ -91,9 +95,9 @@ export default function Inside({ seo, content, stats, timeline, portfolio, categ
                                                 i === active
                                                     ? 'border-brand-700 bg-brand-700 text-white shadow-md shadow-brand-900/20'
                                                     : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300 hover:text-brand-800'}`}>
-                                        <FontAwesomeIcon style={{ fontSize: 14 }} icon={faLocationDot} className={i === active ? 'text-brand-200' : 'text-ink-400'} aria-hidden />
+                                        <FontAwesomeIcon style={{ fontSize: 14 }} icon={faLocationDot} className={i === active ? 'text-brand-200' : 'text-ink-500'} aria-hidden />
                                         {m.name}
-                                        <span className={`ml-auto text-xs font-semibold uppercase tracking-[0.04em] ${i === active ? 'text-brand-200' : 'text-ink-400'}`}>
+                                        <span className={`ml-auto text-xs font-semibold uppercase tracking-[0.04em] ${i === active ? 'text-brand-200' : 'text-ink-500'}`}>
                                             {m.region}
                                         </span>
                                     </button>
@@ -163,7 +167,7 @@ export default function Inside({ seo, content, stats, timeline, portfolio, categ
                                         </span>
                                     </span>
                                     <span className="flex shrink-0 items-center gap-3">
-                                        <span className="text-xs font-semibold uppercase tracking-[0.04em] text-ink-400">{t('{n} items', { n: c.products_count })}</span>
+                                        <span className="text-xs font-semibold uppercase tracking-[0.04em] text-ink-500">{t('{n} items', { n: c.products_count })}</span>
                                         <FontAwesomeIcon style={{ fontSize: 16 }} icon={faArrowRight} className="text-ink-300 transition-transform group-hover:translate-x-1 group-hover:text-brand-700" aria-hidden />
                                     </span>
                                 </Link>

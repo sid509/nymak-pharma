@@ -1,11 +1,23 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight, faArrowTrendUp, faAward, faBoxesStacked, faCircleCheck, faGlobe, faHeartPulse, faIndustry, faLocationDot, faPills, faQuoteLeft, faXmark } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../Components/FontAwesomeIcon';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight';
+import { faArrowTrendUp } from '@fortawesome/free-solid-svg-icons/faArrowTrendUp';
+import { faAward } from '@fortawesome/free-solid-svg-icons/faAward';
+import { faBoxesStacked } from '@fortawesome/free-solid-svg-icons/faBoxesStacked';
+import { faCircleCheck } from '@fortawesome/free-solid-svg-icons/faCircleCheck';
+import { faGlobe } from '@fortawesome/free-solid-svg-icons/faGlobe';
+import { faHeartPulse } from '@fortawesome/free-solid-svg-icons/faHeartPulse';
+import { faIndustry } from '@fortawesome/free-solid-svg-icons/faIndustry';
+import { faLocationDot } from '@fortawesome/free-solid-svg-icons/faLocationDot';
+import { faPills } from '@fortawesome/free-solid-svg-icons/faPills';
+import { faQuoteLeft } from '@fortawesome/free-solid-svg-icons/faQuoteLeft';
+import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import { usePage } from '@inertiajs/react';
 import Link from '../i18n/LocaleLink';
 import { useEffect, useState } from 'react';
 
-import { Reveal, useScrollProgress } from '../Components/Motion';
+import { Reveal, useParallax } from '../Components/Motion';
 import Accordion from '../Components/Accordion';
+import ResponsiveImage from '../Components/ResponsiveImage';
 import { CategoryCard, CategoryIcon, PostCard, ProductCard } from '../Components/Cards';
 import { ButtonLink, Container, CountryFlag, SectionHeading, Stat, WhatsAppIcon } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
@@ -19,8 +31,7 @@ import { useT } from '../i18n/useT';
 export default function Home({ seo, categories, featuredProducts = [], testimonials, certifications, posts, faqs, stats, clients = [], markets = [], content: c }) {
     const { t } = useT();
     const { site } = usePage().props;
-    const [parallaxRef, parallax] = useScrollProgress();
-    const parallaxY = Math.round((parallax - 0.5) * 40); // ±20px drift; stays inside the image's overscan
+    const [parallaxRef, parallaxMediaRef] = useParallax();
     const [segment, setSegment] = useState(0);
     const [activeCert, setActiveCert] = useState(null);
     const activeCat = categories[segment] || categories[0];
@@ -44,10 +55,10 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
             {/* Hero - full-bleed facility image, blended by a directional scrim + bottom fade */}
             <section ref={parallaxRef} className="relative overflow-hidden">
                 {/* Image drifts gently on scroll (±20px, covered by the 12% overscan) */}
-                <div className="absolute inset-0 will-change-transform"
-                     style={{ transform: `translateY(${parallaxY}px) scale(1.12)` }}>
-                    <img src={`/${c.hero_image}`} alt="Pharma manufacturers in India: Nymak Pharma facility, Mundra, Gujarat"
-                         width="1920" height="1280" fetchPriority="high"
+                <div ref={parallaxMediaRef} className="absolute inset-0 will-change-transform"
+                     style={{ transform: 'translate3d(0, -20px, 0) scale(1.12)' }}>
+                    <ResponsiveImage src={c.hero_image} alt="Pharma manufacturers in India: Nymak Pharma facility, Mundra, Gujarat"
+                         sizes="100vw" fetchPriority="high"
                          className="h-full w-full object-cover" />
                 </div>
                 {/* Scrim - dark on the text side, thinning right so the photo reads through */}
@@ -58,9 +69,9 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                 <Container className="relative flex min-h-[30rem] items-center py-24 sm:min-h-[34rem] sm:py-28 lg:min-h-[38rem] lg:py-32">
                     <div className="enter max-w-2xl">
                         {whoGmpCertification?.image ? (
-                            <button type="button" onClick={() => setActiveCert(whoGmpCertification)} aria-label={t('View WHO-GMP certificate')}
+                            <button type="button" onClick={() => setActiveCert(whoGmpCertification)}
                                     className="group inline-flex items-center gap-3 rounded-xl border border-white/30 bg-white/95 p-2 pr-4 text-left shadow-card backdrop-blur-sm transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                                <img src={`/${whoGmpCertification.image}`} alt="" width="96" height="128"
+                                <ResponsiveImage src={whoGmpCertification.image} alt="" sizes="44px"
                                      className="h-14 w-11 rounded-md border border-ink-100 object-cover object-top" />
                                 <span>
                                     <span className="block text-[0.65rem] font-bold uppercase tracking-[0.08em] text-brand-700">{t('WHO-GMP certified')}</span>
@@ -138,8 +149,8 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                             {c.about_image && c.about_image !== c.hero_image ? (
                                 <>
                                     <Reveal variant="media" className="rounded-2xl shadow-card">
-                                        <img src={`/${c.about_image}`} alt="Nymak Pharma plant, Mundra, pharma manufacturers in India"
-                                             width="960" height="640" loading="lazy"
+                                        <ResponsiveImage src={c.about_image} alt="Nymak Pharma plant, Mundra, pharma manufacturers in India"
+                                             sizes="(min-width: 1024px) 600px, 100vw" loading="lazy"
                                              className="w-full object-cover" />
                                     </Reveal>
                                     <div className="absolute -bottom-5 -left-4 rounded-2xl bg-brand-700 px-5 py-4 text-white shadow-card sm:-left-6">
@@ -224,7 +235,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                                         </span>
                                         <div className="min-w-0 flex-1">
                                             <h3 className={`t-h4 truncate transition-colors ${segment === i ? 'text-ink-950' : 'text-ink-800 group-hover:text-ink-950'}`}>{cat.name}</h3>
-                                            <p className="mt-0.5 t-caption tabular-nums text-ink-400">{cat.products_count} products</p>
+                                            <p className="mt-0.5 t-caption tabular-nums text-ink-500">{cat.products_count} products</p>
                                         </div>
                                         <FontAwesomeIcon style={{ fontSize: 18 }} icon={faArrowRight} aria-hidden
                                             className={`shrink-0 transition-[opacity,transform] duration-200 ${
@@ -249,7 +260,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                                             {activeCat.samples.map((s) => (
                                                 <Link key={s.slug} href={`/product/${activeCat.slug}/${s.slug}`} title={s.name}
                                                       className="group/thumb">
-                                                    <img src={`/${s.image}`} alt={s.name} width="96" height="96" loading="lazy"
+                                                    <ResponsiveImage src={s.image} alt={s.name} sizes="56px" loading="lazy"
                                                          className="h-14 w-14 rounded-xl border border-white/15 bg-white object-contain p-1.5 transition-[transform,border-color] duration-200 ease-out group-hover/thumb:-translate-y-0.5 group-hover/thumb:border-white/40" />
                                                 </Link>
                                             ))}
@@ -312,7 +323,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                                         <button key={cert.name} type="button" onClick={() => setActiveCert(cert)} tabIndex={track === 1 ? -1 : 0}
                                                 className="card-hover flex w-72 shrink-0 cursor-pointer flex-col items-center rounded-2xl border border-ink-100 bg-white px-10 py-10 text-center shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:w-80">
                                             {cert.image ? (
-                                                <img src={`/${cert.image}`} alt={track === 0 ? `${cert.name} certification` : ''} width="240" height="240" loading="lazy"
+                                                <ResponsiveImage src={cert.image} alt={track === 0 ? `${cert.name} certification` : ''} sizes="144px" loading="lazy"
                                                      className="h-36 w-auto object-contain" />
                                             ) : (
                                                 <FontAwesomeIcon style={{ fontSize: 64 }} icon={faAward} className="text-brand-600" aria-hidden />
@@ -433,8 +444,8 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                             {[0, 1].map((track) => (
                                 <div key={track} className="marquee-track marquee-track--clients" aria-hidden={track === 1}>
                                     {clients.map((cl) => (
-                                        <img key={cl.name} src={`/${cl.image}`} alt={track === 0 ? `${cl.name}, Nymak Pharma client` : ''}
-                                             width="280" height="160" loading="lazy"
+                                        <ResponsiveImage key={cl.name} src={cl.image} alt={track === 0 ? `${cl.name}, Nymak Pharma client` : ''}
+                                             sizes="280px" loading="lazy"
                                              className="h-24 w-auto shrink-0 object-contain opacity-90 transition-opacity hover:opacity-100 sm:h-30" />
                                     ))}
                                 </div>
@@ -514,7 +525,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                         </button>
                         <div className="flex min-h-72 items-center justify-center rounded-xl bg-ink-50 p-5">
                             {activeCert.image ? (
-                                <img src={`/${activeCert.image}`} alt={`${activeCert.name} certificate`} width="900" height="900"
+                                <ResponsiveImage src={activeCert.image} alt={`${activeCert.name} certificate`} sizes="(min-width: 768px) 720px, calc(100vw - 2rem)"
                                      className="max-h-[62vh] w-auto max-w-full object-contain" />
                             ) : (
                                 <FontAwesomeIcon style={{ fontSize: 96 }} icon={faAward} className="text-brand-600" aria-hidden />

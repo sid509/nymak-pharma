@@ -1,5 +1,6 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFloppyDisk, faSpinner } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../../Components/FontAwesomeIcon';
+import { faFloppyDisk } from '@fortawesome/free-solid-svg-icons/faFloppyDisk';
+import { faSpinner } from '@fortawesome/free-solid-svg-icons/faSpinner';
 import { Link, useForm } from '@inertiajs/react';
 
 import Field, { inputCls } from '../../../Components/Admin/Field';
@@ -73,7 +74,7 @@ export default function ProductForm({ product = null, categories, markets }) {
                     {product?.image && (
                         <div className="flex items-center gap-3">
                             <img src={`/${product.image}`} alt={`${product.name || 'Product'} image`} className="h-16 w-16 rounded-lg border border-ink-100 bg-white object-contain" />
-                            <p className="text-xs text-ink-400">Current image. Upload a new one to replace it.</p>
+                            <p className="text-xs text-ink-500">Current image. Upload a new one to replace it.</p>
                         </div>
                     )}
                     <div>
@@ -81,7 +82,7 @@ export default function ProductForm({ product = null, categories, markets }) {
                         <input id="f-image" type="file" accept="image/jpeg,image/png,image/webp"
                                onChange={(e) => set('image', e.target.files[0] || null)}
                                className={`${inputCls} file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-ink-800`} />
-                        <p className="mt-1.5 text-xs text-ink-400">JPEG, PNG or WebP up to 20 MB, stored as high-quality WebP.</p>
+                        <p className="mt-1.5 text-xs text-ink-500">JPEG, PNG or WebP up to 20 MB, stored as high-quality WebP.</p>
                         {form.errors.image && <p className="mt-1.5 text-xs font-semibold text-red-600" role="alert">{form.errors.image}</p>}
                     </div>
                     <div className="grid gap-5 sm:grid-cols-2">
@@ -92,7 +93,7 @@ export default function ProductForm({ product = null, categories, markets }) {
 
                 <section className="space-y-5 rounded-2xl border border-ink-200 bg-white p-6 sm:p-8">
                     <h2 className="text-sm font-bold uppercase tracking-wider text-ink-500">SEO</h2>
-                    <p className="-mt-2 text-xs text-ink-400">Leave blank to auto-derive from name and description.</p>
+                    <p className="-mt-2 text-xs text-ink-500">Leave blank to auto-derive from name and description.</p>
                     {f('meta_title', 'Meta title', { help: `${(form.data.meta_title || '').length}/70` })}
                     {f('meta_description', 'Meta description', { type: 'textarea', rows: 2, help: `${(form.data.meta_description || '').length}/200` })}
                 </section>

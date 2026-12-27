@@ -18,7 +18,7 @@ export default function TranslationFields({ fields, form, data }) {
         <section className="space-y-6 rounded-2xl border border-ink-200 bg-white p-6 sm:p-8">
             <div>
                 <h2 className="text-sm font-bold uppercase tracking-wider text-ink-500">Translations</h2>
-                <p className="mt-1 text-xs text-ink-400">
+                <p className="mt-1 text-xs text-ink-500">
                     Optional French and Spanish versions shown on the /fr and /es site.
                     Leave a field blank to fall back to the English text above.
                 </p>

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import WorldMap, { placeMarkets } from '../../resources/js/Components/WorldMap';
+import WorldMap, { placeMarkets, projectNaturalEarth } from '../../resources/js/Components/WorldMap';
 import { countryName, numericId } from '../../resources/js/data/countries';
 
 const markets = [
@@ -22,25 +22,24 @@ describe('countries lookup', () => {
 });
 
 describe('placeMarkets', () => {
-    it('resolves ISO markets to a country + geo centroid, and coordinate markets to their point', () => {
+    it('resolves ISO markets to projected centroids and coordinate markets to projected points', () => {
         const placed = placeMarkets(markets);
         const sl = placed.find((m) => m.slug === 'sierra-leone');
         const sp = placed.find((m) => m.slug === 'south-pacific');
 
-        expect(sl.countryId).toBe('694');
-        expect(sl.point).toHaveLength(2); // Sierra Leone centroid, ≈ [-11.8, 8.5]
-        expect(sl.point[0]).toBeGreaterThan(-14);
-        expect(sl.point[0]).toBeLessThan(-8);
-        expect(sp.countryId).toBeNull();
-        expect(sp.point).toEqual([178, -17.7]);
+        expect(sl.point).toHaveLength(2);
+        expect(sl.point[0]).toBeGreaterThan(440);
+        expect(sl.point[0]).toBeLessThan(490);
+        expect(sl.point[1]).toBeGreaterThan(260);
+        expect(sl.point[1]).toBeLessThan(310);
+        expect(sp.point).toEqual(projectNaturalEarth([178, -17.7]));
     });
 
     it('explicit coordinates override the country centroid', () => {
         const [a] = placeMarkets([{ ...markets[1] }]);
         const [b] = placeMarkets([{ ...markets[1], latitude: 0, longitude: 0 }]);
         expect(a.point).not.toEqual(b.point);
-        expect(b.point).toEqual([0, 0]);
-        expect(b.countryId).toBe('566');
+        expect(b.point).toEqual(projectNaturalEarth([0, 0]));
     });
 });
 

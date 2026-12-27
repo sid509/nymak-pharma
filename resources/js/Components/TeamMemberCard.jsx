@@ -1,4 +1,5 @@
 import Link from '../i18n/LocaleLink';
+import ResponsiveImage from './ResponsiveImage';
 
 const initials = (name) => name.replace('Mr. ', '').replace('Ms. ', '').split(' ').map((w) => w[0]).slice(0, 2).join('');
 
@@ -6,7 +7,7 @@ const initials = (name) => name.replace('Mr. ', '').replace('Ms. ', '').split(' 
 export default function TeamMemberCard({ m }) {
     const member = { ...m, initials: m.initials || initials(m.name) };
     const portrait = member.photo ? (
-        <img src={`/${member.photo}`} alt={member.name} width="224" height="224" loading="lazy"
+        <ResponsiveImage src={member.photo} alt={member.name} sizes="112px" loading="lazy"
              className="h-28 w-28 rounded-full object-cover object-top" />
     ) : (
         <span className="flex h-28 w-28 items-center justify-center rounded-full bg-brand-700 text-3xl font-bold text-white">{member.initials}</span>

@@ -1,8 +1,14 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBuilding, faClock, faDownload, faEnvelope, faLocationDot, faPhone } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../Components/FontAwesomeIcon';
+import { faBuilding } from '@fortawesome/free-solid-svg-icons/faBuilding';
+import { faClock } from '@fortawesome/free-solid-svg-icons/faClock';
+import { faDownload } from '@fortawesome/free-solid-svg-icons/faDownload';
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons/faEnvelope';
+import { faLocationDot } from '@fortawesome/free-solid-svg-icons/faLocationDot';
+import { faPhone } from '@fortawesome/free-solid-svg-icons/faPhone';
 import { usePage } from '@inertiajs/react';
 
 import EnquiryForm from '../Components/EnquiryForm';
+import ResponsiveImage from '../Components/ResponsiveImage';
 import { Container, PageHero, WhatsAppIcon } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
 import { useT } from '../i18n/useT';
@@ -92,7 +98,7 @@ export default function Contact({ seo, offices, products, selectedProduct, formS
                                     <h3 className="flex items-center gap-2 text-sm font-semibold text-ink-900">
                                         <FontAwesomeIcon style={{ fontSize: 15 }} icon={faBuilding} className="text-brand-700" aria-hidden />{officeName(o.name)}
                                     </h3>
-                                    {o.image && <img src={`/${o.image}`} alt={`${o.name} logo`} className="mt-3 h-8 w-auto object-contain" loading="lazy" decoding="async" />}
+                                    {o.image && <ResponsiveImage src={o.image} alt={`${o.name} logo`} sizes="110px" className="mt-3 h-8 w-auto object-contain" loading="lazy" />}
                                     <p className="mt-2 text-sm leading-relaxed text-ink-600">{o.address}</p>
                                     {embedUrl && (
                                         <div className="mt-3 overflow-hidden rounded-xl border border-ink-200 bg-ink-50">

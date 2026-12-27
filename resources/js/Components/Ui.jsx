@@ -1,5 +1,6 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChevronRight, faGlobe } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from './FontAwesomeIcon';
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons/faChevronRight';
+import { faGlobe } from '@fortawesome/free-solid-svg-icons/faGlobe';
 import Link from '../i18n/LocaleLink';
 import { useT } from '../i18n/useT';
 import { useState } from 'react';

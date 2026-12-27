@@ -4,7 +4,7 @@ import { lazy, Suspense } from 'react';
 const RichText = lazy(() => import('./RichText'));
 const richtextFallback = <div className="min-h-[17rem] animate-pulse rounded-lg border border-ink-200 bg-ink-50" aria-hidden />;
 
-export const inputCls = 'w-full rounded-lg border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100';
+export const inputCls = 'w-full rounded-lg border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-500 transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100';
 const labelCls = 'mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-600';
 
 /**
@@ -21,7 +21,7 @@ export default function Field({ field, value, error, onChange }) {
                            className="h-4 w-4 rounded border-ink-300 text-brand-700 focus:ring-brand-500" />
                     {label}
                 </label>
-                {help && <p className="mt-1 text-xs text-ink-400">{help}</p>}
+                {help && <p className="mt-1 text-xs text-ink-500">{help}</p>}
                 {error && <p className="mt-1.5 text-xs font-semibold text-red-600" role="alert">{error}</p>}
             </div>
         );
@@ -42,7 +42,7 @@ export default function Field({ field, value, error, onChange }) {
                 <input id={`f-${name}`} type="file" accept="application/pdf"
                        onChange={(e) => onChange(name, e.target.files[0] || null)}
                        className={`${inputCls} file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-brand-800`} />
-                <p className="mt-1.5 text-xs text-ink-400">{help || 'PDF up to 10 MB.'}</p>
+                <p className="mt-1.5 text-xs text-ink-500">{help || 'PDF up to 10 MB.'}</p>
                 {error && <p className="mt-1.5 text-xs font-semibold text-red-600" role="alert">{error}</p>}
             </div>
         );
@@ -59,13 +59,13 @@ export default function Field({ field, value, error, onChange }) {
                 {current && (
                     <div className="mb-2 flex items-center gap-3">
                         <img src={`/${current}`} alt={`Current ${String(label).toLowerCase()}`} className="h-14 w-14 rounded-lg border border-ink-100 bg-white object-contain" />
-                        <p className="text-xs text-ink-400">Current image. Choose a file to replace.</p>
+                        <p className="text-xs text-ink-500">Current image. Choose a file to replace.</p>
                     </div>
                 )}
                 <input id={`f-${name}`} type="file" accept="image/jpeg,image/png,image/webp"
                        onChange={(e) => onChange(name, e.target.files[0] || null)}
                        className={`${inputCls} file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-brand-800`} />
-                <p className="mt-1.5 text-xs text-ink-400">{help || 'JPEG, PNG or WebP up to 20 MB, stored as high-quality WebP.'}</p>
+                <p className="mt-1.5 text-xs text-ink-500">{help || 'JPEG, PNG or WebP up to 20 MB, stored as high-quality WebP.'}</p>
                 {error && <p className="mt-1.5 text-xs font-semibold text-red-600" role="alert">{error}</p>}
             </div>
         );
@@ -93,7 +93,7 @@ export default function Field({ field, value, error, onChange }) {
                 {label}{required && <span className="ml-0.5 text-red-600" aria-hidden>*</span>}
             </label>
             {control}
-            {help && <p className="mt-1.5 text-xs text-ink-400">{help}</p>}
+            {help && <p className="mt-1.5 text-xs text-ink-500">{help}</p>}
             {error && <p className="mt-1.5 text-xs font-semibold text-red-600" role="alert">{error}</p>}
         </div>
     );

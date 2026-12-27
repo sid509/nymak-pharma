@@ -40,7 +40,7 @@ export default function ProductsIndex({ products, categories, filters }) {
                         </td>
                         <td className="px-4 py-3">
                             <p className="font-semibold text-ink-900">{p.name}</p>
-                            {p.therapeutic_group && <p className="text-xs text-ink-400">{p.therapeutic_group}</p>}
+                            {p.therapeutic_group && <p className="text-xs text-ink-500">{p.therapeutic_group}</p>}
                         </td>
                         <td className="px-4 py-3 text-sm text-ink-600">{p.category?.name}</td>
                         <td className="px-4 py-3 text-sm text-ink-600">{p.strength || '-'}</td>

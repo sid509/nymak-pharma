@@ -1,5 +1,21 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBars, faBox, faCircleCheck, faCircleQuestion, faFileLines, faGaugeHigh, faGear, faGlobe, faInbox, faMagnifyingGlass, faNewspaper, faQuoteLeft, faRightFromBracket, faTag, faTimeline, faUsers, faXmark } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../Components/FontAwesomeIcon';
+import { faBars } from '@fortawesome/free-solid-svg-icons/faBars';
+import { faBox } from '@fortawesome/free-solid-svg-icons/faBox';
+import { faCircleCheck } from '@fortawesome/free-solid-svg-icons/faCircleCheck';
+import { faCircleQuestion } from '@fortawesome/free-solid-svg-icons/faCircleQuestion';
+import { faFileLines } from '@fortawesome/free-solid-svg-icons/faFileLines';
+import { faGaugeHigh } from '@fortawesome/free-solid-svg-icons/faGaugeHigh';
+import { faGear } from '@fortawesome/free-solid-svg-icons/faGear';
+import { faGlobe } from '@fortawesome/free-solid-svg-icons/faGlobe';
+import { faInbox } from '@fortawesome/free-solid-svg-icons/faInbox';
+import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons/faMagnifyingGlass';
+import { faNewspaper } from '@fortawesome/free-solid-svg-icons/faNewspaper';
+import { faQuoteLeft } from '@fortawesome/free-solid-svg-icons/faQuoteLeft';
+import { faRightFromBracket } from '@fortawesome/free-solid-svg-icons/faRightFromBracket';
+import { faTag } from '@fortawesome/free-solid-svg-icons/faTag';
+import { faTimeline } from '@fortawesome/free-solid-svg-icons/faTimeline';
+import { faUsers } from '@fortawesome/free-solid-svg-icons/faUsers';
+import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import { Link, router, usePage } from '@inertiajs/react';
 
 import { useEffect, useState } from 'react';

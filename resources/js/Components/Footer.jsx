@@ -1,5 +1,8 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowUpRightFromSquare, faEnvelope, faLocationDot, faPhone } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from './FontAwesomeIcon';
+import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons/faArrowUpRightFromSquare';
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons/faEnvelope';
+import { faLocationDot } from '@fortawesome/free-solid-svg-icons/faLocationDot';
+import { faPhone } from '@fortawesome/free-solid-svg-icons/faPhone';
 import { usePage } from '@inertiajs/react';
 import Link from '../i18n/LocaleLink';
 
@@ -25,7 +28,7 @@ export default function Footer() {
                 <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
                     {/* Brand + NAP */}
                     <div>
-                        <Link href="/" aria-label="Nymak Pharma home"><Logo light /></Link>
+                        <Link href="/"><Logo light />{' '}<span className="sr-only">{t('Home')}</span></Link>
                         <p className="mt-4 text-sm leading-relaxed text-ink-300">
                             {t('25+ years of efficacy-driven lifecare. WHO-GMP certified pharmaceutical manufacturer and exporter serving 24+ countries.')}
                         </p>

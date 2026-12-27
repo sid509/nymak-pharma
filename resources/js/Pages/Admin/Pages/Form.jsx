@@ -1,5 +1,6 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFloppyDisk, faSpinner } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../../Components/FontAwesomeIcon';
+import { faFloppyDisk } from '@fortawesome/free-solid-svg-icons/faFloppyDisk';
+import { faSpinner } from '@fortawesome/free-solid-svg-icons/faSpinner';
 import { Link, useForm } from '@inertiajs/react';
 
 import Field, { inputCls } from '../../../Components/Admin/Field';
@@ -31,7 +32,7 @@ function JourneyPartnerLogoFields({ partners, form }) {
     return (
         <section className="mt-3 rounded-xl border border-ink-200 bg-ink-50/60 p-4" aria-labelledby="journey-partner-logos-heading">
             <h2 id="journey-partner-logos-heading" className="text-xs font-bold uppercase tracking-wider text-ink-600">Affiliate company logos</h2>
-            <p className="mt-1 text-xs text-ink-400">
+            <p className="mt-1 text-xs text-ink-500">
                 Optional logos shown above the Our Journey timeline. Upload a replacement or remove the current logo, then save page content.
             </p>
             {partners.length === 0 ? (
@@ -58,7 +59,7 @@ function JourneyPartnerLogoFields({ partners, form }) {
                                         </span>
                                         <div className="min-w-0">
                                             <p className="truncate text-sm font-semibold text-ink-900">{name}</p>
-                                            <p className="text-xs text-ink-400">Shown in the Our Journey companies row</p>
+                                            <p className="text-xs text-ink-500">Shown in the Our Journey companies row</p>
                                         </div>
                                     </div>
                                     <div className="sm:w-64">
@@ -135,7 +136,7 @@ export default function PageForm({ page, fields, values, stored, i18nValues = {}
     return (
         <AdminLayout title={`Content: ${page.label}`}>
             <form onSubmit={submit} className="max-w-3xl space-y-5 rounded-2xl border border-ink-200 bg-white p-6 sm:p-8">
-                <p className="text-xs text-ink-400">
+                <p className="text-xs text-ink-500">
                     Changes publish immediately to the live page. Clear a text field to restore its default.
                     Where you see <code className="rounded bg-ink-50 px-1">{'{category}'}</code> or <code className="rounded bg-ink-50 px-1">{'{count}'}</code>, the live page fills in the real value.
                     FR/ES fields are optional; blank falls back to English.

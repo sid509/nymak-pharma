@@ -1,7 +1,16 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBox, faCircleCheck, faClipboardCheck, faFileCircleCheck, faFlask, faLocationDot, faMicroscope, faShip, faWarehouse } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../Components/FontAwesomeIcon';
+import { faBox } from '@fortawesome/free-solid-svg-icons/faBox';
+import { faCircleCheck } from '@fortawesome/free-solid-svg-icons/faCircleCheck';
+import { faClipboardCheck } from '@fortawesome/free-solid-svg-icons/faClipboardCheck';
+import { faFileCircleCheck } from '@fortawesome/free-solid-svg-icons/faFileCircleCheck';
+import { faFlask } from '@fortawesome/free-solid-svg-icons/faFlask';
+import { faLocationDot } from '@fortawesome/free-solid-svg-icons/faLocationDot';
+import { faMicroscope } from '@fortawesome/free-solid-svg-icons/faMicroscope';
+import { faShip } from '@fortawesome/free-solid-svg-icons/faShip';
+import { faWarehouse } from '@fortawesome/free-solid-svg-icons/faWarehouse';
 
 import { Reveal } from '../Components/Motion';
+import ResponsiveImage from '../Components/ResponsiveImage';
 import { ButtonLink, Container, PageHero, SectionHeading } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
 import { useT } from '../i18n/useT';
@@ -33,8 +42,8 @@ export default function Manufacturing({ seo, content }) {
                     </div>
                     <div className="lg:sticky lg:top-28">
                         <Reveal variant="media" className="rounded-2xl shadow-card">
-                            <img src={`/${content.facility_image}`} alt="Drug manufacturing companies in India: Nymak Pharma facility, Port Biz Industrial Park, Mundra"
-                                 width="960" height="640" loading="lazy"
+                            <ResponsiveImage src={content.facility_image} alt="Drug manufacturing companies in India: Nymak Pharma facility, Port Biz Industrial Park, Mundra"
+                                 sizes="(min-width: 1024px) 600px, 100vw" loading="lazy"
                                  className="w-full object-cover" />
                         </Reveal>
                         {/* Mundra fact panel - certifications, logistics and location

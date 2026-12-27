@@ -8,7 +8,8 @@ import react from '@vitejs/plugin-react';
 // The standalone SSR server (php artisan inertia:start-ssr) answers /render;
 // bridge the two so server-side rendering still runs for Pest tests and any
 // local SSR checks. Browsers shouldn't hydrate this markup (dev React ≠ the
-// prod React inside bootstrap/ssr), so keep INERTIA_SSR_ENABLED=false in .env.
+// prod React inside bootstrap/ssr), so normal local development keeps
+// INERTIA_SSR_ENABLED=false in .env.
 const inertiaSsrProxy = () => ({
     name: 'inertia-ssr-proxy',
     configureServer(server) {

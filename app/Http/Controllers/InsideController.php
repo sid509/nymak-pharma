@@ -55,9 +55,10 @@ class InsideController extends Controller
                     'fit' => $j->fit,
                 ]),
             'portfolio' => $portfolio,
-            'categories' => ProductCategory::orderBy('sort_order')
+            'categories' => ProductCategory::select(['name', 'slug', 'intro', 'i18n'])
                 ->withCount('products')
-                ->get(['name', 'slug', 'intro', 'i18n']),
+                ->orderBy('sort_order')
+                ->get(),
             'leadership' => TeamMember::where('is_leadership', true)->orderBy('sort_order')
                 ->get(['name', 'slug', 'role', 'photo', 'bio', 'i18n'])
                 ->map(fn ($m) => [

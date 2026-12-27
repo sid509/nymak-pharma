@@ -1,7 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faAward, faBox, faBuilding, faChevronLeft, faChevronRight, faCircleCheck, faDroplet, faFileCircleCheck, faFlask, faGlobe, faLocationDot, faMicroscope, faSeedling, faShieldHalved, faShip, faSyringe, faTag, faWarehouse } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from './FontAwesomeIcon';
+import { faAward } from '@fortawesome/free-solid-svg-icons/faAward';
+import { faBox } from '@fortawesome/free-solid-svg-icons/faBox';
+import { faBuilding } from '@fortawesome/free-solid-svg-icons/faBuilding';
+import { faChevronLeft } from '@fortawesome/free-solid-svg-icons/faChevronLeft';
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons/faChevronRight';
+import { faCircleCheck } from '@fortawesome/free-solid-svg-icons/faCircleCheck';
+import { faDroplet } from '@fortawesome/free-solid-svg-icons/faDroplet';
+import { faFileCircleCheck } from '@fortawesome/free-solid-svg-icons/faFileCircleCheck';
+import { faFlask } from '@fortawesome/free-solid-svg-icons/faFlask';
+import { faGlobe } from '@fortawesome/free-solid-svg-icons/faGlobe';
+import { faLocationDot } from '@fortawesome/free-solid-svg-icons/faLocationDot';
+import { faMicroscope } from '@fortawesome/free-solid-svg-icons/faMicroscope';
+import { faSeedling } from '@fortawesome/free-solid-svg-icons/faSeedling';
+import { faShieldHalved } from '@fortawesome/free-solid-svg-icons/faShieldHalved';
+import { faShip } from '@fortawesome/free-solid-svg-icons/faShip';
+import { faSyringe } from '@fortawesome/free-solid-svg-icons/faSyringe';
+import { faTag } from '@fortawesome/free-solid-svg-icons/faTag';
+import { faWarehouse } from '@fortawesome/free-solid-svg-icons/faWarehouse';
 import { Reveal } from './Motion';
+import ResponsiveImage from './ResponsiveImage';
 import { useT } from '../i18n/useT';
 
 const ICONS = { faAward, faBox, faBuilding, faCircleCheck, faDroplet, faFileCircleCheck, faFlask, faGlobe, faLocationDot, faMicroscope, faSeedling, faShieldHalved, faShip, faSyringe, faTag, faWarehouse };
@@ -60,7 +78,7 @@ export default function JourneyTimeline({ items, partners = [] }) {
                     {partners.map((p) => (
                         <li key={p.name}>
                             {p.image
-                                ? <img src={`/${p.image}`} alt={`${p.name} logo`} loading="lazy" decoding="async" />
+                                ? <ResponsiveImage src={p.image} alt={`${p.name} logo`} sizes="120px" loading="lazy" />
                                 : <span className="journey-partner-mark" aria-hidden>{p.name.charAt(0)}</span>}
                             <span className={p.image ? 'sr-only' : ''}>{p.name}</span>
                         </li>
@@ -95,7 +113,7 @@ export default function JourneyTimeline({ items, partners = [] }) {
                                             {photos.length === 0 ? (
                                                 <span className="journey-icon-tile"><FontAwesomeIcon icon={FaIcon} aria-hidden /></span>
                                             ) : photos.map((src, pi) => (
-                                                <img key={src} src={`/${src}`} alt={pi === 0 ? `${item.title}, ${item.year}` : ''} loading="lazy" decoding="async"
+                                                <ResponsiveImage key={src} src={src} alt={pi === 0 ? `${item.title}, ${item.year}` : ''} sizes="216px" loading="lazy"
                                                     className={item.fit === 'contain' ? 'journey-img-contain' : ''} />
                                             ))}
                                         </div>

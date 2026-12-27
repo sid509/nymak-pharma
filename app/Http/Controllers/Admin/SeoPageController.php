@@ -52,6 +52,7 @@ class SeoPageController extends Controller
                 'long_tail_keywords' => $seoPage->long_tail_keywords,
                 'secondary_keywords' => $seoPage->secondary_keywords,
                 'og_image' => $seoPage->og_image,
+                'i18n' => $seoPage->i18n ?? [],
             ],
         ]);
     }
@@ -65,6 +66,11 @@ class SeoPageController extends Controller
             'long_tail_keywords' => ['nullable', 'string', 'max:500'],
             'secondary_keywords' => ['nullable', 'string', 'max:500'],
             'og_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.ImageUpload::MAX_UPLOAD_KB],
+            'i18n' => ['sometimes', 'array'],
+            'i18n.fr.meta_title' => ['nullable', 'string', 'max:70'],
+            'i18n.fr.meta_description' => ['nullable', 'string', 'max:300'],
+            'i18n.es.meta_title' => ['nullable', 'string', 'max:70'],
+            'i18n.es.meta_description' => ['nullable', 'string', 'max:300'],
         ]);
 
         if ($file = $request->file('og_image')) {
@@ -74,7 +80,13 @@ class SeoPageController extends Controller
             unset($data['og_image']);
         }
 
+        unset($data['i18n']);
         $seoPage->update($data);
+
+        foreach (['fr', 'es'] as $locale) {
+            $seoPage->setTranslations($locale, (array) $request->input("i18n.{$locale}", []));
+        }
+        $seoPage->save();
 
         return redirect()->route('admin.seo-pages.index')->with('success', 'SEO settings saved.');
     }

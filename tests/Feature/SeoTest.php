@@ -116,6 +116,17 @@ class SeoTest extends TestCase
     }
 
     #[Test]
+    public function crawler_endpoints_are_stateless_and_publicly_cacheable(): void
+    {
+        foreach (['/sitemap.xml', '/llms.txt', '/llms-full.txt'] as $url) {
+            $response = $this->get($url)->assertOk();
+            $cacheControl = $response->headers->get('Cache-Control') ?? '';
+            $this->assertStringContainsString('public', $cacheControl, "{$url} should be publicly cacheable");
+            $this->assertNull($response->headers->get('Set-Cookie'), "{$url} should not start a crawler session");
+        }
+    }
+
+    #[Test]
     public function llms_full_txt_lists_every_indexable_url(): void
     {
         $llms = $this->get('/llms-full.txt')->assertOk()->getContent();
@@ -157,6 +168,17 @@ class SeoTest extends TestCase
         preg_match_all('#<script type="application/ld\+json"[^>]*>(.*?)</script>#s', $html, $m);
         $types = collect($m[1])->flatMap(fn ($j) => collect(data_get(json_decode($j, true), '@type', []))->flatten()->merge(data_get(json_decode($j, true), '@graph.*.@type', [])));
         $this->assertContains('Product', $types);
+    }
+
+    #[Test]
+    public function schema_json_omits_null_optional_values(): void
+    {
+        $html = $this->get('/blog')->assertOk()->getContent();
+        preg_match_all('#<script type="application/ld\+json"[^>]*>(.*?)</script>#s', $html, $m);
+
+        foreach ($m[1] as $json) {
+            $this->assertStringNotContainsString(':null', $json, 'JSON-LD should omit null optional values');
+        }
     }
 
     #[Test]

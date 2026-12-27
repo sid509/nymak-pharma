@@ -10,7 +10,7 @@
 }
 
 @theme {
-    --font-sans: 'Inter', Arial, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-sans: 'Inter Variable', 'Inter', Arial, ui-sans-serif, system-ui, -apple-system, sans-serif;
 
     /* Nymak brand — the logo's green, scaled (primary) */
     --color-brand-50: #f0fdf1;
@@ -20,7 +20,7 @@
     --color-brand-400: #4fd658;
     --color-brand-500: #31c43d;
     --color-brand-600: #22a52e;
-    --color-brand-700: #1c8a2a;
+    --color-brand-700: #1c8228;
     --color-brand-800: #1d6826;
     --color-brand-900: #195523;
     --color-brand-950: #072e10;
@@ -223,8 +223,8 @@ body {
     line-height: 1;
     text-transform: uppercase;
     color: rgb(34 165 46 / .05);
-    -webkit-text-stroke: 1.5px var(--color-brand-600);
-    opacity: .55;
+    -webkit-text-stroke: 1.5px var(--color-brand-800);
+    opacity: .75;
     white-space: nowrap;
     pointer-events: none;
     user-select: none;
@@ -553,7 +553,7 @@ a.card-media:focus-visible img { transform: scale(1.04); }
 .ppin-needle { stroke: rgb(60 45 20 / .5); stroke-width: 1.4; stroke-linecap: round; }
 .ppin-shadow { fill: rgb(50 38 16 / .28); }
 .ppin-head, .ppin-needle, .ppin-shadow, .ppin-glow { pointer-events: none; }
-.ppin-hit { fill: transparent; cursor: default; outline: none; }
+.ppin-hit { fill: transparent; pointer-events: all; cursor: default; outline: none; }
 .ppin-hit:focus-visible + .ppin-head { stroke: rgb(0 0 0 / .5); }
 @media (hover: hover) and (pointer: fine) {
     .ppin:hover .ppin-head { stroke: rgb(0 0 0 / .5); }

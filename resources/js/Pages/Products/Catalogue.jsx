@@ -1,5 +1,7 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faArrowRight, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../Components/FontAwesomeIcon';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons/faArrowLeft';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight';
+import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons/faMagnifyingGlass';
 import Link from '../../i18n/LocaleLink';
 
 import { useMemo, useState } from 'react';
@@ -75,7 +77,7 @@ export default function ProductsCatalogue({ seo, category, groups, siblings, con
                                         {fill(c.search_label, vars)}
                                     </label>
                                     <div className="relative max-w-md">
-                                        <FontAwesomeIcon style={{ fontSize: 17 }} icon={faMagnifyingGlass} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" aria-hidden />
+                                        <FontAwesomeIcon style={{ fontSize: 17 }} icon={faMagnifyingGlass} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-500" aria-hidden />
                                         <input id="product-search" type="search" value={query}
                                                onChange={(e) => setQuery(e.target.value)} placeholder={c.search_placeholder}
                                                className="w-full rounded-xl border border-ink-200 bg-white py-3 pl-10 pr-4 text-base shadow-card focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
@@ -88,7 +90,7 @@ export default function ProductsCatalogue({ seo, category, groups, siblings, con
                                     <section key={g.name} id={groupId(g.name)} aria-labelledby={`${groupId(g.name)}-h`} className="scroll-mt-28">
                                         <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-brand-100 pb-3">
                                             <h2 id={`${groupId(g.name)}-h`} className="t-h3 text-ink-950">{g.name}</h2>
-                                            <span className="t-caption tabular-nums text-ink-400">{t('{n} products', { n: g.products.length })}</span>
+                                            <span className="t-caption tabular-nums text-ink-500">{t('{n} products', { n: g.products.length })}</span>
                                         </div>
                                         <SpecTable products={g.products} mode={tableMode} />
                                     </section>

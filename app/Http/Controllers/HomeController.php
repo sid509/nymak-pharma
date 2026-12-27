@@ -48,9 +48,10 @@ class HomeController extends Controller
 
         return Inertia::render('Home', [
             'seo' => $seo->toArray(),
-            'categories' => ProductCategory::orderBy('sort_order')
+            'categories' => ProductCategory::select(['id', 'name', 'slug', 'icon', 'intro', 'i18n'])
                 ->withCount('products')
-                ->get(['id', 'name', 'slug', 'icon', 'intro', 'i18n'])
+                ->orderBy('sort_order')
+                ->get()
                 ->map(function ($cat) {
                     $cat->samples = $cat->products()
                         ->where('has_detail_page', true)

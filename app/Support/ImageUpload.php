@@ -18,7 +18,7 @@ class ImageUpload
 
     public const MAX_UPLOAD_KB = 20480;
 
-    private const WEBP_QUALITY = 90;
+    private const WEBP_QUALITY = 80;
 
     /**
      * @return string web-relative path, e.g. "images/products/foo.webp"
@@ -35,8 +35,10 @@ class ImageUpload
         $path = $dir.'/'.$filename;
 
         self::toWebp($file->getRealPath(), $path);
+        $webPath = trim("images/{$subdir}/{$filename}", '/');
+        ResponsiveImages::rememberUpload($webPath);
 
-        return "images/{$subdir}/{$filename}";
+        return $webPath;
     }
 
     /**
@@ -64,11 +66,14 @@ class ImageUpload
             return;
         }
 
-        // Only files this uploader created carry the slug-<random6>.ext shape,
-        // and Str::random suffixes practically always hold a digit or capital.
+        // New uploads are tracked in the responsive-image manifest. Older ones
+        // predate that map and are recognised by the slug-<random6>.ext shape.
         // Committed seed assets (all-lowercase slugs) are referenced by many
         // slots plus the SEO fallback; removing them 404s the rest of the site.
-        if (! preg_match('/-([A-Za-z0-9]{6})\.[^.]+$/', basename($webPath), $m) || ! preg_match('/[A-Z0-9]/', $m[1])) {
+        $hasUploadMetadata = array_key_exists($webPath, ResponsiveImages::uploadedManifest());
+        $matchesUploadPattern = preg_match('/-([A-Za-z0-9]{6})\.[^.]+$/', basename($webPath), $m)
+            && preg_match('/[A-Z0-9]/', $m[1]);
+        if (! $hasUploadMetadata && ! $matchesUploadPattern) {
             return;
         }
 
@@ -76,6 +81,7 @@ class ImageUpload
         if (is_file($abs)) {
             unlink($abs);
         }
+        ResponsiveImages::forgetUpload($webPath);
     }
 
     private static function toWebp(string $src, string $dest): void

@@ -87,4 +87,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://www.nymakpharma.com/sitemap.xml
+Sitemap: https://nymakpharma.com/sitemap.xml

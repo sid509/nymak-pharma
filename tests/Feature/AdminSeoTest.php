@@ -6,6 +6,7 @@ use App\Models\PageMeta;
 use App\Models\Post;
 use App\Models\TeamMember;
 use App\Models\User;
+use App\Support\ImageUpload;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use PHPUnit\Framework\Attributes\Test;
@@ -53,10 +54,17 @@ class AdminSeoTest extends TestCase
         $this->actingAs($admin)->put("/admin/seo-pages/{$meta->id}", [
             'meta_title' => 'Overridden Home Title',
             'meta_description' => 'Overridden home description.',
+            'i18n' => [
+                'fr' => ['meta_title' => 'Titre d’accueil personnalisé', 'meta_description' => 'Description française personnalisée.'],
+                'es' => ['meta_title' => 'Título de inicio personalizado', 'meta_description' => 'Descripción española personalizada.'],
+            ],
         ])->assertRedirect('/admin/seo-pages');
 
         $this->assertEquals('Overridden Home Title', $meta->fresh()->meta_title);
+        $this->assertSame('Titre d’accueil personnalisé', $meta->fresh()->trans('meta_title', 'fr'));
+        $this->assertSame('Título de inicio personalizado', $meta->fresh()->trans('meta_title', 'es'));
         $this->get('/')->assertSee('Overridden Home Title', false);
+        $this->get('/fr')->assertSee('Titre d’accueil personnalisé', false);
     }
 
     #[Test]
@@ -74,7 +82,17 @@ class AdminSeoTest extends TestCase
         $path = $meta->fresh()->og_image;
         $this->assertStringStartsWith('images/og/', $path);
         $this->assertFileExists(public_path($path));
-        unlink(public_path($path));
+        ImageUpload::delete($path);
+    }
+
+    #[Test]
+    public function seeded_static_page_meta_is_localized_for_french_and_spanish(): void
+    {
+        $fr = $this->get('/fr/blog')->assertOk()->getContent();
+        $es = $this->get('/es/blog')->assertOk()->getContent();
+
+        $this->assertStringContainsString('<title>Analyses de l’export pharmaceutique | Nymak Pharma</title>', $fr);
+        $this->assertStringContainsString('<title>Análisis de exportación farmacéutica | Nymak Pharma</title>', $es);
     }
 
     #[Test]
@@ -116,6 +134,6 @@ class AdminSeoTest extends TestCase
         // Article schema exposes the cover image.
         $this->get("/blog/{$post->slug}")->assertSee(url($cover), false);
 
-        unlink(public_path($cover));
+        ImageUpload::delete($cover);
     }
 }

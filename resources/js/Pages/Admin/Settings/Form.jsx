@@ -1,5 +1,6 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFloppyDisk, faSpinner } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../../Components/FontAwesomeIcon';
+import { faFloppyDisk } from '@fortawesome/free-solid-svg-icons/faFloppyDisk';
+import { faSpinner } from '@fortawesome/free-solid-svg-icons/faSpinner';
 import { useForm } from '@inertiajs/react';
 import { Fragment } from 'react';
 
@@ -23,7 +24,7 @@ function OfficeLogoFields({ offices, form }) {
     return (
         <section className="rounded-xl border border-ink-200 bg-ink-50/60 p-4" aria-labelledby="office-logos-heading">
             <h2 id="office-logos-heading" className="text-xs font-bold uppercase tracking-wider text-ink-600">Office logos</h2>
-            <p className="mt-1 text-xs text-ink-400">
+            <p className="mt-1 text-xs text-ink-500">
                 Optional logos shown with offices on Contact and Global Presence. Upload a replacement or remove the current logo, then save settings.
             </p>
             <div className="mt-4 space-y-3">
@@ -44,7 +45,7 @@ function OfficeLogoFields({ offices, form }) {
                                     </span>
                                     <div className="min-w-0">
                                         <p className="truncate text-sm font-semibold text-ink-900">{office.name}</p>
-                                        <p className="text-xs text-ink-400">{[office.city, office.country_code].filter(Boolean).join(' · ')}</p>
+                                        <p className="text-xs text-ink-500">{[office.city, office.country_code].filter(Boolean).join(' · ')}</p>
                                     </div>
                                 </div>
                                 <div className="sm:w-64">
@@ -99,7 +100,7 @@ export default function SettingsForm({ fields, offices = [] }) {
     return (
         <AdminLayout title="Site settings">
             <form onSubmit={submit} className="max-w-2xl space-y-5 rounded-2xl border border-ink-200 bg-white p-6 sm:p-8">
-                <p className="text-xs text-ink-400">
+                <p className="text-xs text-ink-500">
                     These values appear across the whole site: contact page, footer, structured
                     data and llms.txt. Keep them consistent with official company records.
                 </p>

@@ -1,5 +1,11 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRight, faArrowTrendDown, faArrowTrendUp, faBox, faFileImage, faGlobe, faInbox } from '@fortawesome/free-solid-svg-icons';
+import FontAwesomeIcon from '../../Components/FontAwesomeIcon';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight';
+import { faArrowTrendDown } from '@fortawesome/free-solid-svg-icons/faArrowTrendDown';
+import { faArrowTrendUp } from '@fortawesome/free-solid-svg-icons/faArrowTrendUp';
+import { faBox } from '@fortawesome/free-solid-svg-icons/faBox';
+import { faFileImage } from '@fortawesome/free-solid-svg-icons/faFileImage';
+import { faGlobe } from '@fortawesome/free-solid-svg-icons/faGlobe';
+import { faInbox } from '@fortawesome/free-solid-svg-icons/faInbox';
 import { Link } from '@inertiajs/react';
 import { useRef, useState } from 'react';
 
@@ -185,7 +191,7 @@ export default function Dashboard({ stats, enquiryTrend, enquiriesByCountry, pro
                         </div>
                         <p className="mt-3 text-3xl font-extrabold tabular-nums text-ink-900">{c.value}</p>
                         <p className="mt-0.5 text-xs font-semibold text-ink-600">{c.label}</p>
-                        {c.sub && <p className="text-[11px] text-ink-400">{c.sub}</p>}
+                        {c.sub && <p className="text-[11px] text-ink-500">{c.sub}</p>}
                     </Link>
                 ))}
             </div>
@@ -203,7 +209,7 @@ export default function Dashboard({ stats, enquiryTrend, enquiriesByCountry, pro
             {/* Trend + geography */}
             <div className="mt-6 grid gap-4 lg:grid-cols-3">
                 <Panel title="Enquiries (last 30 days)" className="lg:col-span-2"
-                       action={<span className="text-xs font-semibold text-ink-400">{stats.enquiries_30d} this period</span>}>
+                       action={<span className="text-xs font-semibold text-ink-500">{stats.enquiries_30d} this period</span>}>
                     <div className="px-3 py-4">
                         <TrendChart data={enquiryTrend} />
                     </div>
@@ -211,7 +217,7 @@ export default function Dashboard({ stats, enquiryTrend, enquiriesByCountry, pro
 
                 <Panel title="Enquiries by country" action={<ViewAll href="/admin/enquiries" />}>
                     {enquiriesByCountry.length === 0 ? (
-                        <p className="px-5 py-8 text-center text-sm text-ink-400">No country data yet.</p>
+                        <p className="px-5 py-8 text-center text-sm text-ink-500">No country data yet.</p>
                     ) : (
                         <ul className="space-y-3 px-5 py-4">
                             {enquiriesByCountry.map((c) => (
@@ -252,7 +258,7 @@ export default function Dashboard({ stats, enquiryTrend, enquiriesByCountry, pro
 
                 <Panel title="Branded range by market" action={<ViewAll href="/admin/markets" />}>
                     {productsByMarket.length === 0 ? (
-                        <p className="px-5 py-8 text-center text-sm text-ink-400">No market-linked products yet.</p>
+                        <p className="px-5 py-8 text-center text-sm text-ink-500">No market-linked products yet.</p>
                     ) : (
                         <ul className="space-y-3 px-5 py-4">
                             {productsByMarket.map((m) => (
@@ -305,7 +311,7 @@ export default function Dashboard({ stats, enquiryTrend, enquiriesByCountry, pro
             <div className="mt-4 grid gap-4 lg:grid-cols-3">
                 <Panel title="Latest enquiries" className="lg:col-span-2" action={<ViewAll href="/admin/enquiries" />}>
                     {recentEnquiries.length === 0 ? (
-                        <p className="px-5 py-8 text-center text-sm text-ink-400">No enquiries yet.</p>
+                        <p className="px-5 py-8 text-center text-sm text-ink-500">No enquiries yet.</p>
                     ) : (
                         <ul className="divide-y divide-ink-100">
                             {recentEnquiries.map((e) => (
@@ -314,9 +320,9 @@ export default function Dashboard({ stats, enquiryTrend, enquiriesByCountry, pro
                                         {!e.read_at && <span className="h-2 w-2 shrink-0 rounded-full bg-brand-500" title="Unread" />}
                                         <span className={`min-w-0 flex-1 ${e.read_at ? 'text-ink-600' : 'font-semibold text-ink-900'}`}>
                                             <span className="block truncate text-sm">{e.subject || e.name}</span>
-                                            <span className="block truncate text-xs text-ink-400">{e.name}{e.company ? ` · ${e.company}` : ''}{e.country ? ` · ${e.country}` : ''}</span>
+                                            <span className="block truncate text-xs text-ink-500">{e.name}{e.company ? ` · ${e.company}` : ''}{e.country ? ` · ${e.country}` : ''}</span>
                                         </span>
-                                        <span className="shrink-0 text-xs text-ink-400">{e.when}</span>
+                                        <span className="shrink-0 text-xs text-ink-500">{e.when}</span>
                                     </Link>
                                 </li>
                             ))}
@@ -326,7 +332,7 @@ export default function Dashboard({ stats, enquiryTrend, enquiriesByCountry, pro
 
                 <Panel title="Most-enquired products" action={<ViewAll href="/admin/enquiries" />}>
                     {enquiriesByProduct.length === 0 ? (
-                        <p className="px-5 py-8 text-center text-sm text-ink-400">No product enquiries yet.</p>
+                        <p className="px-5 py-8 text-center text-sm text-ink-500">No product enquiries yet.</p>
                     ) : (
                         <ul className="divide-y divide-ink-100">
                             {enquiriesByProduct.map((p, i) => (

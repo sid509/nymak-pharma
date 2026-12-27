@@ -14,34 +14,23 @@ class MarketController extends Controller
 {
     public function index(): Response
     {
-        // Every market is a country on the interactive map. Selecting one
-        // reveals *what we actually do* there - the rich content panel plus
-        // the products supplied - instead of thin per-country pages.
+        // The approved pinboard is intentionally static: pins and the
+        // region list need placement/category data only. Rich market content
+        // remains editable for a future detail experience but is not serialized
+        // into every public visit while no public UI consumes it.
         $offices = collect(SiteSetting::get('offices', []));
 
         $markets = Market::orderBy('sort_order')
-            ->with(['products' => fn ($q) => $q->where('has_detail_page', true)
-                ->with('category:id,slug,name,i18n')
-                ->select('id', 'market_id', 'product_category_id', 'name', 'slug', 'image', 'i18n')])
-            ->get()
+            ->get(['name', 'slug', 'iso_code', 'region', 'pin_type', 'latitude', 'longitude', 'show_in_portfolio', 'i18n'])
             ->map(fn ($m) => [
                 'name' => $m->name,
                 'slug' => $m->slug,
                 'iso_code' => $m->iso_code,
                 'region' => $m->region,
                 'pin_type' => $m->pin_type,
-                'description' => $m->description,
-                'content' => $m->content,
                 'latitude' => $m->latitude,
                 'longitude' => $m->longitude,
                 'featured' => $m->show_in_portfolio,
-                'office' => $offices->first(fn ($o) => strtoupper($o['country_code'] ?? '') === strtoupper($m->iso_code ?? '')),
-                'products' => $m->products->map(fn ($p) => [
-                    'name' => $p->name,
-                    'image' => $p->image,
-                    'category' => $p->category->name,
-                    'url' => "/product/{$p->category->slug}/{$p->slug}",
-                ])->values(),
             ])->values();
 
         return Inertia::render('Markets/Index', [
@@ -53,7 +42,6 @@ class MarketController extends Controller
                 ['Global Presence', SetLocale::absolute('/global-presence')],
             ])->toArray(),
             'markets' => $markets,
-            'portfolio' => $markets->where('featured', true)->values(),
             'offices' => $offices->values(),
             'content' => PageContent::for('markets.index'),
         ]);
