@@ -152,7 +152,7 @@ only from the Google Admin console after DNS is stable.
 
 ## Post-deploy checklist
 
-- [ ] `https://nymakpharma.com/`, a product detail page, `/contact`,
+- [ ] `https://nymakpharma.com/`, a category landing page, `/contact`,
       `/sitemap.xml`, `/robots.txt`, and `/admin/login` return 200
 - [ ] Raw production HTML contains `data-server-rendered`, a rendered `<h1>`,
       the home hero `<img>`, and catalogue table rows on `/product/iv-fluids/products`;
