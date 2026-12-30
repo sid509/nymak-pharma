@@ -12,7 +12,7 @@ export default function ThankYou({ seo, name }) {
     // Conversion signal: HeadSync emits page_view for this SPA visit;
     // generate_lead is the recommended lead event on top.
     useEffect(() => {
-        window.nymakTrack?.('generate_lead', { page_path: window.location.pathname });
+        window.nymakTrack?.('generate_lead', { method: 'form', page_path: window.location.pathname });
     }, []);
 
     return (
