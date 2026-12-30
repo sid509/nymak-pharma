@@ -35,7 +35,8 @@ Open http://localhost:8000. Login: `/admin` (env `NYMAK_ADMIN_*`).
 
 ```env
 NYMAK_MAILTO=info@nymakpharma.com   # enquiry notification recipient
-NYMAK_GA4_ID=G-XXXXXXX              # enables GA4 when set
+NYMAK_GTM_ID=GTM-XXXXXXX            # enables Google Tag Manager when set
+NYMAK_GA4_ID=G-XXXXXXX              # optional direct GA4 when not using GTM alone
 NYMAK_GSC_VERIFICATION=...          # Google Search Console meta tag
 NYMAK_ADMIN_EMAIL=admin@nymakpharma.com
 NYMAK_ADMIN_PASSWORD=...            # used by seeder for admin login

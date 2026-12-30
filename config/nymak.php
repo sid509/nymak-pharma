@@ -122,6 +122,7 @@ return [
     | Set via environment. When unset, no tracking code is emitted.
     */
     'analytics' => [
+        'gtm_id' => env('NYMAK_GTM_ID'),
         'ga4_id' => env('NYMAK_GA4_ID'),
         'gsc_verification' => env('NYMAK_GSC_VERIFICATION'),
     ],

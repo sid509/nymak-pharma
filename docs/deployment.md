@@ -64,6 +64,7 @@ INERTIA_SSR_PORT=13714                       # beta uses 13715; consumed by the 
 INERTIA_SSR_HOST=127.0.0.1
 TRUSTED_PROXIES=*                            # safe only while origin web ports are Cloudflare-only
 MAIL_MAILER=log                              # until authenticated SMTP is deliberately configured
+NYMAK_GTM_ID=                                # active Google Tag Manager container, when enabled
 ```
 
 Staging is not a public indexable copy of production: nginx sends noindex

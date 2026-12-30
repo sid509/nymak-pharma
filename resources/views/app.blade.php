@@ -10,6 +10,23 @@
         @php($pageTitle = empty($seo['title']) ? $siteName : $seo['title'] . ' | ' . $siteName)
         @php($locales = $page['props']['locales'] ?? [])
         @php($ogLocaleMap = ['en' => 'en_US', 'fr' => 'fr_FR', 'es' => 'es_ES'])
+        @php($gtmId = config('nymak.analytics.gtm_id'))
+        @php($gaId = config('nymak.analytics.ga4_id'))
+
+        @if ($gtmId)
+            <script>
+                (function (w, d, s, l, i) {
+                    w[l] = w[l] || [];
+                    w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+                    var f = d.getElementsByTagName(s)[0];
+                    var j = d.createElement(s);
+                    var dl = l !== 'dataLayer' ? '&l=' + l : '';
+                    j.async = true;
+                    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+                    f.parentNode.insertBefore(j, f);
+                })(window, document, 'script', 'dataLayer', @js($gtmId));
+            </script>
+        @endif
 
         <title>{{ $pageTitle }}</title>
         @if (!empty($seo['description']))
@@ -74,18 +91,30 @@
         @inertiaHead
     </head>
     <body class="font-sans text-slate-800 antialiased bg-white">
-        @if ($gaId = config('nymak.analytics.ga4_id'))
+        @if ($gtmId)
+            <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtmId }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        @endif
+        @if ($gaId)
             <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gaId }}"></script>
             <script>
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
                 gtag('config', '{{ $gaId }}');
-                window.nymakTrack = function (event, params) { gtag('event', event, params || {}); };
             </script>
-        @else
-            <script>window.nymakTrack = function () {};</script>
         @endif
+        <script>
+            window.nymakTrack = function (event, params) {
+                var eventParams = params || {};
+                @if ($gaId)
+                    if (window.gtag) window.gtag('event', event, eventParams);
+                @endif
+                @if ($gtmId)
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push(Object.assign({ event: event }, eventParams));
+                @endif
+            };
+        </script>
         @inertia
     </body>
 </html>

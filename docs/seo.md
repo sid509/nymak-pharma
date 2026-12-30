@@ -114,7 +114,7 @@ Each carries a unique title (`SeoTest` asserts non-duplicate titles), a
 - **robots** - `public/robots.txt`, disallows `/admin`, points to sitemap.
 - **Canonical** - per-page absolute canonical.
 - **HTTPS** - deployment concern (see deployment.md).
-- **Analytics** (#2) - GA4 via `NYMAK_GA4_ID` env; `window.nymakTrack` events wired to form submit + tel/mailto/WhatsApp clicks; GSC verification via `NYMAK_GSC_VERIFICATION`.
+- **Analytics** (#2) - GTM via `NYMAK_GTM_ID` env (direct GA4 remains available through `NYMAK_GA4_ID`); `window.nymakTrack` events are forwarded to the GTM data layer and wired to form submit + tel/mailto/WhatsApp clicks; GSC verification via `NYMAK_GSC_VERIFICATION`.
 - **NAP consistency** (#17) - single source in `config/nymak.php`, shared to header/footer/contact/schema.
 - **Email exposure** (#20) - contact form is the primary CTA; published emails are role-based addresses already public.
 - **Hreflang** (#19) - deferred: single-language site; add when translations exist.

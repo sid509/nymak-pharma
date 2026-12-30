@@ -64,6 +64,22 @@ class SeoTest extends TestCase
     }
 
     #[Test]
+    public function google_tag_manager_markup_is_emitted_only_when_configured(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertStringNotContainsString('googletagmanager.com/gtm.js', $html);
+        $this->assertStringNotContainsString('googletagmanager.com/ns.html', $html);
+
+        config()->set('nymak.analytics.gtm_id', 'GTM-TZWHP685');
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertStringContainsString('https://www.googletagmanager.com/gtm.js?id=', $html);
+        $this->assertStringContainsString("'GTM-TZWHP685'", $html);
+        $this->assertStringContainsString('https://www.googletagmanager.com/ns.html?id=GTM-TZWHP685', $html);
+        $this->assertStringContainsString('window.dataLayer.push(Object.assign({ event: event }, eventParams));', $html);
+    }
+
+    #[Test]
     public function category_pages_have_unique_titles_and_descriptions(): void
     {
         $titles = [];
