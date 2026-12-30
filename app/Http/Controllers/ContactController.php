@@ -72,7 +72,7 @@ class ContactController extends Controller
             ->notify(new EnquiryReceived($enquiry));
 
         // Real submissions land on the dedicated /thank-you page - its
-        // page_view is the GA4 conversion signal.
+        // page_view and generate_lead events are the conversion signals.
         return redirect()->route('contact.thanks')
             ->with('enquiry_submitted', true)
             ->with('enquiry_name', $enquiry->name);

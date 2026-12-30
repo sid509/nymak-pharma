@@ -5,7 +5,7 @@ Source: `Requirements/requirements.md`. Status: ✅ done · 🔶 partial · ⏭ 
 | # | Requirement | Implementation | Status |
 |---|---|---|---|
 | 1 | Mobile PageSpeed 90+ | WebP assets (78MB→3.5MB), code-split pages, lazy images, hero `fetchpriority`, minimal JS, responsive Tailwind | 🔶 verify on deployed URL |
-| 2 | GA4/GTM + Search Console + conversion tracking | `NYMAK_GTM_ID`/`NYMAK_GA4_ID`/`NYMAK_GSC_VERIFICATION` env, `window.nymakTrack` forwarded to GTM/GA4 on form submit, tel/mailto/WhatsApp clicks | ✅ |
+| 2 | GA4/GTM + Search Console + conversion tracking | `NYMAK_GTM_ID`/`NYMAK_GA4_ID`/`NYMAK_GSC_VERIFICATION` env, `window.nymakTrack` forwarded to GTM/GA4 on successful enquiry conversion, tel/mailto/WhatsApp clicks | ✅ |
 | 3 | Keyword mapping per page | `docs/seo.md` keyword table; `Seo::make` per controller | ✅ |
 | 4 | Keyword density discipline | Natural copy, no stuffing; titles/descriptions bounded | ✅ |
 | 5 | Unique meta titles | Per-page `seo.title`; `SeoTest` asserts uniqueness | ✅ |

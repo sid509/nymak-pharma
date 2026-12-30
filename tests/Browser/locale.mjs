@@ -132,9 +132,16 @@ await step('contact form posts to the French thank-you page', async () => {
     // The app intentionally discards submissions completed in under three
     // seconds as bot-like; behave like a human filling the form.
     await page.waitForTimeout(3200);
+    await page.evaluate(() => {
+        window.__nymakEvents = [];
+        window.nymakTrack = (event, params) => window.__nymakEvents.push({ event, params });
+    });
     await page.getByRole('button', { name: /envoyer|send|soumettre/i }).first().click();
     await until(async () => page.url().includes('/fr/thank-you') &&
         (await page.locator('body').innerText()).includes('Merci'), 'did not reach the French thank-you page');
+    const events = await page.evaluate(() => window.__nymakEvents || []);
+    expect(events.filter((x) => x.event === 'generate_lead').length === 1,
+        `expected exactly one generate_lead event, got ${JSON.stringify(events)}`);
 });
 
 // ── Admin edits a translation → live render ─────────────────────────

@@ -90,7 +90,7 @@ Rendered title pattern: `{seo.title} | Nymak Pharma` (set in `app.blade.php`).
 - **llms.txt** - generated - ✅ (new)
 - **OG/Twitter cards** - per page - ✅ (new)
 - **Image alt text** - descriptive alts on all new-site imagery - ✅ (old site had 12 missing alts)
-- **Analytics** - GTM/GA4/GSC via env, `nymakTrack` events forwarded to the active analytics layer on form/tel/mailto/WhatsApp/brochure - ✅ (new)
+- **Analytics** - GTM/GA4/GSC via env, `nymakTrack` events forwarded to the active analytics layer on thank-you conversion/tel/mailto/WhatsApp/brochure - ✅ (new)
 
 ## 4. Assets / imagery map
 

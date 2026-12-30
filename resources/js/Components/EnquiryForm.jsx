@@ -35,7 +35,6 @@ export default function EnquiryForm({ products = [], formStartedAt, honeypot = '
             preserveScroll: true,
             onSuccess: () => {
                 form.reset();
-                if (window.nymakTrack) window.nymakTrack('generate_lead', { method: 'form' });
             },
         });
     }

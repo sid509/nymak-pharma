@@ -12,7 +12,7 @@ class ThankYouController extends Controller
     public function __invoke(): Response|RedirectResponse
     {
         // Reachable only in the request right after a real enquiry submit -
-        // direct visits and crawlers bounce to /contact so GA4 conversion
+        // direct visits and crawlers bounce to /contact so analytics conversion
         // counts aren't inflated.
         if (! session()->pull('enquiry_submitted')) {
             return redirect()->route('contact');
