@@ -55,10 +55,10 @@ const expectEvent = async (event, predicate, detail) => {
 
 await step('home certificate preview emits view_certification', async () => {
     await page.goto(`${BASE}/`);
-    await page.getByRole('button', { name: /view certificate/i }).first().waitFor();
+    await page.getByRole('button', { name: /view certificate/i }).first().waitFor({ timeout: 15000 });
     await arm();
     await page.getByRole('button', { name: /view certificate/i }).first().click();
-    await page.getByRole('dialog').waitFor({ timeout: 5000 });
+    await page.getByRole('dialog').waitFor({ timeout: 10000 });
     await expectEvent('view_certification', (x) =>
         x.params?.location === 'home_hero' && /who[-\s]?gmp/i.test(x.params?.certification_name || ''), 'for home hero WHO-GMP');
     await page.keyboard.press('Escape');

@@ -36,11 +36,3 @@ export function certificationViewProps(certification, location) {
         location,
     });
 }
-
-export function trackCertificationView(certification, location) {
-    trackAnalyticsEvent('view_certification', {
-        certification_name: certification?.name || certification?.label,
-        issuer: certification?.issuer,
-        location,
-    });
-}
