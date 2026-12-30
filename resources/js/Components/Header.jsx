@@ -10,6 +10,7 @@ import { usePage } from '@inertiajs/react';
 import Link from '../i18n/LocaleLink';
 import LanguageSwitcher from '../i18n/LanguageSwitcher';
 import { useT } from '../i18n/useT';
+import { trackContactClick } from '../analytics';
 
 import { useEffect, useRef, useState } from 'react';
 import { CategoryIcon } from './Cards';
@@ -30,11 +31,6 @@ const companyLinks = [
     { name: 'Blog', href: '/blog' },
 ];
 
-function track(contact) {
-    if (typeof window !== 'undefined' && window.nymakTrack) {
-        window.nymakTrack('contact_click', { method: contact });
-    }
-}
 
 export default function Header() {
     const { site = {}, nav } = usePage().props;
@@ -85,11 +81,11 @@ export default function Header() {
                             <span className="mx-2 text-white/25">·</span>{t('Exporting to 24+ Countries')}
                         </p>
                         <div className="flex items-center gap-4">
-                            <a href={`tel:${site.phone_href}`} onClick={() => track('phone')}
+                            <a href={`tel:${site.phone_href}`} onClick={() => trackContactClick('phone', 'header')}
                                className="inline-flex items-center gap-1.5 py-3 transition-colors hover:text-white md:py-1.5">
                                 <FontAwesomeIcon style={{ fontSize: 12 }} icon={faPhone} aria-hidden /> <span className="hidden sm:inline">{site.phone}</span><span className="sm:hidden">{t('Call')}</span>
                             </a>
-                            <a href={`mailto:${site.email}`} onClick={() => track('email')}
+                            <a href={`mailto:${site.email}`} onClick={() => trackContactClick('email', 'header')}
                                className="inline-flex items-center gap-1.5 py-3 transition-colors hover:text-white md:py-1.5">
                                 <FontAwesomeIcon style={{ fontSize: 12 }} icon={faEnvelope} aria-hidden /> {site.email}
                             </a>

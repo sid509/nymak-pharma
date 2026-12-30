@@ -5,6 +5,7 @@ import { faCircleCheck } from '@fortawesome/free-solid-svg-icons/faCircleCheck';
 import { ButtonLink, Container, PageHero } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
 import { useT } from '../i18n/useT';
+import { trackAnalyticsEvent } from '../analytics';
 
 export default function ThankYou({ seo, name }) {
     const { t } = useT();
@@ -12,7 +13,7 @@ export default function ThankYou({ seo, name }) {
     // Conversion signal: HeadSync emits page_view for this SPA visit;
     // generate_lead is the recommended lead event on top.
     useEffect(() => {
-        window.nymakTrack?.('generate_lead', { method: 'form', page_path: window.location.pathname });
+        trackAnalyticsEvent('generate_lead', { method: 'form', page_path: window.location.pathname });
     }, []);
 
     return (

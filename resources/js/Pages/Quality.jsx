@@ -5,21 +5,24 @@ import { faShieldHalved } from '@fortawesome/free-solid-svg-icons/faShieldHalved
 import Accordion from '../Components/Accordion';
 import ResponsiveImage from '../Components/ResponsiveImage';
 import { useT } from '../i18n/useT';
+import { trackCertificationView } from '../analytics';
 import { Container, PageHero, SectionHeading } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
+
+const publicPath = (path) => (path?.startsWith('/') ? path : `/${path}`);
 
 export default function Quality({ seo, certifications, faqs, content }) {
     const { t } = useT();
     const certScans = [
-        { image: content.cert_who_gmp_image, label: t('WHO-GMP Certificate') },
-        { image: content.cert_iso_image, label: t('ISO 13485:2016 Certificate') },
-        { image: content.cert_gdp_image, label: t('Good Distribution Practices Certificate') },
-        { image: content.cert_star_image, label: t('Star Export House Certificate of Recognition') },
-        { image: content.cert_rcmc_image, label: t('Registration cum Membership Certificate') },
-        { image: content.cert_iec_image, label: t('Importer-Exporter Code Certificate') },
-        { image: content.cert_gst_image, label: t('Goods and Services Tax Registration Certificate') },
-        { image: content.cert_udyam_image, label: t('Udyam Registration Certificate') },
-        { image: content.cert_fssai_image, label: t('FSSAI Central License') },
+        { image: content.cert_who_gmp_image, name: 'WHO-GMP Certificate', label: t('WHO-GMP Certificate') },
+        { image: content.cert_iso_image, name: 'ISO 13485:2016 Certificate', label: t('ISO 13485:2016 Certificate') },
+        { image: content.cert_gdp_image, name: 'Good Distribution Practices Certificate', label: t('Good Distribution Practices Certificate') },
+        { image: content.cert_star_image, name: 'Star Export House Certificate of Recognition', label: t('Star Export House Certificate of Recognition') },
+        { image: content.cert_rcmc_image, name: 'Registration cum Membership Certificate', label: t('Registration cum Membership Certificate') },
+        { image: content.cert_iec_image, name: 'Importer-Exporter Code Certificate', label: t('Importer-Exporter Code Certificate') },
+        { image: content.cert_gst_image, name: 'Goods and Services Tax Registration Certificate', label: t('Goods and Services Tax Registration Certificate') },
+        { image: content.cert_udyam_image, name: 'Udyam Registration Certificate', label: t('Udyam Registration Certificate') },
+        { image: content.cert_fssai_image, name: 'FSSAI Central License', label: t('FSSAI Central License') },
     ].filter((c) => c.image);
 
     return (
@@ -62,9 +65,12 @@ export default function Quality({ seo, certifications, faqs, content }) {
                         <div className="mt-12 grid gap-5 sm:grid-cols-2">
                             {certScans.map((c) => (
                                 <figure key={c.label} className="card-hover rounded-2xl border border-ink-100 bg-white p-4 shadow-card">
-                                    <ResponsiveImage src={c.image} alt={`${c.label}, Nymak Pharma`}
-                                         sizes="(min-width: 640px) 50vw, 100vw" loading="lazy"
-                                         className="w-full rounded-xl border border-ink-100 object-contain" />
+                                    <a href={publicPath(c.image)} target="_blank" rel="noopener noreferrer" aria-label={`View ${c.label}`}
+                                       onClick={() => trackCertificationView(c, 'quality_certificates')} className="block cursor-zoom-in rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+                                        <ResponsiveImage src={c.image} alt={`${c.label}, Nymak Pharma`}
+                                             sizes="(min-width: 640px) 50vw, 100vw" loading="lazy"
+                                             className="w-full rounded-xl border border-ink-100 object-contain" />
+                                    </a>
                                     <figcaption className="mt-3 flex items-center gap-2 text-sm font-semibold text-ink-700">
                                         <FontAwesomeIcon style={{ fontSize: 15 }} icon={faFileLines} className="text-brand-600" aria-hidden /> {c.label}
                                     </figcaption>

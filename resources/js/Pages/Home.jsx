@@ -22,6 +22,7 @@ import { CategoryCard, CategoryIcon, PostCard, ProductCard } from '../Components
 import { ButtonLink, Container, CountryFlag, SectionHeading, Stat, WhatsAppIcon } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
 import { useT } from '../i18n/useT';
+import { trackCertificationView, trackContactClick } from '../analytics';
 
 /**
  * Home - a company page, not a catalogue. Products are reached through the
@@ -36,6 +37,10 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
     const [activeCert, setActiveCert] = useState(null);
     const activeCat = categories[segment] || categories[0];
     const whoGmpCertification = certifications.find((certification) => /who[-\s]?gmp/i.test(certification.name));
+    const openCertification = (certification, location) => {
+        trackCertificationView(certification, location);
+        setActiveCert(certification);
+    };
 
     useEffect(() => {
         if (!activeCert) return undefined;
@@ -69,7 +74,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                 <Container className="relative flex min-h-[30rem] items-center py-24 sm:min-h-[34rem] sm:py-28 lg:min-h-[38rem] lg:py-32">
                     <div className="enter max-w-2xl">
                         {whoGmpCertification?.image ? (
-                            <button type="button" onClick={() => setActiveCert(whoGmpCertification)}
+                            <button type="button" onClick={() => openCertification(whoGmpCertification, 'home_hero')}
                                     className="group inline-flex items-center gap-3 rounded-xl border border-white/30 bg-white/95 p-2 pr-4 text-left shadow-card backdrop-blur-sm transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                                 <ResponsiveImage src={whoGmpCertification.image} alt="" sizes="44px"
                                      className="h-14 w-11 rounded-md border border-ink-100 object-cover object-top" />
@@ -320,7 +325,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                             {[0, 1].map((track) => (
                                 <div key={track} className="marquee-track marquee-track--certs" aria-hidden={track === 1}>
                                     {certifications.map((cert) => (
-                                        <button key={cert.name} type="button" onClick={() => setActiveCert(cert)} tabIndex={track === 1 ? -1 : 0}
+                                        <button key={cert.name} type="button" onClick={() => openCertification(cert, 'home_certifications')} tabIndex={track === 1 ? -1 : 0}
                                                 className="card-hover flex w-72 shrink-0 cursor-pointer flex-col items-center rounded-2xl border border-ink-100 bg-white px-10 py-10 text-center shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:w-80">
                                             {cert.image ? (
                                                 <ResponsiveImage src={cert.image} alt={track === 0 ? `${cert.name} certification` : ''} sizes="144px" loading="lazy"
@@ -504,7 +509,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                         <div className="mt-8 flex flex-wrap justify-center gap-3">
                             <ButtonLink href="/contact" variant="light">{c.cta_primary_label} <FontAwesomeIcon style={{ fontSize: 15 }} icon={faArrowRight} className="btn-arrow" aria-hidden /></ButtonLink>
                             {c.show_cta_whatsapp && c.cta_whatsapp_label && site.whatsapp && (
-                                <ButtonLink href={`https://wa.me/${site.whatsapp}`} external variant="outlineLight">
+                                <ButtonLink href={`https://wa.me/${site.whatsapp}`} external variant="outlineLight" onClick={() => trackContactClick('whatsapp', 'home_cta')}>
                                     <WhatsAppIcon size={15} /> {c.cta_whatsapp_label}
                                 </ButtonLink>
                             )}

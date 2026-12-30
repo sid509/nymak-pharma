@@ -15,6 +15,7 @@ import { ButtonLink, Container, CountryFlag, PageHero, SectionHeading, Stat, Wha
 import WorldMap from '../../Components/WorldMap';
 import SiteLayout from '../../Layouts/SiteLayout';
 import { useT } from '../../i18n/useT';
+import { trackContactClick } from '../../analytics';
 
 export default function MarketsIndex({ seo, markets, offices, content }) {
     const { t } = useT();
@@ -145,7 +146,7 @@ export default function MarketsIndex({ seo, markets, offices, content }) {
                                     </p>
                                 )}
                                 {o.email && (
-                                    <a href={`mailto:${o.email}`} className="mt-1.5 flex items-center gap-2 text-[0.9375rem] font-semibold text-brand-700 hover:underline">
+                                    <a href={`mailto:${o.email}`} onClick={() => trackContactClick('email', 'global_presence')} className="mt-1.5 flex items-center gap-2 text-[0.9375rem] font-semibold text-brand-700 hover:underline">
                                         <FontAwesomeIcon style={{ fontSize: 14 }} icon={faEnvelope} aria-hidden />{o.email}
                                     </a>
                                 )}
@@ -169,7 +170,7 @@ export default function MarketsIndex({ seo, markets, offices, content }) {
                                     {content.cta_label} <FontAwesomeIcon style={{ fontSize: 15 }} icon={faArrowRight} className="btn-arrow" aria-hidden />
                                 </ButtonLink>
                                 {site.whatsapp && (
-                                    <ButtonLink href={`https://wa.me/${site.whatsapp}`} variant="outlineLight" external target="_blank" rel="noopener noreferrer">
+                                    <ButtonLink href={`https://wa.me/${site.whatsapp}`} variant="outlineLight" external target="_blank" rel="noopener noreferrer" onClick={() => trackContactClick('whatsapp', 'global_presence')}>
                                         <WhatsAppIcon size={15} /> {content.cta_alt_label}
                                     </ButtonLink>
                                 )}

@@ -71,6 +71,14 @@ Staging is not a public indexable copy of production: nginx sends noindex
 headers, serves a disallowing robots response, and requires basic auth before any
 app content or admin login can be reached.
 
+Production public pages emit these dataLayer conversion events for GTM to forward:
+`generate_lead` once on the protected thank-you page after a successful enquiry,
+`click_phone`, `click_email`, `click_whatsapp`, `download_brochure`, and
+`view_certification`. Contact/brochure/certificate events include a `location`;
+brochures also include `file_path`, and certificate views include
+`certification_name` plus `issuer` when known. Keep staging `NYMAK_GTM_ID` empty
+so test traffic does not enter production analytics.
+
 ## Inertia SSR services
 
 Production uses `nymak-ssr.service` on loopback port 13714. Staging uses
