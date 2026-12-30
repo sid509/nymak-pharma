@@ -12,7 +12,7 @@ vi.mock('@inertiajs/react', async (importOriginal) => {
     return {
         ...actual,
         Link: ({ href, children, ...props }) => React.createElement('a', { href, ...props }, children),
-        usePage: () => ({
+        usePage: vi.fn(() => ({
             props: {
                 site: {
                     name: 'Nymak Pharma',
@@ -35,7 +35,7 @@ vi.mock('@inertiajs/react', async (importOriginal) => {
                 auth: {},
             },
             url: '/',
-        }),
+        })),
         router: { post: vi.fn(), get: vi.fn(), patch: vi.fn(), delete: vi.fn(), on: vi.fn() },
         Head: ({ children }) => React.createElement(React.Fragment, null, children),
         useForm: () => ({

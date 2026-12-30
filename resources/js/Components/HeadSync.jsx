@@ -1,5 +1,5 @@
 import { usePage } from '@inertiajs/react';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
 const appName = 'Nymak Pharma';
 const OG_LOCALES = { en: 'en_US', fr: 'fr_FR', es: 'es_ES' };
@@ -90,17 +90,19 @@ const syncHead = (page) => {
     });
 };
 
+let lastTrackedPath;
+
 export default function HeadSync() {
     const page = usePage();
-    const mounted = useRef(false);
 
     useEffect(() => {
         syncHead(page);
-        // GA4 sends the initial page_view itself; only track SPA visits.
-        if (mounted.current && window.nymakTrack) {
-            window.nymakTrack('page_view', { page_path: window.location.pathname });
+        // Analytics containers send the initial page_view themselves; only track SPA visits.
+        const pagePath = (page.url || window.location.pathname).split('?')[0] || '/';
+        if (lastTrackedPath && lastTrackedPath !== pagePath && window.nymakTrack) {
+            window.nymakTrack('page_view', { page_path: pagePath });
         }
-        mounted.current = true;
+        lastTrackedPath = pagePath;
     }, [page]);
 
     return null;

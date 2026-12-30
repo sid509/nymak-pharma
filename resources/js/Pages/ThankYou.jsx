@@ -9,7 +9,7 @@ import { useT } from '../i18n/useT';
 export default function ThankYou({ seo, name }) {
     const { t } = useT();
 
-    // GA4 conversion signal: HeadSync emits page_view for this SPA visit;
+    // Conversion signal: HeadSync emits page_view for this SPA visit;
     // generate_lead is the recommended lead event on top.
     useEffect(() => {
         window.nymakTrack?.('generate_lead', { page_path: window.location.pathname });
