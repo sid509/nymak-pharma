@@ -80,6 +80,23 @@ class SeoTest extends TestCase
     }
 
     #[Test]
+    public function conversion_click_events_are_delegated_from_initial_html(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertStringContainsString('window.nymakConversionListener = true;', $html);
+        $this->assertStringContainsString('data-nymak-event="click_phone"', $html);
+        $this->assertStringContainsString('data-nymak-event="click_email"', $html);
+        $this->assertStringContainsString('data-nymak-event="click_whatsapp"', $html);
+        $this->assertStringContainsString('data-nymak-event="download_brochure"', $html);
+        $this->assertStringContainsString('&quot;location&quot;:&quot;header&quot;', $html);
+
+        $quality = $this->get('/quality-certifications')->assertOk()->getContent();
+        $this->assertStringContainsString('data-nymak-event="view_certification"', $quality);
+        $this->assertStringContainsString('&quot;certification_name&quot;:&quot;WHO-GMP Certificate&quot;', $quality);
+    }
+
+    #[Test]
     public function category_pages_have_unique_titles_and_descriptions(): void
     {
         $titles = [];

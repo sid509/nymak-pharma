@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { trackAnalyticsEvent, trackBrochureDownload, trackCertificationView, trackContactClick } from '../../resources/js/analytics';
+import { brochureDownloadProps, certificationViewProps, contactClickProps, conversionProps, trackAnalyticsEvent } from '../../resources/js/analytics';
 
 describe('analytics conversion helpers', () => {
     beforeEach(() => {
@@ -7,35 +7,35 @@ describe('analytics conversion helpers', () => {
     });
 
     it('maps contact methods to the requested conversion event names', () => {
-        trackContactClick('phone', 'header');
-        trackContactClick('email', 'footer');
-        trackContactClick('whatsapp', 'floating');
-
-        expect(window.nymakTrack).toHaveBeenNthCalledWith(1, 'click_phone', { location: 'header' });
-        expect(window.nymakTrack).toHaveBeenNthCalledWith(2, 'click_email', { location: 'footer' });
-        expect(window.nymakTrack).toHaveBeenNthCalledWith(3, 'click_whatsapp', { location: 'floating' });
+        expect(contactClickProps('phone', 'header')).toEqual({
+            'data-nymak-event': 'click_phone',
+            'data-nymak-params': '{"location":"header"}',
+        });
+        expect(contactClickProps('email', 'footer')['data-nymak-event']).toBe('click_email');
+        expect(contactClickProps('whatsapp', 'floating')['data-nymak-event']).toBe('click_whatsapp');
     });
 
     it('uses the requested brochure and certification event names', () => {
-        trackBrochureDownload('contact_page', '/files/brochure.pdf');
-        trackCertificationView({ name: 'WHO-GMP', issuer: 'WHO' }, 'home_hero');
-
-        expect(window.nymakTrack).toHaveBeenNthCalledWith(1, 'download_brochure', {
-            location: 'contact_page',
-            file_path: '/files/brochure.pdf',
+        expect(brochureDownloadProps('contact_page', '/files/brochure.pdf')).toEqual({
+            'data-nymak-event': 'download_brochure',
+            'data-nymak-params': '{"location":"contact_page","file_path":"/files/brochure.pdf"}',
         });
-        expect(window.nymakTrack).toHaveBeenNthCalledWith(2, 'view_certification', {
-            certification_name: 'WHO-GMP',
-            issuer: 'WHO',
-            location: 'home_hero',
+        expect(certificationViewProps({ name: 'WHO-GMP', issuer: 'WHO' }, 'home_hero')).toEqual({
+            'data-nymak-event': 'view_certification',
+            'data-nymak-params': '{"certification_name":"WHO-GMP","issuer":"WHO","location":"home_hero"}',
         });
     });
 
     it('omits empty optional parameters and tolerates a missing tracker', () => {
+        expect(conversionProps('custom_event', { location: 'test', issuer: undefined })).toEqual({
+            'data-nymak-event': 'custom_event',
+            'data-nymak-params': '{"location":"test"}',
+        });
+
         trackAnalyticsEvent('custom_event', { location: 'test', issuer: undefined });
         expect(window.nymakTrack).toHaveBeenCalledWith('custom_event', { location: 'test' });
 
         delete window.nymakTrack;
-        expect(() => trackContactClick('phone', 'header')).not.toThrow();
+        expect(() => trackAnalyticsEvent('custom_event', {})).not.toThrow();
     });
 });

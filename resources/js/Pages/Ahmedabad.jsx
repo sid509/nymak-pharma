@@ -11,7 +11,7 @@ import ResponsiveImage from '../Components/ResponsiveImage';
 import { ButtonLink, Container, PageHero, SectionHeading } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
 import { useT } from '../i18n/useT';
-import { trackContactClick } from '../analytics';
+import { contactClickProps } from '../analytics';
 
 /**
  * Ahmedabad / Gujarat landing page - the corporate office, the Gujarat pharma
@@ -57,7 +57,7 @@ export default function Ahmedabad({ seo, offices, content: c }) {
                                             </p>
                                         )}
                                         {o.email && (
-                                            <a href={`mailto:${o.email}`} onClick={() => trackContactClick('email', 'ahmedabad')} className="mt-1 flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline">
+                                            <a href={`mailto:${o.email}`} {...contactClickProps('email', 'ahmedabad')} className="mt-1 flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline">
                                                 <FontAwesomeIcon style={{ fontSize: 13 }} icon={faEnvelope} aria-hidden />{o.email}
                                             </a>
                                         )}

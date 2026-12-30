@@ -9,7 +9,7 @@ import Link from '../i18n/LocaleLink';
 import Logo from './Logo';
 import SocialIcon from './SocialIcons';
 import { useT } from '../i18n/useT';
-import { trackBrochureDownload, trackContactClick } from '../analytics';
+import { brochureDownloadProps, contactClickProps } from '../analytics';
 
 
 export default function Footer() {
@@ -98,13 +98,13 @@ export default function Footer() {
                                 </p>
                             )}
                             <p>
-                                <a href={`tel:${site.phone_href}`} onClick={() => trackContactClick('phone', 'footer')}
+                                <a href={`tel:${site.phone_href}`} {...contactClickProps('phone', 'footer')}
                                    className="flex gap-2 py-1.5 transition-colors hover:text-white">
                                     <FontAwesomeIcon style={{ fontSize: 16 }} icon={faPhone} className="mt-0.5 shrink-0 text-gold-400" aria-hidden /> {site.phone}
                                 </a>
                             </p>
                             <p>
-                                <a href={`mailto:${site.email}`} onClick={() => trackContactClick('email', 'footer')}
+                                <a href={`mailto:${site.email}`} {...contactClickProps('email', 'footer')}
                                    className="flex gap-2 py-1.5 transition-colors hover:text-white">
                                     <FontAwesomeIcon style={{ fontSize: 16 }} icon={faEnvelope} className="mt-0.5 shrink-0 text-gold-400" aria-hidden /> {site.email}
                                 </a>
@@ -119,7 +119,7 @@ export default function Footer() {
                         <Link href="/privacy-policy" className="py-2 transition-colors hover:text-white">{t('Privacy Policy')}</Link>
                         <Link href="/terms" className="py-2 transition-colors hover:text-white">{t('Terms of Use')}</Link>
                         <a href={`/${site.brochure}`} target="_blank" rel="noopener noreferrer"
-                           onClick={() => trackBrochureDownload('footer', `/${site.brochure}`)} className="py-2 transition-colors hover:text-white">{t('Brochure')}</a>
+                           {...brochureDownloadProps('footer', `/${site.brochure}`)} className="py-2 transition-colors hover:text-white">{t('Brochure')}</a>
                         <a href="/sitemap.xml" className="py-2 transition-colors hover:text-white">{t('Sitemap')}</a>
                     </p>
                 </div>

@@ -9,7 +9,7 @@ import { useT } from '../i18n/useT';
 import Footer from '../Components/Footer';
 import Header from '../Components/Header';
 import HeadSync from '../Components/HeadSync';
-import { trackBrochureDownload, trackContactClick } from '../analytics';
+import { brochureDownloadProps, contactClickProps } from '../analytics';
 
 function FlashToast() {
     const { flash } = usePage().props;
@@ -72,7 +72,7 @@ export default function SiteLayout({ children }) {
             {/* Brochure FAB - expands to reveal its label on hover; PDF badge cues the file type */}
             {site.brochure && (
                 <a href={`/${site.brochure}`} target="_blank" rel="noopener noreferrer"
-                   onClick={() => trackBrochureDownload('floating', `/${site.brochure}`)}
+                   {...brochureDownloadProps('floating', `/${site.brochure}`)}
                    className="fab-brochure group fixed bottom-[77px] left-5 z-40 flex h-12 items-center rounded-xl bg-brand-600 text-white shadow-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-card-hover">
                     <span className="relative grid h-12 w-12 shrink-0 place-items-center">
                         <FontAwesomeIcon style={{ fontSize: 20 }} icon={faFileArrowDown} aria-hidden className="fab-file" />
@@ -87,7 +87,7 @@ export default function SiteLayout({ children }) {
             {/* WhatsApp - B2B quick contact (tracked, requirement #2) */}
             <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer"
                aria-label={t('Chat with Nymak Pharma on WhatsApp')}
-               onClick={() => trackContactClick('whatsapp', 'floating')}
+               {...contactClickProps('whatsapp', 'floating')}
                className="fixed bottom-5 left-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-card transition-transform hover:scale-105">
                 <WhatsAppIcon size={24} />
             </a>

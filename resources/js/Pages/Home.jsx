@@ -22,7 +22,7 @@ import { CategoryCard, CategoryIcon, PostCard, ProductCard } from '../Components
 import { ButtonLink, Container, CountryFlag, SectionHeading, Stat, WhatsAppIcon } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
 import { useT } from '../i18n/useT';
-import { trackCertificationView, trackContactClick } from '../analytics';
+import { contactClickProps, trackCertificationView } from '../analytics';
 
 /**
  * Home - a company page, not a catalogue. Products are reached through the
@@ -509,7 +509,7 @@ export default function Home({ seo, categories, featuredProducts = [], testimoni
                         <div className="mt-8 flex flex-wrap justify-center gap-3">
                             <ButtonLink href="/contact" variant="light">{c.cta_primary_label} <FontAwesomeIcon style={{ fontSize: 15 }} icon={faArrowRight} className="btn-arrow" aria-hidden /></ButtonLink>
                             {c.show_cta_whatsapp && c.cta_whatsapp_label && site.whatsapp && (
-                                <ButtonLink href={`https://wa.me/${site.whatsapp}`} external variant="outlineLight" onClick={() => trackContactClick('whatsapp', 'home_cta')}>
+                                <ButtonLink href={`https://wa.me/${site.whatsapp}`} external variant="outlineLight" {...contactClickProps('whatsapp', 'home_cta')}>
                                     <WhatsAppIcon size={15} /> {c.cta_whatsapp_label}
                                 </ButtonLink>
                             )}

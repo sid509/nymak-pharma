@@ -76,8 +76,10 @@ Production public pages emit these dataLayer conversion events for GTM to forwar
 `click_phone`, `click_email`, `click_whatsapp`, `download_brochure`, and
 `view_certification`. Contact/brochure/certificate events include a `location`;
 brochures also include `file_path`, and certificate views include
-`certification_name` plus `issuer` when known. Keep staging `NYMAK_GTM_ID` empty
-so test traffic does not enter production analytics.
+`certification_name` plus `issuer` when known. Link-based conversion attributes
+are server-rendered and handled by a document-level delegated listener so the
+events do not depend on React hydration completing first. Keep staging
+`NYMAK_GTM_ID` empty so test traffic does not enter production analytics.
 
 ## Inertia SSR services
 

@@ -5,7 +5,7 @@ import { faShieldHalved } from '@fortawesome/free-solid-svg-icons/faShieldHalved
 import Accordion from '../Components/Accordion';
 import ResponsiveImage from '../Components/ResponsiveImage';
 import { useT } from '../i18n/useT';
-import { trackCertificationView } from '../analytics';
+import { certificationViewProps } from '../analytics';
 import { Container, PageHero, SectionHeading } from '../Components/Ui';
 import SiteLayout from '../Layouts/SiteLayout';
 
@@ -66,7 +66,7 @@ export default function Quality({ seo, certifications, faqs, content }) {
                             {certScans.map((c) => (
                                 <figure key={c.label} className="card-hover rounded-2xl border border-ink-100 bg-white p-4 shadow-card">
                                     <a href={publicPath(c.image)} target="_blank" rel="noopener noreferrer" aria-label={`View ${c.label}`}
-                                       onClick={() => trackCertificationView(c, 'quality_certificates')} className="block cursor-zoom-in rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+                                       {...certificationViewProps(c, 'quality_certificates')} className="block cursor-zoom-in rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
                                         <ResponsiveImage src={c.image} alt={`${c.label}, Nymak Pharma`}
                                              sizes="(min-width: 640px) 50vw, 100vw" loading="lazy"
                                              className="w-full rounded-xl border border-ink-100 object-contain" />

@@ -114,6 +114,22 @@
                     window.dataLayer.push(Object.assign({ event: event }, eventParams));
                 @endif
             };
+
+            if (!window.nymakConversionListener) {
+                window.nymakConversionListener = true;
+                document.addEventListener('click', function (event) {
+                    var target = event.target && event.target.closest ? event.target.closest('[data-nymak-event]') : null;
+                    if (!target) return;
+
+                    var params = {};
+                    try {
+                        params = JSON.parse(target.getAttribute('data-nymak-params') || '{}');
+                    } catch (error) {
+                        params = {};
+                    }
+                    window.nymakTrack(target.getAttribute('data-nymak-event'), params);
+                }, true);
+            }
         </script>
         @inertia
     </body>
